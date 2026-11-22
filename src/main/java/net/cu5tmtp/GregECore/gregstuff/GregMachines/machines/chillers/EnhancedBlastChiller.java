@@ -57,24 +57,28 @@ public class EnhancedBlastChiller extends WorkableElectricMultiblockMachine {
         }
     }
 
-    public void checkHowManyCores(){
+    public void checkHowManyCores() {
         Level level = getLevel();
         if (level == null || level.isClientSide) return;
+
+        numberOfCores = 0;
+
         var back = getFrontFacing().getOpposite();
 
-        int maxDistance = 14;
-        for (int i = 1; i <= maxDistance; i++) {
+        Block frostCore = ForgeRegistries.BLOCKS.getValue(ResourceLocation.parse("gregecore:frostcore"));
 
+        int maxDistance = 14;
+
+        for (int i = 1; i <= maxDistance; i++) {
             BlockPos currentPos = getPos().relative(back, i);
             Block block = level.getBlockState(currentPos).getBlock();
-            String blockId = block.toString();
 
-            if (blockId.equals("Block{gtceu:frostproof_machine_casing}")) {
-                return;
+            if (block == CASING_ALUMINIUM_FROSTPROOF.get()) {
+                break;
             }
 
-            if (blockId.equals("Block{gregecore:frostcore}")) {
-                this.numberOfCores++;
+            if (block == frostCore) {
+                numberOfCores++;
             }
         }
     }

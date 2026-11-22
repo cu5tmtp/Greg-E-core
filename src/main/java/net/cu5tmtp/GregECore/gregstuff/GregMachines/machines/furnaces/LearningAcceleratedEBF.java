@@ -129,12 +129,12 @@ public class LearningAcceleratedEBF extends WorkableElectricMultiblockMachine {
     }
 
 
-    public double getEnergyBoost() {
-        double mod = 0;
-        if (this.tier1 >= 15000) mod += 0.5;
-        if (this.tier2 >= 10000) mod += 0.3;
-        if (this.tier3 >= 4000)  mod += 0.15;
-        return 1.0 - mod;
+    public int getParallelMultiplierBoost() {
+        int mod = 0;
+        if (this.tier1 >= 15000) mod += 2;
+        if (this.tier2 >= 10000) mod += 2;
+        if (this.tier3 >= 4000)  mod += 4;
+        return (mod == 0) ? 1 : mod;
     }
 
     public double getSpeedBoost() {

@@ -16,15 +16,10 @@ import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.furnaces.GiantAccel
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.furnaces.LearningAcceleratedEBF;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.endgame.DeepSpaceExplorer;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.misc.PressureChamber;
-import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.reactors.FissionReactor;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.reactors.GiantChemicalReactor;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.managers.DysonSwarmManager;
 import net.cu5tmtp.GregECore.gregstuff.GregRecipeLogic.MultiThreadedRecipeLogic;
-import net.minecraft.ChatFormatting;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
-
-import java.util.List;
 
 public class GregEModifiers {
 
@@ -110,21 +105,22 @@ public class GregEModifiers {
         return ModifierFunction.IDENTITY;
     }
 
-    public static ModifierFunction giantChemicalReactor(MetaMachine machine, GTRecipe recipe){
-
+    public static ModifierFunction giantChemicalReactor(MetaMachine machine, GTRecipe recipe) {
         if (!(machine instanceof GiantChemicalReactor gcr)) {
             return ModifierFunction.NULL;
         }
 
-        int parallelsAvailableGCR = Math.max(0, ParallelLogic.getParallelAmountFast(machine, recipe, gcr.parallelBoost));
+        int baseParallels = gcr.parallelBoost == 256 ? 256 : 4;
+
+        int parallelsAvailableGCR = Math.max(0,
+                ParallelLogic.getParallelAmountFast(machine, recipe, baseParallels * gcr.parallelMultiplier)
+        );
 
         return ModifierFunction.builder()
                 .modifyAllContents(ContentModifier.multiplier(parallelsAvailableGCR))
-                .eutMultiplier(gcr.energyBoost)
                 .durationMultiplier(gcr.speedBoost)
                 .parallels(parallelsAvailableGCR)
                 .build();
-
     }
 
     public static ModifierFunction dysonSwarmGenBoost(MetaMachine machine, GTRecipe recipe){
@@ -171,12 +167,13 @@ public class GregEModifiers {
             return ModifierFunction.NULL;
         }
 
-        int parallelsAvailableLEBF = Math.max(0, ParallelLogic.getParallelAmountFast(machine, recipe, laebf.getParallelBoost()));
+        int parallelsAvailableLEBF = Math.max(0, ParallelLogic.getParallelAmountFast(machine, recipe, laebf.getParallelBoost() * laebf.getParallelMultiplierBoost()));
+
+        //this is to correctly add how many items has been smelted in this recipe
         laebf.setCurrentBoost(parallelsAvailableLEBF);
 
         return ModifierFunction.builder()
                 .modifyAllContents(ContentModifier.multiplier(parallelsAvailableLEBF))
-                .eutMultiplier(laebf.getEnergyBoost())
                 .durationMultiplier(laebf.getSpeedBoost())
                 .parallels(parallelsAvailableLEBF)
                 .build();
@@ -254,8 +251,8 @@ public class GregEModifiers {
         int droneIn = dse.getDroneIn();
 
         switch(droneIn){
-            case 2 -> speedMultiplier = 0.8;
-            case 3 -> speedMultiplier = 0.6;
+            case 2 -> speedMultiplier = 0.6;
+            case 3 -> speedMultiplier = 0.2;
             default -> speedMultiplier = 1;
         }
 

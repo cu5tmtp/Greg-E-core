@@ -1,10 +1,6 @@
 package net.cu5tmtp.GregECore.gregstuff.GregRecipeLogic;
 
 import com.gregtechceu.gtceu.api.GTValues;
-import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
-import com.gregtechceu.gtceu.api.data.chemical.material.Material;
-import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
-import com.gregtechceu.gtceu.common.data.GTMaterials;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -34,15 +30,34 @@ public final class WorldEaterDemands {
 
     static List<Entry> build(Function<ResourceLocation, Item> lookup) {
         var entries = new ArrayList<Entry>();
-        for (int tier = GTValues.LV; tier <= GTValues.UIV; tier++) {
-            if (tier == GTValues.UEV) continue;
-            for (String family : List.of("electric_motor", "electric_pump", "conveyor_module", "electric_piston",
-                    "robot_arm", "sensor", "emitter", "field_generator")) {
-                var id = new ResourceLocation("gtceu", GTValues.VN[tier].toLowerCase(Locale.ROOT) + "_" + family);
+
+        for (int tier = GTValues.LV; tier <= GTValues.UHV; tier++) {
+            String tierName = GTValues.VN[tier].toLowerCase(Locale.ROOT);
+
+            for (String family : List.of(
+                    "electric_motor", "electric_pump", "conveyor_module",
+                    "electric_piston", "robot_arm", "sensor",
+                    "emitter", "field_generator")) {
+
+                var id = new ResourceLocation("gtceu", tierName + "_" + family);
                 var item = lookup.apply(id);
-                if (item != null && item != Items.AIR) entries.add(new Entry(item, tier));
+
+                if (item != null && item != Items.AIR) {
+                    entries.add(new Entry(item, tier));
+                }
+            }
+
+            var circuitId = new ResourceLocation(
+                    "kubejs", "universal/" + tierName
+            );
+
+            var circuitItem = lookup.apply(circuitId);
+
+            if (circuitItem != null && circuitItem != Items.AIR) {
+                entries.add(new Entry(circuitItem, tier));
             }
         }
+
         return List.copyOf(entries);
     }
 }

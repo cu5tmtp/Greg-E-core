@@ -42,7 +42,7 @@ public class GiantChemicalReactor extends WorkableElectricMultiblockMachine {
     }
 
     private final List<IItemHandler> cachedBoosterHandlers = new ArrayList<>();
-    public double energyBoost = 1.0;
+    public int parallelMultiplier = 1;
     public int parallelBoost = 1;
     public double speedBoost = 1.0;
 
@@ -93,7 +93,7 @@ public class GiantChemicalReactor extends WorkableElectricMultiblockMachine {
                 if (stack.isEmpty()) continue;
 
                 if (stack.is(ENERGY_BACTERIA.get())) {
-                    boostEnergy();
+                    boostParallelMultiplier();
                     return super.beforeWorking(recipe);
                 } else if (stack.is(PARALLEL_BACTERIA.get())) {
                     boostParallel();
@@ -112,32 +112,32 @@ public class GiantChemicalReactor extends WorkableElectricMultiblockMachine {
     }
 
     private void resetBoosts(){
-        energyBoost = 1.0;
+        parallelMultiplier = 1;
         parallelBoost = 1;
         speedBoost = 1.0;
     }
 
     private void boostSpeed(){
         speedBoost = 0.1;
-        energyBoost = 1.0;
+        parallelMultiplier = 1;
         parallelBoost = 1;
     }
 
-    private void boostEnergy(){
-        energyBoost = 0.1;
+    private void boostParallelMultiplier(){
+        parallelMultiplier = 4;
         parallelBoost = 1;
         speedBoost = 1.0;
     }
 
     private void boostParallel(){
         parallelBoost = 256;
-        energyBoost = 1.0;
+        parallelMultiplier = 1;
         speedBoost = 1.0;
     }
 
     private void boostAll(){
         speedBoost = 0.1;
-        energyBoost = 0.1;
+        parallelMultiplier = 4;
         parallelBoost = 256;
     }
 
@@ -205,6 +205,7 @@ public class GiantChemicalReactor extends WorkableElectricMultiblockMachine {
                     .append(Component.translatable("info.gregecore.gcr13").withStyle(s -> s.withColor(0xFF0000))))
             .tooltips(Component.translatable("info.gregecore.dashline"))
             .tooltips(Component.translatable("info.gregecore.gcr14").withStyle(style -> style.withColor(0x90EE90)))
+            .tooltips(Component.translatable("info.gregecore.gcr18").withStyle(style -> style.withColor(0x90EE90)))
             .tooltips(Component.translatable("info.gregecore.threading2"))
             .register();
 
@@ -212,7 +213,7 @@ public class GiantChemicalReactor extends WorkableElectricMultiblockMachine {
     public void addDisplayText(@NotNull List<Component> textList) {
         if (isFormed()) {
             textList.add(Component.translatable("info.gregecore.gcr15").append((int) (100 - (speedBoost * 100)) + "%").withStyle(ChatFormatting.AQUA));
-            textList.add(Component.translatable("info.gregecore.gcr16").append((int) (100 - (energyBoost * 100)) + "%").withStyle(ChatFormatting.AQUA));
+            textList.add(Component.translatable("info.gregecore.gcr16").append((int) (100 - (parallelMultiplier * 100)) + "%").withStyle(ChatFormatting.AQUA));
             textList.add(Component.translatable("info.gregecore.gcr17").append(parallelBoost + "").withStyle(ChatFormatting.AQUA));
         }
         super.addDisplayText(textList);
