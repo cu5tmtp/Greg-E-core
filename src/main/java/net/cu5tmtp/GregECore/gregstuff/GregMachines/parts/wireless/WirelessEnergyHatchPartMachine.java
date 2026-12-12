@@ -139,7 +139,13 @@ public class WirelessEnergyHatchPartMachine extends EnergyHatchPartMachine {
 
         long voltage = GTValues.V[getTier()];
         long stored = energyContainer.getEnergyStored();
-        if (voltage <= 0 || stored < voltage) return;
+        if (voltage <= 0) return;
+        if (stored < voltage) {
+            if (getOffsetTimer() % 20 == 0) {
+                energyContainer.notifyListeners();
+            }
+            return;
+        }
 
         int channel = getChannel();
         List<WirelessEnergyHatchPartMachine> receivers = WirelessEnergyNetwork.getReceivers(channel);

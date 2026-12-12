@@ -104,6 +104,12 @@ public class ModItems {
 
     public static final RegistryObject<Item> AVARITIA_WAND_OF_PUPPETRY = ITEMS.register("avaritia_wand_of_puppetry",
             () -> new AVARITIAWandOfPuppetry(new Item.Properties().stacksTo(1).durability(64)));
+
+    public static final RegistryObject<Item> CALIBRATION_CARD = ITEMS.register("calibration_card",
+            () -> new CalibrationCardItem(new Item.Properties().stacksTo(1)));
+
+    public static final RegistryObject<Item> SOLAR_SLAG = ITEMS.register("solar_slag",
+            () -> new Item(new Item.Properties()));
     
 }
 

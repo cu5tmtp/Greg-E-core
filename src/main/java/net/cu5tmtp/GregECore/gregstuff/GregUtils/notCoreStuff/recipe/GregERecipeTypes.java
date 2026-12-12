@@ -407,6 +407,22 @@ public class GregERecipeTypes {
                 return info.isEmpty() ? null : String.join("\n", info);
             });
 
+    public static GTRecipeType SOLARIS_REFICERE = GTRecipeTypes.register("solaris_reficere", GTRecipeTypes.MULTIBLOCK)
+            .setMaxIOSize(6, 3, 3, 3)
+            .setEUIO(IO.IN)
+            .setProgressBar(GuiTextures.PROGRESS_BAR_ARROW_MULTIPLE, ProgressTexture.FillDirection.LEFT_TO_RIGHT)
+            .setSound(GTSoundEntries.COMPRESSOR)
+            .addDataInfo(data -> {
+                if (data.contains("research_material")) {
+                    ResourceLocation id = ResourceLocation.tryParse(data.getString("research_material"));
+                    Item item = id == null ? null : BuiltInRegistries.ITEM.get(id);
+                    String name = item == null || item == Items.AIR ? data.getString("research_material") :
+                            Language.getInstance().getOrDefault(item.getDescriptionId());
+                    return ChatFormatting.GOLD + "Requires calibration: " + ChatFormatting.WHITE + name;
+                }
+                return null;
+            });
+
     public static void init(){
     }
 }

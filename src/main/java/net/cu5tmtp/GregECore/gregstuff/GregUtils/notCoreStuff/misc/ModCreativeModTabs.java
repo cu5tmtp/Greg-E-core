@@ -34,6 +34,9 @@ import net.cu5tmtp.GregECore.gregstuff.GregMachines.parts.threadParts.ThreadT2Pa
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.parts.threadParts.ThreadT3PartMachine;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.parts.wireless.WirelessEnergyHatchPartMachine;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.parts.wireless.WirelessSubstationInputHatchPartMachine;
+import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.research.KadathResearchBase;
+import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.research.SolarisReficere;
+import net.cu5tmtp.GregECore.gregstuff.GregMachines.parts.research.CalibrationBusPartMachine;
 import net.cu5tmtp.GregECore.gregstuff.GregUtils.GregECore;
 import net.cu5tmtp.GregECore.item.ModItems;
 import net.minecraft.core.registries.Registries;
@@ -170,6 +173,11 @@ public class ModCreativeModTabs {
                         for (MachineDefinition hatch : WirelessSubstationInputHatchPartMachine.getAllSubstationDefinitions()) {
                             pOutput.accept(hatch.getItem());
                         }
+                        pOutput.accept(KadathResearchBase.KADATH_RESEARCH_BASE.getItem());
+                        pOutput.accept(SolarisReficere.SOLARIS_REFICERE.getItem());
+                        pOutput.accept(CalibrationBusPartMachine.CALIBRATION_BUS_MACHINE.getItem());
+                        pOutput.accept(ModItems.CALIBRATION_CARD.get());
+                        pOutput.accept(ModItems.SOLAR_SLAG.get());
 
                     })
                     .build());

@@ -1,0 +1,174 @@
+package net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.research;
+
+import com.gregtechceu.gtceu.GTCEu;
+import com.gregtechceu.gtceu.api.capability.recipe.IO;
+import com.gregtechceu.gtceu.api.capability.recipe.RecipeCapability;
+import com.gregtechceu.gtceu.api.data.RotationState;
+import com.gregtechceu.gtceu.api.machine.IMachineBlockEntity;
+import com.gregtechceu.gtceu.api.machine.MachineDefinition;
+import com.gregtechceu.gtceu.api.machine.feature.multiblock.IMultiPart;
+import com.gregtechceu.gtceu.api.machine.multiblock.WorkableElectricMultiblockMachine;
+import com.gregtechceu.gtceu.api.pattern.FactoryBlockPattern;
+import com.gregtechceu.gtceu.api.pattern.Predicates;
+import com.gregtechceu.gtceu.api.recipe.GTRecipe;
+import com.gregtechceu.gtceu.api.recipe.RecipeHelper;
+import com.gregtechceu.gtceu.common.data.GTBlocks;
+import com.gregtechceu.gtceu.common.data.GTRecipeModifiers;
+import com.gregtechceu.gtceu.data.recipe.builder.GTRecipeBuilder;
+import com.lowdragmc.lowdraglib.syncdata.annotation.Persisted;
+import com.lowdragmc.lowdraglib.syncdata.field.ManagedFieldHolder;
+import it.unimi.dsi.fastutil.objects.Object2IntMap;
+import net.cu5tmtp.GregECore.gregstuff.GregMachines.parts.research.CalibrationBusPartMachine;
+import net.cu5tmtp.GregECore.gregstuff.GregUtils.notCoreStuff.recipe.GregERecipeTypes;
+import net.cu5tmtp.GregECore.gregstuff.GregUtils.notCoreStuff.research.ResearchMaterials;
+import net.cu5tmtp.GregECore.item.CalibrationCardItem;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraftforge.registries.ForgeRegistries;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import static net.cu5tmtp.GregECore.gregstuff.GregUtils.GregECore.REGISTRATE;
+
+public class SolarisReficere extends WorkableElectricMultiblockMachine {
+
+    protected static final ManagedFieldHolder MANAGED_FIELD_HOLDER = new ManagedFieldHolder(
+            SolarisReficere.class, WorkableElectricMultiblockMachine.MANAGED_FIELD_HOLDER);
+
+    public static final ResourceLocation DEFAULT_SLAG = ResourceLocation.parse("gregecore:solar_slag");
+
+    @Persisted
+    private boolean doomed = false;
+    @Persisted
+    private int failTick = -1;
+
+    @Nullable
+    private ResourceLocation missingMaterial;
+
+    public SolarisReficere(IMachineBlockEntity holder, Object... args) {
+        super(holder, args);
+    }
+
+    @Override
+    public @NotNull ManagedFieldHolder getFieldHolder() {
+        return MANAGED_FIELD_HOLDER;
+    }
+
+    private List<ItemStack> findCards(ResourceLocation material) {
+        List<ItemStack> found = new ArrayList<>();
+        for (IMultiPart part : getParts()) {
+            if (part instanceof CalibrationBusPartMachine bus) {
+                found.addAll(bus.getCardsFor(material));
+            }
+        }
+        return found;
+    }
+
+    @Override
+    public boolean beforeWorking(@Nullable GTRecipe recipe) {
+        doomed = false;
+        failTick = -1;
+        missingMaterial = null;
+        ResourceLocation material = ResearchMaterials.getRecipeMaterial(recipe);
+        if (recipe != null && material != null) {
+            if (!(getLevel() instanceof ServerLevel level)) return false;
+            List<ItemStack> cards = findCards(material);
+            if (cards.isEmpty()) {
+                missingMaterial = material;
+                return false;
+            }
+            int[] values = ResearchMaterials.getValues(level, material);
+            boolean correct = false;
+            for (ItemStack card : cards) {
+                if (CalibrationCardItem.matches(card, material, values)) {
+                    correct = true;
+                    break;
+                }
+            }
+            if (!correct) {
+                int duration = Math.max(1, recipe.duration);
+                int earliest = Math.max(1, (int) (duration * 0.3));
+                int latest = Math.max(earliest, (int) (duration * 0.7));
+                doomed = true;
+                failTick = earliest + level.getRandom().nextInt(latest - earliest + 1);
+            }
+        }
+        return super.beforeWorking(recipe);
+    }
+
+    @Override
+    public boolean onWorking() {
+        if (doomed && getRecipeLogic().getProgress() >= failTick) {
+            GTRecipe recipe = getRecipeLogic().getLastRecipe();
+            doomed = false;
+            failTick = -1;
+            outputSlag(recipe);
+            getRecipeLogic().resetRecipeLogic();
+            return false;
+        }
+        return super.onWorking();
+    }
+
+    private void outputSlag(@Nullable GTRecipe recipe) {
+        ResourceLocation slagId = DEFAULT_SLAG;
+        if (recipe != null && recipe.data != null && recipe.data.contains(ResearchMaterials.FAIL_OUTPUT_KEY)) {
+            ResourceLocation custom = ResourceLocation.tryParse(recipe.data.getString(ResearchMaterials.FAIL_OUTPUT_KEY));
+            if (custom != null) slagId = custom;
+        }
+        Item item = ForgeRegistries.ITEMS.getValue(slagId);
+        if (item == null || item == Items.AIR) return;
+        GTRecipe slagRecipe = GTRecipeBuilder.ofRaw().outputItems(new ItemStack(item)).buildRawRecipe();
+        Map<RecipeCapability<?>, Object2IntMap<?>> chanceCaches = new HashMap<>();
+        RecipeHelper.handleRecipeIO(this, slagRecipe, IO.OUT, chanceCaches);
+    }
+
+    @Override
+    public void addDisplayText(@NotNull List<Component> textList) {
+        super.addDisplayText(textList);
+        if (isFormed() && missingMaterial != null && !getRecipeLogic().isWorking()) {
+            Item item = ForgeRegistries.ITEMS.getValue(missingMaterial);
+            Component name = item == null || item == Items.AIR ? Component.literal(missingMaterial.toString()) :
+                    new ItemStack(item).getHoverName();
+            textList.add(Component.translatable("gregecore.solaris.missing_card", name).withStyle(ChatFormatting.RED));
+        }
+    }
+
+    public static final MachineDefinition SOLARIS_REFICERE = REGISTRATE
+            .multiblock("solaris_reficere", SolarisReficere::new)
+            .rotationState(RotationState.NON_Y_AXIS)
+            .recipeType(GregERecipeTypes.SOLARIS_REFICERE)
+            .recipeModifiers(GTRecipeModifiers.OC_NON_PERFECT)
+            .appearanceBlock(GTBlocks.FUSION_CASING_MK3)
+            .pattern(definition -> FactoryBlockPattern.start()
+                    .aisle("CCC", "CCC", "CCC")
+                    .aisle("CCC", "C#C", "CCC")
+                    .aisle("CCC", "CSC", "CCC")
+                    .where('S', Predicates.controller(Predicates.blocks(definition.getBlock())))
+                    .where('C', Predicates.blocks(GTBlocks.FUSION_CASING_MK3.get())
+                            .or(Predicates.autoAbilities(definition.getRecipeTypes()))
+                            .or(Predicates.abilities(CalibrationBusPartMachine.getPartAbility())
+                                    .setMaxGlobalLimited(1).setPreviewCount(1)))
+                    .where('#', Predicates.any())
+                    .build())
+            .workableCasingModel(GTCEu.id("block/casings/fusion/fusion_casing_mk3"),
+                    GTCEu.id("block/multiblock/fusion_reactor"))
+            .tooltips(Component.translatable("info.gregecore.dashline"))
+            .tooltips(Component.translatable("info.gregecore.solaris_reficere1").withStyle(style -> style.withColor(0xFFD700)))
+            .tooltips(Component.translatable("info.gregecore.dashline"))
+            .tooltips(Component.translatable("info.gregecore.solaris_reficere2").withStyle(ChatFormatting.AQUA))
+            .tooltips(Component.translatable("info.gregecore.solaris_reficere3").withStyle(ChatFormatting.RED))
+            .register();
+
+    public static void init() {
+    }
+}
