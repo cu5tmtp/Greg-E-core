@@ -17,6 +17,8 @@ import net.cu5tmtp.GregECore.gregstuff.GregUtils.notCoreStuff.recipe.GregERecipe
 import net.minecraftforge.common.crafting.CraftingHelper;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.cu5tmtp.GregECore.gregstuff.GregUtils.notCoreStuff.GregEStuffInit;
+import net.cu5tmtp.GregECore.gregstuff.GregMachines.parts.wireless.WirelessEnergyNetwork;
+import net.minecraftforge.event.server.ServerStoppedEvent;
 import net.cu5tmtp.GregECore.gregstuff.GregUtils.notCoreStuff.misc.ModCreativeModTabs;
 import net.cu5tmtp.GregECore.item.GreggyItems;
 import net.cu5tmtp.GregECore.item.ModItems;
@@ -107,6 +109,11 @@ public class GregECore {
     }
 
     private void addCreative(BuildCreativeModeTabContentsEvent event) {
+    }
+
+    @SubscribeEvent
+    public void onServerStopped(ServerStoppedEvent event) {
+        WirelessEnergyNetwork.clear();
     }
 
     @Mod.EventBusSubscriber(modid = MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)

@@ -32,6 +32,7 @@ import net.cu5tmtp.GregECore.gregstuff.GregMachines.parts.threadParts.ThreadT1Ov
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.parts.threadParts.ThreadT1PartMachine;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.parts.threadParts.ThreadT2PartMachine;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.parts.threadParts.ThreadT3PartMachine;
+import net.cu5tmtp.GregECore.gregstuff.GregMachines.parts.wireless.WirelessEnergyHatchPartMachine;
 import net.cu5tmtp.GregECore.gregstuff.GregUtils.GregECore;
 import net.cu5tmtp.GregECore.item.ModItems;
 import net.minecraft.core.registries.Registries;
@@ -162,6 +163,9 @@ public class ModCreativeModTabs {
                         pOutput.accept(DysonSwarmEuclidEnergyOutputPartMachine.DYSON_SWARM_EN_OUTPUT_EUCLID_MACHINE.getItem());
                         pOutput.accept(EpicParallelControlHatch.EPIC_PARALLEL_HATCH.getItem());
                         pOutput.accept(BloodStoragePartMachine.BLOOD_STORAGE_MACHINE.getItem());
+                        for (MachineDefinition hatch : WirelessEnergyHatchPartMachine.getAllDefinitions()) {
+                            pOutput.accept(hatch.getItem());
+                        }
 
                     })
                     .build());

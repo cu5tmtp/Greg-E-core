@@ -6,7 +6,10 @@
   "refmap": "gregecore.refmap.json",
   "mixins": [
     "GTMixin",
-    "DimensionConditionMixin"
+    "DimensionConditionMixin",
+    "MultiblockStateMixin",
+    "BlockPatternMixin",
+    "WorkableElectricMultiblockMachineMixin"
   ],
   "injectors": {
     "defaultRequire": 1

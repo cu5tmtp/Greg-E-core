@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "gregecore:block/machine/uiv_wireless_energy_input_hatch_8a",
+      "x": 90
+    },
+    "facing=east": {
+      "model": "gregecore:block/machine/uiv_wireless_energy_input_hatch_8a",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "gregecore:block/machine/uiv_wireless_energy_input_hatch_8a"
+    },
+    "facing=south": {
+      "model": "gregecore:block/machine/uiv_wireless_energy_input_hatch_8a",
+      "y": 180
+    },
+    "facing=up": {
+      "gtceu:z": 180,
+      "model": "gregecore:block/machine/uiv_wireless_energy_input_hatch_8a",
+      "x": 270
+    },
+    "facing=west": {
+      "model": "gregecore:block/machine/uiv_wireless_energy_input_hatch_8a",
+      "y": 270
+    }
+  }
+}
