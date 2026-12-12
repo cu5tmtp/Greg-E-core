@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "gregecore:block/casings/solar/kadath_tritanium_casing"
+  }
+}

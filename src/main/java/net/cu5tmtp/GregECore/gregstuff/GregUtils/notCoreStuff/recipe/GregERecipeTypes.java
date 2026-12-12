@@ -418,7 +418,7 @@ public class GregERecipeTypes {
                     Item item = id == null ? null : BuiltInRegistries.ITEM.get(id);
                     String name = item == null || item == Items.AIR ? data.getString("research_material") :
                             Language.getInstance().getOrDefault(item.getDescriptionId());
-                    return ChatFormatting.GOLD + "Requires calibration: " + ChatFormatting.WHITE + name;
+                    return ChatFormatting.GOLD + "Calibration: " + ChatFormatting.WHITE + name;
                 }
                 return null;
             });

@@ -126,6 +126,9 @@ public class ModCreativeModTabs {
                         if (com.gregtechceu.gtceu.GTCEu.Mods.isAE2Loaded()) pOutput.accept(CreativeDemandPatternProviderMachine.PROVIDER.getItem());
                         pOutput.accept(GreggyBlocks.WORLD_EATER_TAMER_CASING);
                         pOutput.accept(GreggyBlocks.WORLD_EATER_TAMER_CASING_PURPLE);
+                        for (var casing : GreggyBlocks.CTM_CASINGS) {
+                            pOutput.accept(casing.get().asItem());
+                        }
                         pOutput.accept(ConvergenceMatrix.CONVERGENCEMATRIX.getItem());
 
                         for (MachineDefinition box : UHVMultiRegistry.ALL_MACHINES) {

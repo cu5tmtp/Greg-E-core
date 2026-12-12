@@ -42,6 +42,44 @@ public class GreggyBlocks {
     public static final BlockEntry<Block> WORLD_EATER_TAMER_CASING = worldEaterCasing("", "World Eater Tamer Casing");
     public static final BlockEntry<Block> WORLD_EATER_TAMER_CASING_PURPLE = worldEaterCasing("_purple", "Dark Purple World Eater Casing");
 
+    private static BlockEntry<Block> ctmCasing(String name, String displayName) {
+        return REGISTRATE.block(name, Block::new)
+                .initialProperties(() -> Blocks.IRON_BLOCK)
+                .properties(properties -> properties.strength(5.0f, 6.0f).sound(SoundType.METAL)
+                        .isValidSpawn((state, level, pos, ent) -> false))
+                .lang(displayName)
+                .blockstate((ctx, prov) -> prov.simpleBlock(ctx.get(),
+                        new ModelFile.UncheckedModelFile(GregECore.id("block/" + name))))
+                .loot((prov, block) -> prov.dropSelf(block))
+                .tag(CustomTags.MINEABLE_WITH_CONFIG_VALID_PICKAXE_WRENCH, CustomTags.TOOL_TIERS[1])
+                .item(BlockItem::new)
+                .model((ctx, prov) -> prov.withExistingParent(ctx.getName(), GregECore.id("block/" + name)))
+                .build()
+                .register();
+    }
+
+    public static final BlockEntry<Block> HELIOSTEEL_CASING = ctmCasing("heliosteel_casing", "Heliosteel Casing");
+    public static final BlockEntry<Block> SUNSPOT_ABSORBER_CASING = ctmCasing("sunspot_absorber_casing", "Sunspot Absorber Casing");
+    public static final BlockEntry<Block> STELLARITE_PLATED_CASING = ctmCasing("stellarite_plated_casing", "Stellarite Plated Casing");
+    public static final BlockEntry<Block> PLASMA_PROOF_CASING = ctmCasing("plasma_proof_casing", "Plasma-Proof Casing");
+    public static final BlockEntry<Block> KADATH_TRITANIUM_CASING = ctmCasing("kadath_tritanium_casing", "Kadath Tritanium Casing");
+    public static final BlockEntry<Block> MAGNETAR_CASING = ctmCasing("magnetar_casing", "Magnetar Casing");
+    public static final BlockEntry<Block> UMBRAL_CASING = ctmCasing("umbral_casing", "Umbral Casing");
+    public static final BlockEntry<Block> CHROMOSPHERIC_CASING = ctmCasing("chromospheric_casing", "Chromospheric Casing");
+    public static final BlockEntry<Block> HELIUM_FLUX_CASING = ctmCasing("helium_flux_casing", "Helium Flux Casing");
+    public static final BlockEntry<Block> ECLIPSE_CASING = ctmCasing("eclipse_casing", "Eclipse Casing");
+    public static final BlockEntry<Block> OBSIDIAN_PLATED_CASING = ctmCasing("obsidian_plated_casing", "Obsidian Plated Casing");
+    public static final BlockEntry<Block> SHADOWSTEEL_CASING = ctmCasing("shadowsteel_casing", "Shadowsteel Casing");
+    public static final BlockEntry<Block> GARNET_TRIMMED_CASING = ctmCasing("garnet_trimmed_casing", "Garnet Trimmed Casing");
+    public static final BlockEntry<Block> BURGUNDY_RIBBED_CASING = ctmCasing("burgundy_ribbed_casing", "Burgundy Ribbed Casing");
+
+    public static final BlockEntry<?>[] CTM_CASINGS = {
+            HELIOSTEEL_CASING, SUNSPOT_ABSORBER_CASING, STELLARITE_PLATED_CASING,
+            PLASMA_PROOF_CASING, KADATH_TRITANIUM_CASING,
+            MAGNETAR_CASING, UMBRAL_CASING, CHROMOSPHERIC_CASING, HELIUM_FLUX_CASING,
+            ECLIPSE_CASING, OBSIDIAN_PLATED_CASING, SHADOWSTEEL_CASING, GARNET_TRIMMED_CASING, BURGUNDY_RIBBED_CASING
+    };
+
     //Thanks to StarT core for teaching me how to do this
     protected static BlockEntry<ActiveBlock> createActiveBlock(String name, ResourceLocation baseTexture) {
         return REGISTRATE.block(name, ActiveBlock::new)

@@ -2,6 +2,23 @@
   "values": [
     "gregecore:world_eater_tamer_casing",
     "gregecore:world_eater_tamer_casing_purple",
-    "gregecore:dimensional_filter_casing"
+    "gregecore:dimensional_filter_casing",
+    "gregecore:heliosteel_casing",
+    "gregecore:sunspot_absorber_casing",
+    "gregecore:coronal_alloy_casing",
+    "gregecore:stellarite_plated_casing",
+    "gregecore:photosphere_shielded_casing",
+    "gregecore:solar_insulated_casing",
+    "gregecore:plasma_proof_casing",
+    "gregecore:kadath_tritanium_casing",
+    "gregecore:magnetar_casing",
+    "gregecore:umbral_casing",
+    "gregecore:chromospheric_casing",
+    "gregecore:helium_flux_casing",
+    "gregecore:eclipse_casing",
+    "gregecore:obsidian_plated_casing",
+    "gregecore:shadowsteel_casing",
+    "gregecore:garnet_trimmed_casing",
+    "gregecore:burgundy_ribbed_casing"
   ]
 }
