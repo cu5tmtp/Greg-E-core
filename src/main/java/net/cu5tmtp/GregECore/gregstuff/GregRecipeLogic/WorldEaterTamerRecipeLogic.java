@@ -326,7 +326,8 @@ public class WorldEaterTamerRecipeLogic extends RecipeLogic {
             var pool = WorldEaterDemands.pool();
             var entry = pool.get(level.random.nextInt(pool.size()));
 
-            demand = entry.stack(5 + level.random.nextInt(5));
+            demand = entry.stack(WorldEaterDemands.MIN_COUNT
+                    + level.random.nextInt(WorldEaterDemands.MAX_COUNT - WorldEaterDemands.MIN_COUNT + 1));
             demandTier = entry.tier();
             duration = entry.deadline();
 
@@ -791,14 +792,14 @@ public class WorldEaterTamerRecipeLogic extends RecipeLogic {
             throw new IllegalArgumentException("Invalid saved item fields");
         demand = ItemStack.of(savedItem);
         if (!saved.getString("Operation").equals(lastRecipe.data.getString("operation"))
-                || demandTier < 1 || demandTier > 10 || duration != 600 * demandTier || progress < 0 || progress >= duration)
+                || demandTier < 1 || demandTier > 10 || duration != WorldEaterDemands.deadlineFor(demandTier) || progress < 0 || progress >= duration)
             throw new IllegalArgumentException("Invalid demand deadline or kind");
         if (rewardPending) {
             Op op = Op.of(lastRecipe);
             if ((op != Op.REAL && op != Op.CUSTOM)
                     || !savedItem.equals(ItemStack.EMPTY.save(new CompoundTag())))
                 throw new IllegalArgumentException("Invalid earned reward");
-        } else if (demand.isEmpty() || demand.getCount() < 1 || demand.getCount() > 5 || demand.hasTag()
+        } else if (demand.isEmpty() || demand.getCount() < 1 || demand.getCount() > WorldEaterDemands.MAX_COUNT || demand.hasTag()
                 || WorldEaterDemands.pool().stream().noneMatch(e -> e.item() == demand.getItem() && e.tier() == demandTier)) {
             throw new IllegalArgumentException("Invalid or unavailable demand");
         }

@@ -15,10 +15,16 @@ import java.util.function.Function;
 public final class WorldEaterDemands {
     private static List<Entry> pool;
 
+    public static final int DEADLINE_TICKS_PER_TIER = 200;
+    public static final int MIN_COUNT = 5;
+    public static final int MAX_COUNT = 9;
+
     private WorldEaterDemands() {}
 
+    public static int deadlineFor(int tier) { return DEADLINE_TICKS_PER_TIER * tier; }
+
     public record Entry(Item item, int tier) {
-        public int deadline() { return 200 * tier; }
+        public int deadline() { return deadlineFor(tier); }
         public ItemStack stack(int count) { return new ItemStack(item, count); }
     }
 
