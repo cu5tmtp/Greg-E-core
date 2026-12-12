@@ -9,7 +9,8 @@
     "DimensionConditionMixin",
     "MultiblockStateMixin",
     "BlockPatternMixin",
-    "WorkableElectricMultiblockMachineMixin"
+    "WorkableElectricMultiblockMachineMixin",
+    "PredicatesMixin"
   ],
   "injectors": {
     "defaultRequire": 1

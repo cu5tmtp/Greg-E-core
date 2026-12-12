@@ -32,6 +32,7 @@ import net.cu5tmtp.GregECore.gregstuff.GregMachines.parts.threadParts.ThreadT1Pa
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.parts.threadParts.ThreadT2PartMachine;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.parts.threadParts.ThreadT3PartMachine;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.parts.wireless.WirelessEnergyHatchPartMachine;
+import net.cu5tmtp.GregECore.gregstuff.GregMachines.parts.wireless.WirelessSubstationInputHatchPartMachine;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.renderer.renderRegistries.GregERenederRegistries;
 
 public class GregEStuffInit {
@@ -109,6 +110,7 @@ public class GregEStuffInit {
         DysonSwarmEuclidEnergyOutputPartMachine.init();
         EpicParallelControlHatch.init();
         WirelessEnergyHatchPartMachine.init();
+        WirelessSubstationInputHatchPartMachine.init();
     }
 
     public static void initHPCAParts(){

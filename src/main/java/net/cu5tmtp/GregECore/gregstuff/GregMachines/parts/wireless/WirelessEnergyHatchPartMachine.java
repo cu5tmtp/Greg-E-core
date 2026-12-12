@@ -178,7 +178,7 @@ public class WirelessEnergyHatchPartMachine extends EnergyHatchPartMachine {
         return GTValues.V[tier] * (io == IO.OUT ? 64L : 16L) * amperage;
     }
 
-    private static String tierName(int tier) {
+    protected static String tierName(int tier) {
         return switch (tier) {
             case GTValues.UIV -> "§2UIV";
             case GTValues.UXV -> "§eUXV";
