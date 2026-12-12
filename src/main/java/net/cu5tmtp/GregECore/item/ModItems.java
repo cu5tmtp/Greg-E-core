@@ -1,7 +1,6 @@
 package net.cu5tmtp.GregECore.item;
 
 import net.cu5tmtp.GregECore.wandOfPuppetry.AVARITIAWandOfPuppetry;
-import net.cu5tmtp.GregECore.wandOfPuppetry.WandOfPuppetry;
 import net.minecraft.world.item.Item;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;

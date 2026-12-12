@@ -14,7 +14,6 @@ import net.cu5tmtp.GregECore.gregstuff.GregUtils.notCoreStuff.recipe.GregERecipe
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.registries.ForgeRegistries;
 
-import static com.gregtechceu.gtceu.api.pattern.Predicates.blocks;
 import static net.cu5tmtp.GregECore.gregstuff.GregUtils.GregECore.REGISTRATE;
 
 public class NetherDrillRig extends WorkableElectricMultiblockMachine {
