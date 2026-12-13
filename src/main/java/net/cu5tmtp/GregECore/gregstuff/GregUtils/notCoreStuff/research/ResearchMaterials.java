@@ -30,7 +30,12 @@ public final class ResearchMaterials {
     public static final int MAX_VALUE = 10000;
     public static final int STEP = 100;
     public static final int RANGE_SPAN = 200;
-    public static final int BREAK_CHANCE_PER_TEST = 10;
+    public static final double EXACT_BASE = 5.0;
+    public static final double EXACT_MAX = 30.0;
+    public static final double RANGE_BASE = 15.0;
+    public static final double RANGE_MAX = 50.0;
+    public static final double BREAK_STEP_BASE = 30.0;
+    public static final double BREAK_STEP_MIN = 10.0;
 
     private ResearchMaterials() {
     }
@@ -102,8 +107,33 @@ public final class ResearchMaterials {
         stack.getOrCreateTag().putInt(TESTS_TAG, tests);
     }
 
-    public static int breakChance(int tests) {
-        return Math.min(100, tests * BREAK_CHANCE_PER_TEST);
+    public static double gapClosed(int machines) {
+        return 1.0 - Math.pow(0.5, Math.max(0, machines));
+    }
+
+    public static double exactChance(int supercomputers) {
+        return EXACT_BASE + (EXACT_MAX - EXACT_BASE) * gapClosed(supercomputers);
+    }
+
+    public static double rangeChance(int supercomputers) {
+        return RANGE_BASE + (RANGE_MAX - RANGE_BASE) * gapClosed(supercomputers);
+    }
+
+    public static double nothingChance(int supercomputers) {
+        return 100.0 - exactChance(supercomputers) - rangeChance(supercomputers);
+    }
+
+    public static double breakStep(int laboratories) {
+        return BREAK_STEP_BASE - (BREAK_STEP_BASE - BREAK_STEP_MIN) * gapClosed(laboratories);
+    }
+
+    public static double breakChance(int tests, int laboratories) {
+        return Math.min(100.0, tests * breakStep(laboratories));
+    }
+
+    public static String percent(double value) {
+        String text = String.format(java.util.Locale.ROOT, "%.1f", value);
+        return text.endsWith(".0") ? text.substring(0, text.length() - 2) : text;
     }
 
     private static long mix(long z) {

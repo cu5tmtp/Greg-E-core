@@ -13,6 +13,7 @@ public class GreggyItems {
     public static Material MANASTEEL_CABLE, TWILIGHT_ALLOY_CABLE, DESH_CABLE, MALACHITE_CABLE, FORGOTTEN_INGOT_CABLE, BLOOD_INFUSED_CABLE, BACTERIAL_MATTER_CABLE, DRACONIUM_CABLE;
     public static Material AER, AQUA, IGNIS, TERRA, ORDO, PERDITIO;
     public static Material DESH_ROTOR, MALACHITE_ROTOR;
+    public static Material SUPERCOOLED_FRITRIUM;
 
     public static Material buildFluidMaterial(String name, int color, String formula) {
         return new Material.Builder(GregECore.id(name))
@@ -169,6 +170,14 @@ public class GreggyItems {
                 .iconSet(MaterialIconSet.FLUID)
                 .flags(MaterialFlags.DISABLE_DECOMPOSITION)
                 .formula("H₄He₂So*⁺")
+                .buildAndRegister();
+
+        SUPERCOOLED_FRITRIUM = new Material.Builder(GregECore.id("supercooled_fritrium"))
+                .liquid(12)
+                .color(0x7FE8FF)
+                .iconSet(MaterialIconSet.FLUID)
+                .flags(MaterialFlags.DISABLE_DECOMPOSITION)
+                .formula("Fr*❄")
                 .buildAndRegister();
 
         //Essences

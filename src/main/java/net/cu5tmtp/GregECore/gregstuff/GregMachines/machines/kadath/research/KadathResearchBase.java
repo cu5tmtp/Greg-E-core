@@ -3,6 +3,7 @@ package net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.research;
 import com.gregtechceu.gtceu.GTCEu;
 import com.gregtechceu.gtceu.api.data.RotationState;
 import com.gregtechceu.gtceu.api.gui.GuiTextures;
+import com.gregtechceu.gtceu.api.gui.fancy.TabsWidget;
 import com.gregtechceu.gtceu.api.gui.widget.SlotWidget;
 import com.gregtechceu.gtceu.api.machine.IMachineBlockEntity;
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
@@ -23,8 +24,11 @@ import com.lowdragmc.lowdraglib.gui.widget.Widget;
 import com.lowdragmc.lowdraglib.gui.widget.WidgetGroup;
 import com.lowdragmc.lowdraglib.syncdata.annotation.Persisted;
 import com.lowdragmc.lowdraglib.syncdata.field.ManagedFieldHolder;
+import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.research.gui.ResearchNetworkPage;
 import net.cu5tmtp.GregECore.gregstuff.GregUtils.notCoreStuff.recipe.GregERecipeTypes;
+import net.cu5tmtp.GregECore.gregstuff.GregMachines.parts.research.ResearchLinkPortPartMachine;
 import net.cu5tmtp.GregECore.gregstuff.GregUtils.notCoreStuff.research.ResearchMaterials;
+import net.cu5tmtp.GregECore.gregstuff.GregUtils.notCoreStuff.research.ResearchNetwork;
 import net.cu5tmtp.GregECore.gregstuff.GregUtils.notCoreStuff.structure.StructureErrorText;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -91,11 +95,13 @@ public class KadathResearchBase extends WorkableElectricMultiblockMachine implem
         if (material == null || !ResearchMaterials.isResearchMaterial(level, sample)) return;
 
         RandomSource random = level.getRandom();
+        ResearchNetwork.Result network = ResearchNetwork.scan(this);
+        int supercomputers = network.usableSupercomputers();
         int tests = ResearchMaterials.getTests(sample);
-        int breakChance = ResearchMaterials.breakChance(tests);
+        double breakChance = ResearchMaterials.breakChance(tests, network.usableLaboratories());
         results.clear();
 
-        if (breakChance > 0 && random.nextInt(100) < breakChance) {
+        if (breakChance > 0 && random.nextDouble() * 100.0 < breakChance) {
             replaceSample(ItemStack.EMPTY);
             results.add(Component.translatable("gregecore.research_base.destroyed").withStyle(ChatFormatting.DARK_RED));
             return;
@@ -106,13 +112,15 @@ public class KadathResearchBase extends WorkableElectricMultiblockMachine implem
         replaceSample(updated);
 
         int[] values = ResearchMaterials.getValues(level, material);
+        double nothing = ResearchMaterials.nothingChance(supercomputers);
+        double range = ResearchMaterials.rangeChance(supercomputers);
         for (int i = 0; i < ResearchMaterials.PROPERTY_COUNT; i++) {
             Component name = ResearchMaterials.propertyName(i);
-            int roll = random.nextInt(100);
-            if (roll < 50) {
+            double roll = random.nextDouble() * 100.0;
+            if (roll < nothing) {
                 results.add(Component.translatable("gregecore.research_base.result.nothing", name)
                         .withStyle(ChatFormatting.GRAY));
-            } else if (roll < 85) {
+            } else if (roll < nothing + range) {
                 int low = ResearchMaterials.rangeLow(values[i], random);
                 results.add(Component.translatable("gregecore.research_base.result.range", name,
                         String.valueOf(low), String.valueOf(low + ResearchMaterials.RANGE_SPAN))
@@ -130,12 +138,27 @@ public class KadathResearchBase extends WorkableElectricMultiblockMachine implem
             textList.add(Component.translatable("gtceu.multiblock.invalid_structure").withStyle(ChatFormatting.RED));
             return;
         }
+        ResearchNetwork.Result network = ResearchNetwork.scan(this);
+        int supercomputers = network.usableSupercomputers();
+        int laboratories = network.usableLaboratories();
+        if (!network.hasPort()) {
+            textList.add(Component.translatable("gregecore.research_network.no_port").withStyle(ChatFormatting.GRAY));
+        } else if (network.conflict()) {
+            textList.add(Component.translatable("gregecore.research_network.conflict").withStyle(ChatFormatting.RED));
+        } else {
+            textList.add(Component.translatable("gregecore.research_base.network",
+                    String.valueOf(supercomputers), String.valueOf(laboratories)).withStyle(ChatFormatting.LIGHT_PURPLE));
+        }
+        textList.add(Component.translatable("gregecore.research_base.odds",
+                ResearchMaterials.percent(ResearchMaterials.nothingChance(supercomputers)),
+                ResearchMaterials.percent(ResearchMaterials.rangeChance(supercomputers)),
+                ResearchMaterials.percent(ResearchMaterials.exactChance(supercomputers))).withStyle(ChatFormatting.YELLOW));
         ItemStack sample = sampleSlot.getStackInSlot(0);
         if (sample.isEmpty()) {
             textList.add(Component.translatable("gregecore.research_base.insert").withStyle(ChatFormatting.GRAY));
         } else {
             int tests = ResearchMaterials.getTests(sample);
-            int chance = ResearchMaterials.breakChance(tests);
+            double chance = ResearchMaterials.breakChance(tests, laboratories);
             textList.add(Component.translatable("gregecore.research_base.sample", sample.getHoverName())
                     .withStyle(ChatFormatting.GOLD));
             textList.add(Component.translatable("gregecore.research_base.tests", String.valueOf(tests))
@@ -143,7 +166,7 @@ public class KadathResearchBase extends WorkableElectricMultiblockMachine implem
             if (chance <= 0) {
                 textList.add(Component.translatable("gregecore.research_base.safe").withStyle(ChatFormatting.GREEN));
             } else {
-                textList.add(Component.translatable("gregecore.research_base.chance", String.valueOf(chance))
+                textList.add(Component.translatable("gregecore.research_base.chance", ResearchMaterials.percent(chance))
                         .withStyle(ChatFormatting.RED));
             }
         }
@@ -175,6 +198,12 @@ public class KadathResearchBase extends WorkableElectricMultiblockMachine implem
     }
 
     @Override
+    public void attachSideTabs(TabsWidget sideTabs) {
+        super.attachSideTabs(sideTabs);
+        sideTabs.attachSubTab(new ResearchNetworkPage(this));
+    }
+
+    @Override
     public ModularUI createUI(Player entityPlayer) {
         ModularUI ui = super.createUI(entityPlayer);
         ui.registerCloseListener(results::clear);
@@ -196,7 +225,8 @@ public class KadathResearchBase extends WorkableElectricMultiblockMachine implem
                     .aisle("CCC", "C#C", "CCC")
                     .aisle("CCC", "CSC", "CCC")
                     .where('S', Predicates.controller(Predicates.blocks(definition.getBlock())))
-                    .where('C', Predicates.blocks(GTBlocks.HIGH_POWER_CASING.get()))
+                    .where('C', Predicates.blocks(GTBlocks.HIGH_POWER_CASING.get())
+                            .or(Predicates.abilities(ResearchLinkPortPartMachine.RESEARCH_LINK).setMaxGlobalLimited(1)))
                     .where('#', Predicates.any())
                     .build())
             .workableCasingModel(GTCEu.id("block/casings/hpca/high_power_casing"),

@@ -1,0 +1,35 @@
+{
+  "multipart": [
+    {"when": {"OR": [
+      {"north": "true", "east": "true"},
+      {"north": "true", "west": "true"},
+      {"south": "true", "east": "true"},
+      {"south": "true", "west": "true"},
+      {"north": "true", "up": "true"},
+      {"north": "true", "down": "true"},
+      {"south": "true", "up": "true"},
+      {"south": "true", "down": "true"},
+      {"east": "true", "up": "true"},
+      {"east": "true", "down": "true"},
+      {"west": "true", "up": "true"},
+      {"west": "true", "down": "true"},
+      {"north": "false", "east": "false", "up": "false"},
+      {"north": "false", "east": "false", "down": "false"},
+      {"north": "false", "west": "false", "up": "false"},
+      {"north": "false", "west": "false", "down": "false"},
+      {"south": "false", "east": "false", "up": "false"},
+      {"south": "false", "east": "false", "down": "false"},
+      {"south": "false", "west": "false", "up": "false"},
+      {"south": "false", "west": "false", "down": "false"}
+    ]}, "apply": {"model": "gregecore:block/research_conduit_core"}},
+    {"when": {"north": "true", "south": "true", "east": "false", "west": "false", "up": "false", "down": "false"}, "apply": {"model": "gregecore:block/research_conduit_straight"}},
+    {"when": {"north": "false", "south": "false", "east": "true", "west": "true", "up": "false", "down": "false"}, "apply": {"model": "gregecore:block/research_conduit_straight", "y": 90}},
+    {"when": {"north": "false", "south": "false", "east": "false", "west": "false", "up": "true", "down": "true"}, "apply": {"model": "gregecore:block/research_conduit_straight", "x": 90}},
+    {"when": {"north": "true"}, "apply": {"model": "gregecore:block/research_conduit_side"}},
+    {"when": {"east": "true"}, "apply": {"model": "gregecore:block/research_conduit_side", "y": 90}},
+    {"when": {"south": "true"}, "apply": {"model": "gregecore:block/research_conduit_side", "y": 180}},
+    {"when": {"west": "true"}, "apply": {"model": "gregecore:block/research_conduit_side", "y": 270}},
+    {"when": {"up": "true"}, "apply": {"model": "gregecore:block/research_conduit_side", "x": 270}},
+    {"when": {"down": "true"}, "apply": {"model": "gregecore:block/research_conduit_side", "x": 90}}
+  ]
+}

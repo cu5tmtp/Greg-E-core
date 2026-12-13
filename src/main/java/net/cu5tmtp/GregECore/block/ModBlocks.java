@@ -46,6 +46,9 @@ public class ModBlocks {
             registerBlock("frostcore", () -> new Block(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK)));
     public static final RegistryObject<Block> NOZZLE =
             registerBlock("nozzle", () -> new Block(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK)));
+    public static final RegistryObject<Block> RESEARCH_CONDUIT =
+            registerBlock("research_conduit", () -> new ResearchConduitBlock(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK)
+                    .strength(1.5F).noOcclusion()));
 
     public static final BlockEntry<RealityPortalBlock> REALITY_PORTAL = REGISTRATE
             .block("reality_portal", RealityPortalBlock::new)

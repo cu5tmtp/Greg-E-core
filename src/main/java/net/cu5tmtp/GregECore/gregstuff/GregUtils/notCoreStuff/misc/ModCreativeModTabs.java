@@ -36,8 +36,10 @@ import net.cu5tmtp.GregECore.gregstuff.GregMachines.parts.wireless.WirelessEnerg
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.parts.wireless.WirelessSubstationInputHatchPartMachine;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.arsfulguris.ArsFulguris;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.research.KadathResearchBase;
+import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.research.ResearchSupportMachine;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.research.SolarisReficere;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.parts.research.CalibrationBusPartMachine;
+import net.cu5tmtp.GregECore.gregstuff.GregMachines.parts.research.ResearchLinkPortPartMachine;
 import net.cu5tmtp.GregECore.gregstuff.GregUtils.GregECore;
 import net.cu5tmtp.GregECore.item.ModItems;
 import net.minecraft.core.registries.Registries;
@@ -185,6 +187,9 @@ public class ModCreativeModTabs {
                         pOutput.accept(SolarisReficere.SOLARIS_REFICERE.getItem());
                         pOutput.accept(ArsFulguris.ARS_FULGURIS.getItem());
                         pOutput.accept(CalibrationBusPartMachine.CALIBRATION_BUS_MACHINE.getItem());
+                        pOutput.accept(ResearchSupportMachine.RESEARCH_SUPERCOMPUTER.getItem());
+                        pOutput.accept(ResearchSupportMachine.CONTAINMENT_LABORATORY.getItem());
+                        pOutput.accept(ResearchLinkPortPartMachine.RESEARCH_LINK_PORT.getItem());
                         pOutput.accept(ModItems.CALIBRATION_CARD.get());
                         pOutput.accept(ModItems.SOLAR_SLAG.get());
 

@@ -1,0 +1,20 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "gregecore:block/research_conduit",
+    "all": "gregecore:block/research_conduit"
+  },
+  "elements": [
+    {
+      "from": [5, 5, 0],
+      "to": [11, 11, 5],
+      "faces": {
+        "north": {"uv": [5, 5, 11, 11], "texture": "#all"},
+        "east": {"uv": [11, 5, 16, 11], "texture": "#all"},
+        "west": {"uv": [0, 5, 5, 11], "texture": "#all"},
+        "up": {"uv": [0, 5, 5, 11], "texture": "#all", "rotation": 90},
+        "down": {"uv": [0, 5, 5, 11], "texture": "#all", "rotation": 270}
+      }
+    }
+  ]
+}

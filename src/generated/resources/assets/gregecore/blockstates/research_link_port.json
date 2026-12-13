@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "gregecore:block/machine/research_link_port",
+      "x": 90
+    },
+    "facing=east": {
+      "model": "gregecore:block/machine/research_link_port",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "gregecore:block/machine/research_link_port"
+    },
+    "facing=south": {
+      "model": "gregecore:block/machine/research_link_port",
+      "y": 180
+    },
+    "facing=up": {
+      "gtceu:z": 180,
+      "model": "gregecore:block/machine/research_link_port",
+      "x": 270
+    },
+    "facing=west": {
+      "model": "gregecore:block/machine/research_link_port",
+      "y": 270
+    }
+  }
+}

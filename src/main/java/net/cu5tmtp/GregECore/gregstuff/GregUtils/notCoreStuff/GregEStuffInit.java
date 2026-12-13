@@ -18,8 +18,10 @@ import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.reactors.FissionRea
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.reactors.GiantChemicalReactor;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.arsfulguris.ArsFulguris;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.research.KadathResearchBase;
+import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.research.ResearchSupportMachine;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.research.SolarisReficere;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.parts.research.CalibrationBusPartMachine;
+import net.cu5tmtp.GregECore.gregstuff.GregMachines.parts.research.ResearchLinkPortPartMachine;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.single.DimensionalCleaningMaintenance;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.single.EpicParallelControlHatch;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.uhvmulti.UHVMultiRegistry;
@@ -79,6 +81,7 @@ public class GregEStuffInit {
         BigChemicalReactor.init();
         KadathResearchBase.init();
         SolarisReficere.init();
+        ResearchSupportMachine.init();
         ArsFulguris.init();
     }
 
@@ -119,6 +122,7 @@ public class GregEStuffInit {
         WirelessEnergyHatchPartMachine.init();
         WirelessSubstationInputHatchPartMachine.init();
         CalibrationBusPartMachine.init();
+        ResearchLinkPortPartMachine.init();
     }
 
     public static void initHPCAParts(){
