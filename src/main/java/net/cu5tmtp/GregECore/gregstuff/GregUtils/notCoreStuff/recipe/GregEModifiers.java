@@ -6,6 +6,10 @@ import com.gregtechceu.gtceu.api.recipe.RecipeHelper;
 import com.gregtechceu.gtceu.api.recipe.content.ContentModifier;
 import com.gregtechceu.gtceu.api.recipe.modifier.ModifierFunction;
 import com.gregtechceu.gtceu.api.recipe.modifier.ParallelLogic;
+import com.gregtechceu.gtceu.common.data.GTRecipeModifiers;
+import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.arsfulguris.ArsFulguris;
+import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.arsfulguris.MasteryState;
+import net.minecraft.network.chat.Component;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.chillers.BigFreezer;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.chillers.EnhancedBlastChiller;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.dyson.DysonSwarmEnergyCollector;
@@ -283,6 +287,37 @@ public class GregEModifiers {
                 .modifyAllContents(ContentModifier.multiplier(parallelsAvailableEBC))
                 .durationMultiplier(speedBoost)
                 .build();
+    }
+
+    public static ModifierFunction arsFulgurisMastery(MetaMachine machine, GTRecipe recipe) {
+        if (!(machine instanceof ArsFulguris arsFulguris)) {
+            return ModifierFunction.NULL;
+        }
+
+        MasteryState mastery = arsFulguris.getMastery();
+
+        if (recipe.recipeType == GregERecipeTypes.PLASMA_FORGING) {
+            int requiredTier = MasteryState.recipeTier(recipe.data);
+            if (requiredTier > mastery.currentTier()) {
+                return ModifierFunction.cancel(Component.translatable("gregecore.ars_fulguris.tier_too_low",
+                        requiredTier == Integer.MAX_VALUE ? "?" : String.valueOf(requiredTier)));
+            }
+        }
+
+        int parallels = Math.max(1, ParallelLogic.getParallelAmountFast(machine, recipe, mastery.maxParallel()));
+
+        return ModifierFunction.builder()
+                .modifyAllContents(ContentModifier.multiplier(parallels))
+                .durationMultiplier(mastery.durationMultiplier())
+                .parallels(parallels)
+                .build();
+    }
+
+    public static ModifierFunction arsFulgurisOverclock(MetaMachine machine, GTRecipe recipe) {
+        if (machine instanceof ArsFulguris arsFulguris && arsFulguris.getMastery().perfectOverclock()) {
+            return GTRecipeModifiers.OC_PERFECT.getModifier(machine, recipe);
+        }
+        return GTRecipeModifiers.OC_NON_PERFECT.getModifier(machine, recipe);
     }
 }
 

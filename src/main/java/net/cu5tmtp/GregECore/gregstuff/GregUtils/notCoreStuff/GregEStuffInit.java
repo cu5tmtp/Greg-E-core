@@ -16,8 +16,9 @@ import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.reactors.BigChemica
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.reactors.EnhancedFusionReactor;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.reactors.FissionReactor;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.reactors.GiantChemicalReactor;
-import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.research.KadathResearchBase;
-import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.research.SolarisReficere;
+import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.arsfulguris.ArsFulguris;
+import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.research.KadathResearchBase;
+import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.research.SolarisReficere;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.parts.research.CalibrationBusPartMachine;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.single.DimensionalCleaningMaintenance;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.single.EpicParallelControlHatch;
@@ -78,6 +79,7 @@ public class GregEStuffInit {
         BigChemicalReactor.init();
         KadathResearchBase.init();
         SolarisReficere.init();
+        ArsFulguris.init();
     }
 
     public static void initGregEParts(){

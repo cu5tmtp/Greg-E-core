@@ -8,6 +8,7 @@ import com.gregtechceu.gtceu.common.data.GTSoundEntries;
 import com.lowdragmc.lowdraglib.gui.texture.ProgressTexture;
 import com.lowdragmc.lowdraglib.gui.widget.PhantomSlotWidget;
 import com.lowdragmc.lowdraglib.misc.ItemStackTransfer;
+import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.arsfulguris.MasteryState;
 import net.cu5tmtp.GregECore.gregstuff.GregRecipeLogic.WorldEaterDemands;
 import net.cu5tmtp.GregECore.gregstuff.GregUtils.notCoreStuff.misc.GregEGUITextures;
 import net.minecraft.ChatFormatting;
@@ -416,6 +417,20 @@ public class GregERecipeTypes {
                     String name = item == null || item == Items.AIR ? data.getString("research_material") :
                             Language.getInstance().getOrDefault(item.getDescriptionId());
                     return ChatFormatting.GOLD + "Calibration: " + ChatFormatting.WHITE + name;
+                }
+                return null;
+            });
+
+    public static GTRecipeType PLASMA_FORGING = GTRecipeTypes.register("plasma_forging", GTRecipeTypes.MULTIBLOCK)
+            .setMaxIOSize(9, 3, 3, 3)
+            .setEUIO(IO.IN)
+            .setProgressBar(GuiTextures.PROGRESS_BAR_FUSION, ProgressTexture.FillDirection.LEFT_TO_RIGHT)
+            .setSound(GTSoundEntries.ARC)
+            .addDataInfo(data -> {
+                if (data.contains(MasteryState.RECIPE_TIER_KEY)) {
+                    int tier = MasteryState.recipeTier(data);
+                    String shown = tier == Integer.MAX_VALUE ? data.get(MasteryState.RECIPE_TIER_KEY).getAsString() : String.valueOf(tier);
+                    return ChatFormatting.GOLD + "Mastery Tier: " + ChatFormatting.WHITE + shown;
                 }
                 return null;
             });
