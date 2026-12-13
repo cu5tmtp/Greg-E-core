@@ -55,8 +55,10 @@ public class MasteryState {
         return progress[quest.ordinal()] >= quest.target;
     }
 
+    public static final int STARTING_POINTS = 50;
+
     public int earnedPoints() {
-        int points = 0;
+        int points = STARTING_POINTS;
         for (MasteryQuest quest : MasteryQuest.values()) {
             if (isComplete(quest)) {
                 points += quest.reward;

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=false": {
+      "model": "gregecore:block/crepkium_coil"
+    },
+    "active=true": {
+      "model": "gregecore:block/crepkium_coil_active"
+    }
+  }
+}

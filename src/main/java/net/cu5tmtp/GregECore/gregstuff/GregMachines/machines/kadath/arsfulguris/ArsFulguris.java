@@ -13,6 +13,9 @@ import com.gregtechceu.gtceu.api.pattern.Predicates;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.api.recipe.content.Content;
 import com.gregtechceu.gtceu.common.data.GTRecipeTypes;
+import com.lowdragmc.lowdraglib.syncdata.annotation.DescSynced;
+import com.lowdragmc.lowdraglib.syncdata.field.ManagedFieldHolder;
+import net.cu5tmtp.GregECore.gregstuff.GregMachines.renderer.renderRegistries.GregERenederRegistries;
 import net.cu5tmtp.GregECore.block.GreggyBlocks;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.arsfulguris.gui.MasteryQuestPage;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.arsfulguris.gui.MasteryTreePage;
@@ -25,25 +28,42 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.level.block.Block;
+import net.minecraftforge.registries.ForgeRegistries;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 
+import static com.gregtechceu.gtceu.common.data.models.GTMachineModels.createWorkableCasingMachineModel;
 import static net.cu5tmtp.GregECore.gregstuff.GregUtils.GregECore.REGISTRATE;
 
 public class ArsFulguris extends WorkableElectricMultiblockMachine {
 
     public static final String DATA_KEY = "ArsFulguris";
 
+    protected static final ManagedFieldHolder MANAGED_FIELD_HOLDER = new ManagedFieldHolder(
+            ArsFulguris.class, WorkableElectricMultiblockMachine.MANAGED_FIELD_HOLDER);
+
     private final MasteryState mastery = new MasteryState();
+    @DescSynced
+    private int displayTier = 0;
     private TickableSubscription masterySubscription;
 
     public ArsFulguris(IMachineBlockEntity holder, Object... args) {
         super(holder, args);
     }
 
+    @Override
+    public @NotNull ManagedFieldHolder getFieldHolder() {
+        return MANAGED_FIELD_HOLDER;
+    }
+
     public MasteryState getMastery() {
         return mastery;
+    }
+
+    public int getDisplayTier() {
+        return displayTier;
     }
 
     @Override
@@ -77,6 +97,7 @@ public class ArsFulguris extends WorkableElectricMultiblockMachine {
     }
 
     private void applyThreads() {
+        displayTier = mastery.currentTier();
         if (getRecipeLogic() instanceof MultiThreadedRecipeLogic logic) {
             logic.setMaxThreads(mastery.maxThreads());
         }
@@ -170,6 +191,7 @@ public class ArsFulguris extends WorkableElectricMultiblockMachine {
     @Override
     public void loadCustomPersistedData(@NotNull CompoundTag tag) {
         mastery.load(tag.getCompound(DATA_KEY));
+        displayTier = mastery.currentTier();
         super.loadCustomPersistedData(tag);
     }
 
@@ -203,23 +225,61 @@ public class ArsFulguris extends WorkableElectricMultiblockMachine {
         textList.add(Component.translatable("gregecore.ars_fulguris.display.hint").withStyle(ChatFormatting.GRAY));
     }
 
+    private static Block registryBlock(String id) {
+        return ForgeRegistries.BLOCKS.getValue(ResourceLocation.parse(id));
+    }
+
     public static final MachineDefinition ARS_FULGURIS = REGISTRATE
             .multiblock("ars_fulguris", ArsFulguris::new)
             .rotationState(RotationState.NON_Y_AXIS)
             .recipeTypes(GTRecipeTypes.BLAST_RECIPES, GregERecipeTypes.PLASMA_FORGING)
             .recipeModifiers(GregEModifiers::arsFulgurisMastery, GregEModifiers::arsFulgurisOverclock)
-            .appearanceBlock(GreggyBlocks.PLASMA_PROOF_CASING)
+            .appearanceBlock(GreggyBlocks.UMBRAL_CASING)
             .pattern(definition -> FactoryBlockPattern.start()
-                    .aisle("CCC", "CCC", "CCC")
-                    .aisle("CCC", "C#C", "CCC")
-                    .aisle("CCC", "CSC", "CCC")
+                    .aisle("bbbbbbbbbcdddcbbbbbbbbb", "bbbbbbbbbceeecbbbbbbbbb", "bbbbbbbbbceeecbbbbbbbbb", "bbbbbbbbbceeecbbbbbbbbb", "bbbbbbbbbcdddcbbbbbbbbb", "bbbbbbbbbcbfbcbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb")
+                    .aisle("bbbbbbbbbdaaadbbbbbbbbb", "bbbbbbbbbegggebbbbbbbbb", "bbbbbbbbbegggebbbbbbbbb", "bbbbbbbbbegggebbbbbbbbb", "bbbbbbbbbdhahdbbbbbbbbb", "bbbbbbbbbbfffbbbbbbbbbb", "bbbbbbbbbbcfcbbbbbbbbbb", "bbbbbbbbbbbcbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb")
+                    .aisle("bbbbbbbbbdaaadbbbbbbbbb", "bbbbbbbbbegbgebbbbbbbbb", "bbbbbbbbbegbgebbbbbbbbb", "bbbbbbbbbegbgebbbbbbbbb", "bbbbbbbbbdaaadbbbbbbbbb", "bbbbbbbbbfffffbbbbbbbbb", "bbbbbbbbbbfffbbbbbbbbbb", "bbbbbbbbbbcfcbbbbbbbbbb", "bbbbbbbbbbbfbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb")
+                    .aisle("bbbbbbbbbdaaadbbbbbbbbb", "bbbbbbbbbegggebbbbbbbbb", "bbbbbbbbbegggebbbbbbbbb", "bbbbbbbbbegggebbbbbbbbb", "bbbbbbbbbdhahdbbbbbbbbb", "bbbbbbbbbbfffbbbbbbbbbb", "bbbbbbbbbbcfcbbbbbbbbbb", "bbbbbbbbbbbcbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb")
+                    .aisle("bbbbbbbbbcdddcbbbbbbbbb", "bbbbbbbbbceeecbbbbbbbbb", "bbbbbbbbbceeecbbbbbbbbb", "bbbbbbbbbceeecbbbbbbbbb", "bbbbbbbbbcdddcbbbbbbbbb", "bbbbbbbbbcbfbcbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb")
+                    .aisle("bbbbbbbbbcidicbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb")
+                    .aisle("bbbbbbbbbcidicbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb")
+                    .aisle("bbbbbbbbciiiiicbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb")
+                    .aisle("bbbbbbbcihhihhicbbbbbbb", "bbbbbbbbbbbcbbbbbbbbbbb", "bbbbbbbbbbbcbbbbbbbbbbb", "bbbbbbbbbbbcbbbbbbbbbbb", "bbbbbbbbbbbcbbbbbbbbbbb", "bbbbbbbbbbcccbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb")
+                    .aisle("cdddcccihhhihhhicccdddc", "ceeecbbbbjgggjbbbbceeec", "ceeecbbbbjgggjbbbbceeec", "ceeecbbbbjgggjbbbbceeec", "cdddcbbbbjgggjbbbbcdddc", "cbfbcbbbbckkkcbbbbcbfbc", "bbbbbbbbbbbcbbbbbbbbbbb", "bbbbbbbbbbbcbbbbbbbbbbb", "bbbbbbbbbbbcbbbbbbbbbbb", "bbbbbbbbbbbcbbbbbbbbbbb", "bbbbbbbbbbbcbbbbbbbbbbb", "bbbbbbbbbblklbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb")
+                    .aisle("daaadiiihhhihhhiiidaaad", "egggebbbbgbbbgbbbbeggge", "egggebbbbgbbbgbbbbeggge", "egggebbbbgbbbgbbbbeggge", "dhahdbbbbgbbbgbbbbdhahd", "bfffbbbbckbbbkcbbbbfffb", "bcfcbbbbbbgggbbbbbbcfcb", "bbcbbbbbbbgggbbbbbbbbbb", "bbbbbbbbbbjjjbbbbbbbbbb", "bbbbbbbbbbgggbbbbbbbbbb", "bbbbbbbbbbgggbbbbbbbbbb", "bbbbbbbbblllllbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb")
+                    .aisle("daaadddiiiiiiiiidddaaad", "egbgebbbcgbbbgcbbbegbge", "egbgebbbcgbbbgcbbbegbge", "egbgebbbcgbbbgcbbbegbge", "daaadbbbcgbbbgcbbbdaaad", "fffffbbbckbbbkcbbbfffff", "bfffbbbbbcgbgcbbbbbfffb", "bcfcbbbbbcgbgcbbbbbcfcb", "bbfbbbbbbcjbjcbbbbbbfbb", "bbbbbbbbbcgbgcbbbbbbbbb", "bbbbbbbbbcgbgcbbbbbbbbb", "bbbbbbbbbklmlkbbbbbbbbb", "bbbbbbbbbbbnbbbbbbbbbbb")
+                    .aisle("daaadiiihhhihhhiiidaaad", "egggebbbbgbbbgbbbbeggge", "egggebbbbgbbbgbbbbeggge", "egggebbbbgbbbgbbbbeggge", "dhahdbbbbgbbbgbbbbdhahd", "bfffbbbbckbbbkcbbbbfffb", "bcfcbbbbbbgggbbbbbbcfcb", "bbcbbbbbbbgggbbbbbbbcbb", "bbbbbbbbbbjjjbbbbbbbbbb", "bbbbbbbbbbgggbbbbbbbbbb", "bbbbbbbbbbgggbbbbbbbbbb", "bbbbbbbbblllllbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb")
+                    .aisle("cdddcccihhhihhhicccdddc", "ceeecbbbbjgggjbbbbceeec", "ceeecbbbbjgggjbbbbceeec", "ceeecbbbbjgggjbbbbceeec", "cdddcbbbbjgggjbbbbcdddc", "cbfbcbbbbckkkcbbbbcbfbc", "bbbbbbbbbbbcbbbbbbbbbbb", "bbbbbbbbbbbcbbbbbbbbbbb", "bbbbbbbbbbbcbbbbbbbbbbb", "bbbbbbbbbbbcbbbbbbbbbbb", "bbbbbbbbbbbcbbbbbbbbbbb", "bbbbbbbbbblklbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb")
+                    .aisle("bbbbbbbcihhihhicbbbbbbb", "bbbbbbbbbbbcbbbbbbbbbbb", "bbbbbbbbbbbcbbbbbbbbbbb", "bbbbbbbbbbbcbbbbbbbbbbb", "bbbbbbbbbbbcbbbbbbbbbbb", "bbbbbbbbbbcccbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb")
+                    .aisle("bbbbbbbbciiiiicbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb")
+                    .aisle("bbbbbbbbbcidicbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb")
+                    .aisle("bbbbbbbbbcidicbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb")
+                    .aisle("bbbbbbbbbcdddcbbbbbbbbb", "bbbbbbbbbceeecbbbbbbbbb", "bbbbbbbbbceeecbbbbbbbbb", "bbbbbbbbbceeecbbbbbbbbb", "bbbbbbbbbcdddcbbbbbbbbb", "bbbbbbbbbcbfbcbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb")
+                    .aisle("bbbbbbbbbdaaadbbbbbbbbb", "bbbbbbbbbegggebbbbbbbbb", "bbbbbbbbbegggebbbbbbbbb", "bbbbbbbbbegggebbbbbbbbb", "bbbbbbbbbdhahdbbbbbbbbb", "bbbbbbbbbbfffbbbbbbbbbb", "bbbbbbbbbbcfcbbbbbbbbbb", "bbbbbbbbbbbcbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb")
+                    .aisle("bbbbbbbbbdaaadbbbbbbbbb", "bbbbbbbbbegbgebbbbbbbbb", "bbbbbbbbbegbgebbbbbbbbb", "bbbbbbbbbegbgebbbbbbbbb", "bbbbbbbbbdaaadbbbbbbbbb", "bbbbbbbbbfffffbbbbbbbbb", "bbbbbbbbbbfffbbbbbbbbbb", "bbbbbbbbbbcfcbbbbbbbbbb", "bbbbbbbbbbbfbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb")
+                    .aisle("bbbbbbbbbdaaadbbbbbbbbb", "bbbbbbbbbegggebbbbbbbbb", "bbbbbbbbbegggebbbbbbbbb", "bbbbbbbbbegggebbbbbbbbb", "bbbbbbbbbdhahdbbbbbbbbb", "bbbbbbbbbbfffbbbbbbbbbb", "bbbbbbbbbbcfcbbbbbbbbbb", "bbbbbbbbbbbcbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb")
+                    .aisle("bbbbbbbbbcdSdcbbbbbbbbb", "bbbbbbbbbceeecbbbbbbbbb", "bbbbbbbbbceeecbbbbbbbbb", "bbbbbbbbbceeecbbbbbbbbb", "bbbbbbbbbcdddcbbbbbbbbb", "bbbbbbbbbcbfbcbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb", "bbbbbbbbbbbbbbbbbbbbbbb")
                     .where('S', Predicates.controller(Predicates.blocks(definition.getBlock())))
-                    .where('C', Predicates.blocks(GreggyBlocks.PLASMA_PROOF_CASING.get())
+                    .where('a', Predicates.blocks(GreggyBlocks.BURGUNDY_RIBBED_CASING.get()))
+                    .where('b', Predicates.any())
+                    .where('c', Predicates.blocks(registryBlock("gtceu:hastelloy_c_276_frame")))
+                    .where('d', Predicates.blocks(GreggyBlocks.UMBRAL_CASING.get())
                             .or(Predicates.autoAbilities(definition.getRecipeTypes())))
-                    .where('#', Predicates.any())
+                    .where('e', Predicates.blocks(registryBlock("gtceu:laminated_glass")))
+                    .where('f', Predicates.blocks(GreggyBlocks.HELIUM_FLUX_CASING.get()))
+                    .where('g', Predicates.blocks(GreggyBlocks.CREPKIUM_COIL.get()))
+                    .where('h', Predicates.blocks(registryBlock("gtceu:secure_maceration_casing")))
+                    .where('i', Predicates.blocks(registryBlock("gtceu:high_temperature_smelting_casing")))
+                    .where('j', Predicates.blocks(GreggyBlocks.PTFE_FIREBOX.get()))
+                    .where('k', Predicates.blocks(GreggyBlocks.PTFE_ENGINE_INTAKE.get()))
+                    .where('l', Predicates.blocks(registryBlock("gtceu:nonconducting_casing")))
+                    .where('m', Predicates.blocks(registryBlock("avaritia:infinity")))
+                    .where('n', Predicates.blocks(registryBlock("avaritia:extreme_anvil")))
                     .build())
-            .workableCasingModel(ResourceLocation.parse("gregecore:block/casings/solar/plasma_proof_casing"),
+            .model(createWorkableCasingMachineModel(
+                    ResourceLocation.parse("gregecore:block/casings/solar/umbral_casing"),
                     ResourceLocation.parse("gtceu:block/multiblock/fusion_reactor"))
+                    .andThen(b -> b.addDynamicRenderer(GregERenederRegistries::createArsFulgurisRender)))
             .tooltips(Component.translatable("info.gregecore.dashline"))
             .tooltips(Component.translatable("info.gregecore.ars_fulguris1").withStyle(style -> style.withColor(0xFFD700)))
             .tooltips(Component.translatable("info.gregecore.dashline"))
