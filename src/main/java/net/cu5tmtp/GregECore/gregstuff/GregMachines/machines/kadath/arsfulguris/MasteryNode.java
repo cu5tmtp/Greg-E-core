@@ -1,6 +1,7 @@
 package net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.arsfulguris;
 
 import com.gregtechceu.gtceu.api.GTValues;
+import com.gregtechceu.gtceu.common.data.GTItems;
 import com.gregtechceu.gtceu.common.data.machines.GCYMMachines;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.parts.threadParts.ThreadT1OverclockPartMachine;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.parts.threadParts.ThreadT1PartMachine;
@@ -21,10 +22,10 @@ public enum MasteryNode {
     SPEED_2(Branch.SPEED, 2, 1, 15),
     SPEED_3(Branch.SPEED, 3, 2, 15),
     SPEED_4(Branch.SPEED, 4, 2, 45),
-    PARALLEL_1(Branch.PARALLEL, 1, 1, 4),
-    PARALLEL_2(Branch.PARALLEL, 2, 1, 16),
-    PARALLEL_3(Branch.PARALLEL, 3, 2, 64),
-    PARALLEL_4(Branch.PARALLEL, 4, 2, 256),
+    PARALLEL_1(Branch.PARALLEL, 1, 1, 32),
+    PARALLEL_2(Branch.PARALLEL, 2, 1, 128),
+    PARALLEL_3(Branch.PARALLEL, 3, 2, 512),
+    PARALLEL_4(Branch.PARALLEL, 4, 2, 1024),
     THREADING_1(Branch.THREADING, 1, 2, 2),
     THREADING_2(Branch.THREADING, 2, 2, 4),
     THREADING_3(Branch.THREADING, 3, 2, 6),
@@ -59,7 +60,12 @@ public enum MasteryNode {
 
     public ItemStack icon() {
         return switch (branch) {
-            case SPEED -> new ItemStack(isPerfectOverclock() ? Items.CLOCK : branch.icon);
+            case SPEED -> switch (level) {
+                case 1 -> GTItems.CONVEYOR_MODULE_IV.asStack();
+                case 2 -> GTItems.CONVEYOR_MODULE_LuV.asStack();
+                case 3 -> GTItems.CONVEYOR_MODULE_ZPM.asStack();
+                default -> GTItems.CONVEYOR_MODULE_UV.asStack();
+            };
             case PARALLEL -> new ItemStack(GCYMMachines.PARALLEL_HATCH[GTValues.IV + level - 1].getItem());
             case THREADING -> new ItemStack(switch (level) {
                 case 1 -> ThreadT1OverclockPartMachine.THREADING_1_O_MACHINE.getItem();
