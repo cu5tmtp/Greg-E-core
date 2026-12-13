@@ -138,27 +138,12 @@ public class KadathResearchBase extends WorkableElectricMultiblockMachine implem
             textList.add(Component.translatable("gtceu.multiblock.invalid_structure").withStyle(ChatFormatting.RED));
             return;
         }
-        ResearchNetwork.Result network = ResearchNetwork.scan(this);
-        int supercomputers = network.usableSupercomputers();
-        int laboratories = network.usableLaboratories();
-        if (!network.hasPort()) {
-            textList.add(Component.translatable("gregecore.research_network.no_port").withStyle(ChatFormatting.GRAY));
-        } else if (network.conflict()) {
-            textList.add(Component.translatable("gregecore.research_network.conflict").withStyle(ChatFormatting.RED));
-        } else {
-            textList.add(Component.translatable("gregecore.research_base.network",
-                    String.valueOf(supercomputers), String.valueOf(laboratories)).withStyle(ChatFormatting.LIGHT_PURPLE));
-        }
-        textList.add(Component.translatable("gregecore.research_base.odds",
-                ResearchMaterials.percent(ResearchMaterials.nothingChance(supercomputers)),
-                ResearchMaterials.percent(ResearchMaterials.rangeChance(supercomputers)),
-                ResearchMaterials.percent(ResearchMaterials.exactChance(supercomputers))).withStyle(ChatFormatting.YELLOW));
         ItemStack sample = sampleSlot.getStackInSlot(0);
         if (sample.isEmpty()) {
             textList.add(Component.translatable("gregecore.research_base.insert").withStyle(ChatFormatting.GRAY));
         } else {
             int tests = ResearchMaterials.getTests(sample);
-            double chance = ResearchMaterials.breakChance(tests, laboratories);
+            double chance = ResearchMaterials.breakChance(tests, ResearchNetwork.scan(this).usableLaboratories());
             textList.add(Component.translatable("gregecore.research_base.sample", sample.getHoverName())
                     .withStyle(ChatFormatting.GOLD));
             textList.add(Component.translatable("gregecore.research_base.tests", String.valueOf(tests))

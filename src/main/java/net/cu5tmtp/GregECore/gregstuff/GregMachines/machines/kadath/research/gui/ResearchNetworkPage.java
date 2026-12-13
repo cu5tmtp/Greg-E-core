@@ -55,12 +55,34 @@ public class ResearchNetworkPage implements IFancyUIProvider {
         int supercomputers = network.usableSupercomputers();
         int laboratories = network.usableLaboratories();
 
+        text.add(Component.empty());
+        text.add(Component.translatable("gregecore.research_tab.odds").withStyle(ChatFormatting.GOLD));
+        text.add(Component.translatable("gregecore.research_tab.nothing",
+                ResearchMaterials.percent(ResearchMaterials.nothingChance(supercomputers))).withStyle(ChatFormatting.GRAY));
+        text.add(Component.translatable("gregecore.research_tab.range",
+                ResearchMaterials.percent(ResearchMaterials.rangeChance(supercomputers))).withStyle(ChatFormatting.YELLOW));
+        text.add(Component.translatable("gregecore.research_tab.exact",
+                ResearchMaterials.percent(ResearchMaterials.exactChance(supercomputers))).withStyle(ChatFormatting.GREEN));
+        text.add(Component.translatable("gregecore.research_tab.next_supercomputer",
+                ResearchMaterials.percent(ResearchMaterials.rangeChance(supercomputers + 1)),
+                ResearchMaterials.percent(ResearchMaterials.exactChance(supercomputers + 1))).withStyle(ChatFormatting.DARK_GRAY));
+
+        text.add(Component.empty());
+        text.add(Component.translatable("gregecore.research_tab.breaking").withStyle(ChatFormatting.GOLD));
+        text.add(Component.translatable("gregecore.research_tab.break_step",
+                ResearchMaterials.percent(ResearchMaterials.breakStep(laboratories))).withStyle(ChatFormatting.RED));
+        text.add(Component.translatable("gregecore.research_tab.next_laboratory",
+                ResearchMaterials.percent(ResearchMaterials.breakStep(laboratories + 1))).withStyle(ChatFormatting.DARK_GRAY));
+        if (network.conflict()) {
+            text.add(Component.translatable("gregecore.research_tab.bonuses_disabled").withStyle(ChatFormatting.RED));
+        }
+
+        text.add(Component.empty());
+        text.add(Component.translatable("gregecore.research_tab.network").withStyle(ChatFormatting.GOLD));
         if (!network.hasPort()) {
             text.add(Component.translatable("gregecore.research_network.no_port").withStyle(ChatFormatting.GRAY));
         } else if (network.conflict()) {
-            text.add(Component.translatable("gregecore.research_network.conflict").withStyle(ChatFormatting.RED));
-            text.add(Component.translatable("gregecore.research_tab.conflict_info").withStyle(ChatFormatting.GRAY));
-        } else {
+            text.add(Component.translatable("gregecore.research_network.conflict").withStyle(ChatFormatting.RED));        } else {
             text.add(Component.translatable("gregecore.research_base.network",
                     String.valueOf(supercomputers), String.valueOf(laboratories)).withStyle(ChatFormatting.LIGHT_PURPLE));
         }
@@ -83,25 +105,6 @@ public class ResearchNetworkPage implements IFancyUIProvider {
         if (!any) {
             text.add(Component.translatable("gregecore.research_tab.no_devices").withStyle(ChatFormatting.GRAY));
         }
-
-        text.add(Component.empty());
-        text.add(Component.translatable("gregecore.research_tab.odds").withStyle(ChatFormatting.GOLD));
-        text.add(Component.translatable("gregecore.research_tab.nothing",
-                ResearchMaterials.percent(ResearchMaterials.nothingChance(supercomputers))).withStyle(ChatFormatting.GRAY));
-        text.add(Component.translatable("gregecore.research_tab.range",
-                ResearchMaterials.percent(ResearchMaterials.rangeChance(supercomputers))).withStyle(ChatFormatting.YELLOW));
-        text.add(Component.translatable("gregecore.research_tab.exact",
-                ResearchMaterials.percent(ResearchMaterials.exactChance(supercomputers))).withStyle(ChatFormatting.GREEN));
-        text.add(Component.translatable("gregecore.research_tab.next_supercomputer",
-                ResearchMaterials.percent(ResearchMaterials.rangeChance(supercomputers + 1)),
-                ResearchMaterials.percent(ResearchMaterials.exactChance(supercomputers + 1))).withStyle(ChatFormatting.DARK_GRAY));
-
-        text.add(Component.empty());
-        text.add(Component.translatable("gregecore.research_tab.breaking").withStyle(ChatFormatting.GOLD));
-        text.add(Component.translatable("gregecore.research_tab.break_step",
-                ResearchMaterials.percent(ResearchMaterials.breakStep(laboratories))).withStyle(ChatFormatting.RED));
-        text.add(Component.translatable("gregecore.research_tab.next_laboratory",
-                ResearchMaterials.percent(ResearchMaterials.breakStep(laboratories + 1))).withStyle(ChatFormatting.DARK_GRAY));
     }
 
     private Component deviceLine(ResearchNetwork.Device device) {
