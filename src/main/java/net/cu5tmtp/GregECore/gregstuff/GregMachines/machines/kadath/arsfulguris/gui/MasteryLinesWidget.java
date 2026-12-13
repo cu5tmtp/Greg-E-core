@@ -13,8 +13,8 @@ public class MasteryLinesWidget extends Widget {
 
     private final ArsFulguris machine;
 
-    public MasteryLinesWidget(ArsFulguris machine, int size) {
-        super(0, 0, size, size);
+    public MasteryLinesWidget(ArsFulguris machine, int width, int height) {
+        super(0, 0, width, height);
         this.machine = machine;
     }
 
@@ -29,14 +29,21 @@ public class MasteryLinesWidget extends Widget {
         Position origin = getPosition();
         int half = MasteryNodeWidget.SIZE / 2;
         for (MasteryNode node : MasteryNode.values()) {
-            MasteryNode previous = node.previous();
-            int fromX = origin.x + MasteryTreePage.nodeX(previous) + half;
-            int fromY = origin.y + MasteryTreePage.nodeY(previous) + half;
+            MasteryNode parent = node.parent();
+            int fromX = origin.x + MasteryTreePage.nodeX(parent) + half;
+            int fromY = origin.y + MasteryTreePage.nodeY(parent) + half;
             int toX = origin.x + MasteryTreePage.nodeX(node) + half;
             int toY = origin.y + MasteryTreePage.nodeY(node) + half;
+            int midX = (fromX + toX) / 2;
             int color = machine.getMastery().owns(node) ? 0xFF000000 | node.branch.color : 0xFF3C3C46;
-            graphics.fill(Math.min(fromX, toX) - 1, Math.min(fromY, toY) - 1,
-                    Math.max(fromX, toX) + 1, Math.max(fromY, toY) + 1, color);
+            line(graphics, fromX, fromY, midX, fromY, color);
+            line(graphics, midX, fromY, midX, toY, color);
+            line(graphics, midX, toY, toX, toY, color);
         }
+    }
+
+    @OnlyIn(Dist.CLIENT)
+    private static void line(GuiGraphics graphics, int x1, int y1, int x2, int y2, int color) {
+        graphics.fill(Math.min(x1, x2) - 1, Math.min(y1, y2) - 1, Math.max(x1, x2) + 1, Math.max(y1, y2) + 1, color);
     }
 }

@@ -17,14 +17,55 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Items;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.EnumMap;
 import java.util.List;
+import java.util.Map;
 
 public class MasteryTreePage implements IFancyUIProvider {
 
-    public static final int STEP = 34;
-    public static final int MARGIN = 24;
-    public static final int MAP_SIZE = 2 * (4 * STEP + MARGIN) + MasteryNodeWidget.SIZE;
-    public static final int ROOT = (MAP_SIZE - MasteryNodeWidget.SIZE) / 2;
+    public static final int COLUMN = 40;
+    public static final int ROW = 26;
+    public static final int MARGIN = 16;
+
+    private static final Map<MasteryNode, Integer> DEPTH = new EnumMap<>(MasteryNode.class);
+    private static final Map<MasteryNode, Float> ROWS = new EnumMap<>(MasteryNode.class);
+    private static final float ROOT_ROW;
+    private static final int MAX_DEPTH;
+    private static final int LEAVES;
+    public static final int MAP_WIDTH_TOTAL;
+    public static final int MAP_HEIGHT_TOTAL;
+
+    static {
+        int[] leaves = {0};
+        ROOT_ROW = layout(null, 0, leaves);
+        LEAVES = leaves[0];
+        int maxDepth = 0;
+        for (int depth : DEPTH.values()) {
+            maxDepth = Math.max(maxDepth, depth);
+        }
+        MAX_DEPTH = maxDepth;
+        MAP_WIDTH_TOTAL = 2 * MARGIN + MAX_DEPTH * COLUMN + MasteryNodeWidget.SIZE;
+        MAP_HEIGHT_TOTAL = 2 * MARGIN + Math.max(0, LEAVES - 1) * ROW + MasteryNodeWidget.SIZE;
+    }
+
+    private static float layout(@Nullable MasteryNode node, int depth, int[] leaves) {
+        List<MasteryNode> children = MasteryNode.childrenOf(node);
+        float row;
+        if (children.isEmpty()) {
+            row = leaves[0]++;
+        } else {
+            float total = 0;
+            for (MasteryNode child : children) {
+                total += layout(child, depth + 1, leaves);
+            }
+            row = total / children.size();
+        }
+        if (node != null) {
+            DEPTH.put(node, depth);
+            ROWS.put(node, row);
+        }
+        return row;
+    }
 
     private static final int WIDTH = 256;
     private static final int HEIGHT = 186;
@@ -40,11 +81,11 @@ public class MasteryTreePage implements IFancyUIProvider {
     }
 
     public static int nodeX(@Nullable MasteryNode node) {
-        return node == null ? ROOT : ROOT + node.branch.dx * STEP * node.level;
+        return MARGIN + (node == null ? 0 : DEPTH.get(node)) * COLUMN;
     }
 
     public static int nodeY(@Nullable MasteryNode node) {
-        return node == null ? ROOT : ROOT + node.branch.dy * STEP * node.level;
+        return MARGIN + Math.round((node == null ? ROOT_ROW : ROWS.get(node)) * ROW);
     }
 
     @Override
@@ -64,13 +105,13 @@ public class MasteryTreePage implements IFancyUIProvider {
         DraggableScrollableWidgetGroup map = new MasteryViewportGroup(MAP_X, MAP_Y, MAP_WIDTH, MAP_HEIGHT);
         map.setDraggable(true);
         map.setBackground(new ColorRectTexture(0xFF0B0B12));
-        map.addWidget(new MasteryLinesWidget(machine, MAP_SIZE));
+        map.addWidget(new MasteryLinesWidget(machine, MAP_WIDTH_TOTAL, MAP_HEIGHT_TOTAL));
         map.addWidget(new MasteryNodeWidget(machine, null, nodeX(null), nodeY(null)));
         for (MasteryNode node : MasteryNode.values()) {
             map.addWidget(new MasteryNodeWidget(machine, node, nodeX(node), nodeY(node)));
         }
-        map.setScrollXOffset(ROOT + MasteryNodeWidget.SIZE / 2 - MAP_WIDTH / 2);
-        map.setScrollYOffset(ROOT + MasteryNodeWidget.SIZE / 2 - MAP_HEIGHT / 2);
+        map.setScrollXOffset(0);
+        map.setScrollYOffset(Math.max(0, nodeY(null) + MasteryNodeWidget.SIZE / 2 - MAP_HEIGHT / 2));
         group.addWidget(map);
         return group;
     }

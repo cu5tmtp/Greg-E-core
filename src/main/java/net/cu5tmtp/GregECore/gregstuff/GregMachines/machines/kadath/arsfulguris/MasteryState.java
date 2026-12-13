@@ -13,6 +13,7 @@ public class MasteryState {
 
     public static final int MAX_TIER = 3;
     public static final String RECIPE_TIER_KEY = "tier";
+    private static final int TREE_VERSION = 2;
 
     private final EnumSet<MasteryNode> owned = EnumSet.noneOf(MasteryNode.class);
     private final long[] progress = new long[MasteryQuest.values().length];
@@ -55,7 +56,7 @@ public class MasteryState {
         return progress[quest.ordinal()] >= quest.target;
     }
 
-    public static final int STARTING_POINTS = 50;
+    public static final int STARTING_POINTS = 0;
 
     public int earnedPoints() {
         int points = STARTING_POINTS;
@@ -103,8 +104,12 @@ public class MasteryState {
         if (owned.contains(node)) {
             return NodeStatus.OWNED;
         }
-        MasteryNode previous = node.previous();
-        if (previous != null && !owned.contains(previous)) {
+        MasteryNode parent = node.parent();
+        if (parent != null && !owned.contains(parent)) {
+            return NodeStatus.LOCKED;
+        }
+        MasteryNode requiredTier = node.requiredTier();
+        if (requiredTier != null && !owned.contains(requiredTier)) {
             return NodeStatus.LOCKED;
         }
         return availablePoints() >= node.cost ? NodeStatus.AVAILABLE : NodeStatus.TOO_EXPENSIVE;
@@ -149,21 +154,38 @@ public class MasteryState {
     }
 
     public int maxParallel() {
-        return bestValue(MasteryNode.Branch.PARALLEL);
+        int parallels = Math.max(1, sum(MasteryNode.Branch.PARALLEL));
+        for (MasteryNode node : owned) {
+            if (node.branch == MasteryNode.Branch.MULTIPLIER) {
+                parallels *= node.value;
+            }
+        }
+        return parallels;
     }
 
     public int maxThreads() {
-        return bestValue(MasteryNode.Branch.THREADING);
+        return Math.max(1, sum(MasteryNode.Branch.THREADING));
     }
 
-    private int bestValue(MasteryNode.Branch branch) {
-        int best = 1;
+    private int sum(MasteryNode.Branch branch) {
+        int total = 0;
         for (MasteryNode node : owned) {
             if (node.branch == branch) {
-                best = Math.max(best, node.value);
+                total += node.value;
             }
         }
-        return best;
+        return total;
+    }
+
+    private boolean isValidTree() {
+        for (MasteryNode node : owned) {
+            MasteryNode parent = node.parent();
+            MasteryNode requiredTier = node.requiredTier();
+            if ((parent != null && !owned.contains(parent)) || (requiredTier != null && !owned.contains(requiredTier))) {
+                return false;
+            }
+        }
+        return true;
     }
 
     public boolean add(MasteryQuest.Type type, long amount, IntPredicate param) {
@@ -235,6 +257,7 @@ public class MasteryState {
             nodes.add(StringTag.valueOf(node.name()));
         }
         tag.put("Owned", nodes);
+        tag.putInt("TreeVersion", TREE_VERSION);
         CompoundTag quests = new CompoundTag();
         for (MasteryQuest quest : MasteryQuest.values()) {
             long value = progress[quest.ordinal()];
@@ -254,11 +277,13 @@ public class MasteryState {
             highestTier = 0;
             return;
         }
-        ListTag nodes = tag.getList("Owned", Tag.TAG_STRING);
-        for (int i = 0; i < nodes.size(); i++) {
-            MasteryNode node = MasteryNode.byName(nodes.getString(i));
-            if (node != null) {
-                owned.add(node);
+        if (tag.getInt("TreeVersion") == TREE_VERSION) {
+            ListTag nodes = tag.getList("Owned", Tag.TAG_STRING);
+            for (int i = 0; i < nodes.size(); i++) {
+                MasteryNode node = MasteryNode.byName(nodes.getString(i));
+                if (node != null) {
+                    owned.add(node);
+                }
             }
         }
         CompoundTag quests = tag.getCompound("Quests");
@@ -270,7 +295,7 @@ public class MasteryState {
         }
         highestTier = Math.max(0, Math.min(MAX_TIER, tag.getInt("HighestTier")));
         highestTier = Math.max(highestTier, currentTier());
-        if (availablePoints() < 0) {
+        if (availablePoints() < 0 || !isValidTree()) {
             owned.clear();
         }
     }
