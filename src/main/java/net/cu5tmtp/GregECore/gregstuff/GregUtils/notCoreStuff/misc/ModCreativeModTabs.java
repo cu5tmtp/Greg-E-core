@@ -129,6 +129,10 @@ public class ModCreativeModTabs {
                         for (var casing : GreggyBlocks.CTM_CASINGS) {
                             pOutput.accept(casing.get().asItem());
                         }
+                        for (var layer : GreggyBlocks.SUN_LAYERS) {
+                            pOutput.accept(layer.get().asItem());
+                        }
+                        pOutput.accept(ModItems.CHRONO_STASIS_ANCHOR.get());
                         pOutput.accept(ConvergenceMatrix.CONVERGENCEMATRIX.getItem());
 
                         for (MachineDefinition box : UHVMultiRegistry.ALL_MACHINES) {

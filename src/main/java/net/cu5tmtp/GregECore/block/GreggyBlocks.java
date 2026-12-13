@@ -10,6 +10,8 @@ import com.tterrag.registrate.util.entry.BlockEntry;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.cleanroom.DimensionalFilterType;
 import net.cu5tmtp.GregECore.gregstuff.GregUtils.GregECore;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.world.level.block.Block;
@@ -72,6 +74,29 @@ public class GreggyBlocks {
     public static final BlockEntry<Block> SHADOWSTEEL_CASING = ctmCasing("shadowsteel_casing", "Shadowsteel Casing");
     public static final BlockEntry<Block> GARNET_TRIMMED_CASING = ctmCasing("garnet_trimmed_casing", "Garnet Trimmed Casing");
     public static final BlockEntry<Block> BURGUNDY_RIBBED_CASING = ctmCasing("burgundy_ribbed_casing", "Burgundy Ribbed Casing");
+
+    private static BlockEntry<Block> sunLayer(String name, String displayName, MapColor color, int light) {
+        return REGISTRATE.block(name, Block::new)
+                .initialProperties(() -> Blocks.BEDROCK)
+                .properties(properties -> properties.mapColor(color).sound(SoundType.AMETHYST)
+                        .lightLevel(state -> light))
+                .lang(displayName)
+                .blockstate((ctx, prov) -> prov.simpleBlock(ctx.get(),
+                        new ModelFile.UncheckedModelFile(GregECore.id("block/" + name))))
+                .tag(BlockTags.WITHER_IMMUNE, BlockTags.DRAGON_IMMUNE)
+                .item(BlockItem::new)
+                .model((ctx, prov) -> prov.withExistingParent(ctx.getName(), GregECore.id("block/" + name)))
+                .build()
+                .register();
+    }
+
+    public static final BlockEntry<Block> FROZEN_CONVECTIVE_PLASMA = sunLayer("frozen_convective_plasma", "Frozen Convective Plasma", MapColor.COLOR_ORANGE, 6);
+    public static final BlockEntry<Block> FROZEN_RADIATIVE_PLASMA = sunLayer("frozen_radiative_plasma", "Frozen Radiative Plasma", MapColor.GOLD, 9);
+    public static final BlockEntry<Block> FROZEN_CORE_MATTER = sunLayer("frozen_core_matter", "Frozen Core Matter", MapColor.SNOW, 12);
+
+    public static final BlockEntry<?>[] SUN_LAYERS = {
+            FROZEN_CONVECTIVE_PLASMA, FROZEN_RADIATIVE_PLASMA, FROZEN_CORE_MATTER
+    };
 
     public static final BlockEntry<?>[] CTM_CASINGS = {
             HELIOSTEEL_CASING, SUNSPOT_ABSORBER_CASING, STELLARITE_PLATED_CASING,

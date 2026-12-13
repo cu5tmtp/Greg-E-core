@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "gregecore:block/frozen_radiative_plasma"
+    }
+  }
+}

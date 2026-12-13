@@ -131,6 +131,11 @@ public class GregECore {
         }
 
         @SubscribeEvent
+        public static void registerDimensionEffects(net.minecraftforge.client.event.RegisterDimensionSpecialEffectsEvent event) {
+            event.register(id("sun"), new net.cu5tmtp.GregECore.client.sky.SunSkyEffects());
+        }
+
+        @SubscribeEvent
         public static void registerLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
             event.registerLayerDefinition(AnimatedBlockRenderer.ANIMATED_BLOCK_LAYER, AnimatedBlockModel::createBodyLayer);
         }

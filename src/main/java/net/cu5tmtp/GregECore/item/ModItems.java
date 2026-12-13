@@ -2,6 +2,7 @@ package net.cu5tmtp.GregECore.item;
 
 import net.cu5tmtp.GregECore.wandOfPuppetry.AVARITIAWandOfPuppetry;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Rarity;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -109,6 +110,9 @@ public class ModItems {
 
     public static final RegistryObject<Item> SOLAR_SLAG = ITEMS.register("solar_slag",
             () -> new Item(new Item.Properties()));
+
+    public static final RegistryObject<Item> CHRONO_STASIS_ANCHOR = ITEMS.register("chrono_stasis_anchor",
+            () -> new ChronoStasisAnchorItem(new Item.Properties().stacksTo(16).rarity(Rarity.EPIC)));
     
 }
 

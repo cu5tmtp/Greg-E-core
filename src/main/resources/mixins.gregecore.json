@@ -1,16 +1,18 @@
 {
   "required": true,
   "minVersion": "0.8",
-  "package": "net.cu5tmtp.GregECore.mixin.gregtech",
+  "package": "net.cu5tmtp.GregECore.mixin",
   "compatibilityLevel": "JAVA_17",
   "refmap": "gregecore.refmap.json",
   "mixins": [
-    "GTMixin",
-    "DimensionConditionMixin",
-    "MultiblockStateMixin",
-    "BlockPatternMixin",
-    "WorkableElectricMultiblockMachineMixin",
-    "PredicatesMixin"
+    "gregtech.GTMixin",
+    "gregtech.DimensionConditionMixin",
+    "gregtech.MultiblockStateMixin",
+    "gregtech.BlockPatternMixin",
+    "gregtech.WorkableElectricMultiblockMachineMixin",
+    "gregtech.PredicatesMixin",
+    "adastra.PlanetsMenuProviderMixin",
+    "adastra.ModUtilsMixin"
   ],
   "injectors": {
     "defaultRequire": 1

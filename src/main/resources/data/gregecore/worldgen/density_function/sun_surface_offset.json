@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:mul",
+  "argument1": {
+    "type": "minecraft:noise",
+    "noise": "gregecore:sun_surface",
+    "xz_scale": 1.0,
+    "y_scale": 0.0
+  },
+  "argument2": 0.08
+}
