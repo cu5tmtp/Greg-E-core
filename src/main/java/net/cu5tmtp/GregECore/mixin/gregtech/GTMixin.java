@@ -14,6 +14,6 @@ public class GTMixin {
     private static void changeUIVName(CallbackInfo ci) {
         GTValues.VNF[10] = ChatFormatting.GREEN + "AVA";
         GTValues.VNF[11] = ChatFormatting.YELLOW + "Euc";
-        GTValues.VNF[12] = ChatFormatting.DARK_RED + "Kad";
+        GTValues.VNF[12] = ChatFormatting.RED + "Kad";
     }
 }

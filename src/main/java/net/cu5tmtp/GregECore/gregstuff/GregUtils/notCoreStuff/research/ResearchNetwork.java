@@ -4,7 +4,7 @@ import com.gregtechceu.gtceu.api.machine.MetaMachine;
 import com.gregtechceu.gtceu.api.machine.feature.multiblock.IMultiController;
 import com.gregtechceu.gtceu.api.machine.feature.multiblock.IMultiPart;
 import net.cu5tmtp.GregECore.block.ResearchConduitBlock;
-import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.research.KadathResearchBase;
+import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.research.ResearchBase;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.research.ResearchSupportMachine;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.parts.research.ResearchLinkPortPartMachine;
 import net.minecraft.core.BlockPos;
@@ -92,7 +92,7 @@ public final class ResearchNetwork {
                 continue;
             }
             BlockPos pos = found.self().getPos();
-            if (found instanceof KadathResearchBase) {
+            if (found instanceof ResearchBase) {
                 bases++;
                 devices.add(new Device(DeviceType.BASE, found, pos, true));
             } else if (found instanceof ResearchSupportMachine support) {

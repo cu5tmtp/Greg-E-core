@@ -17,7 +17,7 @@ import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.reactors.EnhancedFu
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.reactors.FissionReactor;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.reactors.GiantChemicalReactor;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.arsfulguris.ArsFulguris;
-import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.research.KadathResearchBase;
+import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.research.ResearchBase;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.research.ResearchSupportMachine;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.research.SolarisReficere;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.parts.research.CalibrationBusPartMachine;
@@ -79,7 +79,7 @@ public class GregEStuffInit {
         QuantumSynergizer.init();
         ConvergenceMatrix.init();
         BigChemicalReactor.init();
-        KadathResearchBase.init();
+        ResearchBase.init();
         SolarisReficere.init();
         ResearchSupportMachine.init();
         ArsFulguris.init();

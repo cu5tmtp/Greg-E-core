@@ -35,7 +35,7 @@ import net.cu5tmtp.GregECore.gregstuff.GregMachines.parts.threadParts.ThreadT3Pa
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.parts.wireless.WirelessEnergyHatchPartMachine;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.parts.wireless.WirelessSubstationInputHatchPartMachine;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.arsfulguris.ArsFulguris;
-import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.research.KadathResearchBase;
+import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.research.ResearchBase;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.research.ResearchSupportMachine;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.research.SolarisReficere;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.parts.research.CalibrationBusPartMachine;
@@ -183,7 +183,7 @@ public class ModCreativeModTabs {
                         for (MachineDefinition hatch : WirelessSubstationInputHatchPartMachine.getAllSubstationDefinitions()) {
                             pOutput.accept(hatch.getItem());
                         }
-                        pOutput.accept(KadathResearchBase.KADATH_RESEARCH_BASE.getItem());
+                        pOutput.accept(ResearchBase.KADATH_RESEARCH_BASE.getItem());
                         pOutput.accept(SolarisReficere.SOLARIS_REFICERE.getItem());
                         pOutput.accept(ArsFulguris.ARS_FULGURIS.getItem());
                         pOutput.accept(CalibrationBusPartMachine.CALIBRATION_BUS_MACHINE.getItem());

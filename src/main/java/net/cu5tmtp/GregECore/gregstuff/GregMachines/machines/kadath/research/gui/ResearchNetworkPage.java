@@ -10,7 +10,7 @@ import com.lowdragmc.lowdraglib.gui.widget.DraggableScrollableWidgetGroup;
 import com.lowdragmc.lowdraglib.gui.widget.Widget;
 import com.lowdragmc.lowdraglib.gui.widget.WidgetGroup;
 import net.cu5tmtp.GregECore.block.ModBlocks;
-import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.research.KadathResearchBase;
+import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.research.ResearchBase;
 import net.cu5tmtp.GregECore.gregstuff.GregUtils.notCoreStuff.research.ResearchMaterials;
 import net.cu5tmtp.GregECore.gregstuff.GregUtils.notCoreStuff.research.ResearchNetwork;
 import net.minecraft.ChatFormatting;
@@ -26,9 +26,9 @@ public class ResearchNetworkPage implements IFancyUIProvider {
     private static final int WIDTH = 220;
     private static final int HEIGHT = 170;
 
-    private final KadathResearchBase machine;
+    private final ResearchBase machine;
 
-    public ResearchNetworkPage(KadathResearchBase machine) {
+    public ResearchNetworkPage(ResearchBase machine) {
         this.machine = machine;
     }
 

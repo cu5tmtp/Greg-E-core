@@ -44,10 +44,10 @@ import java.util.List;
 
 import static net.cu5tmtp.GregECore.gregstuff.GregUtils.GregECore.REGISTRATE;
 
-public class KadathResearchBase extends WorkableElectricMultiblockMachine implements IMachineLife {
+public class ResearchBase extends WorkableElectricMultiblockMachine implements IMachineLife {
 
     protected static final ManagedFieldHolder MANAGED_FIELD_HOLDER = new ManagedFieldHolder(
-            KadathResearchBase.class, WorkableElectricMultiblockMachine.MANAGED_FIELD_HOLDER);
+            ResearchBase.class, WorkableElectricMultiblockMachine.MANAGED_FIELD_HOLDER);
 
     @Persisted
     private final CustomItemStackHandler sampleSlot;
@@ -55,7 +55,7 @@ public class KadathResearchBase extends WorkableElectricMultiblockMachine implem
     private final List<Component> results = new ArrayList<>();
     private boolean updatingSample = false;
 
-    public KadathResearchBase(IMachineBlockEntity holder, Object... args) {
+    public ResearchBase(IMachineBlockEntity holder, Object... args) {
         super(holder, args);
         this.sampleSlot = new CustomItemStackHandler(1) {
             @Override
@@ -201,7 +201,7 @@ public class KadathResearchBase extends WorkableElectricMultiblockMachine implem
     }
 
     public static final MachineDefinition KADATH_RESEARCH_BASE = REGISTRATE
-            .multiblock("kadath_research_base", KadathResearchBase::new)
+            .multiblock("research_base", ResearchBase::new)
             .rotationState(RotationState.NON_Y_AXIS)
             .recipeType(GregERecipeTypes.DUMMYRECIPE)
             .appearanceBlock(GTBlocks.HIGH_POWER_CASING)
@@ -217,11 +217,11 @@ public class KadathResearchBase extends WorkableElectricMultiblockMachine implem
             .workableCasingModel(GTCEu.id("block/casings/hpca/high_power_casing"),
                     GTCEu.id("block/multiblock/research_station"))
             .tooltips(Component.translatable("info.gregecore.dashline"))
-            .tooltips(Component.translatable("info.gregecore.kadath_research_base1").withStyle(style -> style.withColor(0xFFD700)))
+            .tooltips(Component.translatable("info.gregecore.research_base1").withStyle(style -> style.withColor(0xFFD700)))
             .tooltips(Component.translatable("info.gregecore.dashline"))
-            .tooltips(Component.translatable("info.gregecore.kadath_research_base2").withStyle(ChatFormatting.AQUA))
-            .tooltips(Component.translatable("info.gregecore.kadath_research_base3").withStyle(ChatFormatting.RED))
-            .tooltips(Component.translatable("info.gregecore.kadath_research_base4").withStyle(ChatFormatting.GRAY))
+            .tooltips(Component.translatable("info.gregecore.research_base2").withStyle(ChatFormatting.AQUA))
+            .tooltips(Component.translatable("info.gregecore.research_base3").withStyle(ChatFormatting.RED))
+            .tooltips(Component.translatable("info.gregecore.research_base4").withStyle(ChatFormatting.GRAY))
             .register();
 
     public static void init() {
