@@ -11,7 +11,6 @@ import com.gregtechceu.gtceu.api.recipe.GTRecipeType;
 import com.gregtechceu.gtceu.api.registry.registrate.GTRegistrate;
 import com.mojang.logging.LogUtils;
 import net.cu5tmtp.GregECore.block.ModBlocks;
-import net.cu5tmtp.GregECore.entity.ModEntity;
 import net.cu5tmtp.GregECore.particle.ModParticles;
 import net.cu5tmtp.GregECore.gregstuff.GregUtils.notCoreStuff.recipe.GregERecipeTypes;
 import net.minecraftforge.common.crafting.CraftingHelper;
@@ -22,15 +21,10 @@ import net.minecraftforge.event.server.ServerStoppedEvent;
 import net.cu5tmtp.GregECore.gregstuff.GregUtils.notCoreStuff.misc.ModCreativeModTabs;
 import net.cu5tmtp.GregECore.item.GreggyItems;
 import net.cu5tmtp.GregECore.item.ModItems;
-import net.cu5tmtp.GregECore.wandOfPuppetry.AnimatedBlockEntity;
-import net.cu5tmtp.GregECore.wandOfPuppetry.AnimatedBlockModel;
-import net.cu5tmtp.GregECore.wandOfPuppetry.AnimatedBlockRenderer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
-import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -56,13 +50,10 @@ public class GregECore {
         modEventBus.addListener(this::addDemandMaterialForms);
         ModBlocks.register(modEventBus);
         ModItems.register(modEventBus);
-        ModEntity.register(modEventBus);
         ModParticles.register(modEventBus);
 
         modEventBus.addGenericListener(GTRecipeType.class, this::registerGregERecipeTypes);
         modEventBus.addGenericListener(MachineDefinition.class, this::registerMachines);
-
-        modEventBus.addListener(this::registerAttributes);
 
         modEventBus.addListener(this::commonSetup);
         modEventBus.addListener(this::addCreative);
@@ -100,10 +91,6 @@ public class GregECore {
         GTMaterials.Darmstadtium.addFlags(MaterialFlags.GENERATE_GEAR);
     }
 
-    private void registerAttributes(EntityAttributeCreationEvent event) {
-        event.put(ModEntity.ANIMATED_BLOCK.get(), AnimatedBlockEntity.createAttributes().build());
-    }
-
     private void commonSetup(final FMLCommonSetupEvent event) {
         event.enqueueWork(() -> CraftingHelper.register(BraveryBookIngredient.ID, BraveryBookIngredient.SERIALIZER));
     }
@@ -126,18 +113,8 @@ public class GregECore {
         }
 
         @SubscribeEvent
-        public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
-            event.registerEntityRenderer(ModEntity.ANIMATED_BLOCK.get(), AnimatedBlockRenderer::new);
-        }
-
-        @SubscribeEvent
         public static void registerDimensionEffects(net.minecraftforge.client.event.RegisterDimensionSpecialEffectsEvent event) {
             event.register(id("sun"), new net.cu5tmtp.GregECore.client.sky.SunSkyEffects());
-        }
-
-        @SubscribeEvent
-        public static void registerLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
-            event.registerLayerDefinition(AnimatedBlockRenderer.ANIMATED_BLOCK_LAYER, AnimatedBlockModel::createBodyLayer);
         }
     }
 
