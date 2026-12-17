@@ -786,5 +786,18 @@
   "gregecore.structure.expected": "Expected: %s",
   "gregecore.structure.too_many": "Too many: %s (%s)",
   "gregecore.structure.not_enough": "Not enough: %s (%s)",
-  "gregecore.structure.reason": "Reason: %s"
+  "gregecore.structure.reason": "Reason: %s",
+  "block.gregecore.solar_gas_collector": "Solar Gas Collector",
+  "block.gregecore.coronal_exhaust_hatch": "Coronal Exhaust Hatch",
+  "gtceu.solar_gas_collection": "Solar Gas Collection",
+  "material.gregecore.coronal_exhaust": "Coronal Exhaust",
+  "info.gregecore.solar_gas_collector1": "Collects rare gases from the Sun's corona.",
+  "info.gregecore.solar_gas_collector2": "Every second of work vents 1,000-5,000 mB of Coronal Exhaust into the Coronal Exhaust Hatch.",
+  "info.gregecore.solar_gas_collector3": "The fuller the hatch, the faster it works: up to 95% less time at 90,000 mB.",
+  "info.gregecore.solar_gas_collector4": "If the hatch fills up completely, the machine explodes!",
+  "info.gregecore.coronal_exhaust_hatch1": "Holds up to 100,000 mB of Coronal Exhaust from a Solar Gas Collector.",
+  "info.gregecore.coronal_exhaust_hatch2": "Only the collector can fill it. Drain it like a normal output hatch.",
+  "gregecore.solar_gas_collector.exhaust": "Coronal Exhaust: %s / %s mB (%s%%)",
+  "gregecore.solar_gas_collector.reduction": "Time reduction: %s%%",
+  "gregecore.solar_gas_collector.critical": "WARNING: Exhaust critical! Drain the hatch!"
 }

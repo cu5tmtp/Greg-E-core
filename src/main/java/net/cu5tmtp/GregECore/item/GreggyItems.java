@@ -14,6 +14,7 @@ public class GreggyItems {
     public static Material AER, AQUA, IGNIS, TERRA, ORDO, PERDITIO;
     public static Material DESH_ROTOR, MALACHITE_ROTOR;
     public static Material SUPERCOOLED_FRITRIUM;
+    public static Material CORONAL_EXHAUST;
 
     public static Material buildFluidMaterial(String name, int color, String formula) {
         return new Material.Builder(GregECore.id(name))
@@ -178,6 +179,14 @@ public class GreggyItems {
                 .iconSet(MaterialIconSet.FLUID)
                 .flags(MaterialFlags.DISABLE_DECOMPOSITION)
                 .formula("Fr*❄")
+                .buildAndRegister();
+
+        CORONAL_EXHAUST = new Material.Builder(GregECore.id("coronal_exhaust"))
+                .gas(5800)
+                .color(0xE8551C)
+                .iconSet(MaterialIconSet.FLUID)
+                .flags(MaterialFlags.DISABLE_DECOMPOSITION, MaterialFlags.DISABLE_MATERIAL_RECIPES)
+                .formula("☉⁺?")
                 .buildAndRegister();
 
         //Essences

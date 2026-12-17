@@ -421,6 +421,12 @@ public class GregERecipeTypes {
                 return null;
             });
 
+    public static GTRecipeType SOLAR_GAS_COLLECTION = GTRecipeTypes.register("solar_gas_collection", GTRecipeTypes.MULTIBLOCK)
+            .setMaxIOSize(6, 6, 6, 6)
+            .setEUIO(IO.IN)
+            .setProgressBar(GuiTextures.PROGRESS_BAR_GAS_COLLECTOR, ProgressTexture.FillDirection.LEFT_TO_RIGHT)
+            .setSound(GTSoundEntries.COOLING);
+
     public static GTRecipeType PLASMA_FORGING = GTRecipeTypes.register("plasma_forging", GTRecipeTypes.MULTIBLOCK)
             .setMaxIOSize(9, 3, 3, 3)
             .setEUIO(IO.IN)

@@ -38,6 +38,8 @@ import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.arsfulguris.
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.research.ResearchBase;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.research.ResearchSupportMachine;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.research.SolarisReficere;
+import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.solar.SolarGasCollector;
+import net.cu5tmtp.GregECore.gregstuff.GregMachines.parts.solar.CoronalExhaustHatchPartMachine;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.parts.research.CalibrationBusPartMachine;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.parts.research.ResearchLinkPortPartMachine;
 import net.cu5tmtp.GregECore.gregstuff.GregUtils.GregECore;
@@ -188,6 +190,8 @@ public class ModCreativeModTabs {
                         pOutput.accept(ResearchSupportMachine.RESEARCH_SUPERCOMPUTER.getItem());
                         pOutput.accept(ResearchSupportMachine.CONTAINMENT_LABORATORY.getItem());
                         pOutput.accept(ResearchLinkPortPartMachine.RESEARCH_LINK_PORT.getItem());
+                        pOutput.accept(SolarGasCollector.SOLAR_GAS_COLLECTOR.getItem());
+                        pOutput.accept(CoronalExhaustHatchPartMachine.CORONAL_EXHAUST_HATCH.getItem());
                         pOutput.accept(ModItems.CALIBRATION_CARD.get());
                         pOutput.accept(ModItems.SOLAR_SLAG.get());
 
