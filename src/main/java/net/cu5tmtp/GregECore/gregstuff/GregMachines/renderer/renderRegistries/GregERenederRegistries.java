@@ -65,6 +65,10 @@ public class GregERenederRegistries {
     public static final ResourceLocation ARS_FULGURIS_ID =
             new ResourceLocation("gregecore", "ars_fulguris_star");
 
+    public static final ResourceLocation UMBRAL_CONSTRUCTOR_ID =
+            new ResourceLocation("gregecore", "umbral_constructor_rings");
+
+    public static DynamicRender<?, ?> createUmbralConstructorRender() { return new UmbralConstructorRender(); }
     public static DynamicRender<?, ?> createArsFulgurisRender() { return new ArsFulgurisRender(); }
     public static DynamicRender<?, ?> createEnhancedFusionRingRender() {
         return new EnhancedFusionRingRender();
@@ -119,6 +123,7 @@ public class GregERenederRegistries {
         DynamicRenderManager.register(ROBOTICFABRICATOR_ID, QuantumSynergizerRender.TYPE);
         DynamicRenderManager.register(CONVERGENCE_ID, ConvergenceMatrixRender.TYPE);
         DynamicRenderManager.register(ARS_FULGURIS_ID, ArsFulgurisRender.TYPE);
+        DynamicRenderManager.register(UMBRAL_CONSTRUCTOR_ID, UmbralConstructorRender.TYPE);
 
         EnhancedFusionRingRender.init();
         StarMaykrRender.init();
@@ -139,5 +144,6 @@ public class GregERenederRegistries {
         QuantumSynergizerRender.init();
         ConvergenceMatrixRender.init();
         ArsFulgurisRender.init();
+        UmbralConstructorRender.init();
     }
 }
