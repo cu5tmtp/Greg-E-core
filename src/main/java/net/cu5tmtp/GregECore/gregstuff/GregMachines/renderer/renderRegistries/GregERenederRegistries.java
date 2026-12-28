@@ -68,6 +68,10 @@ public class GregERenederRegistries {
     public static final ResourceLocation UMBRAL_CONSTRUCTOR_ID =
             new ResourceLocation("gregecore", "umbral_constructor_rings");
 
+    public static final ResourceLocation SOLAR_GAS_COLLECTOR_ID =
+            new ResourceLocation("gregecore", "solar_gas_collector_wind");
+
+    public static DynamicRender<?, ?> createSolarGasCollectorRender() { return new SolarGasCollectorRender(); }
     public static DynamicRender<?, ?> createUmbralConstructorRender() { return new UmbralConstructorRender(); }
     public static DynamicRender<?, ?> createArsFulgurisRender() { return new ArsFulgurisRender(); }
     public static DynamicRender<?, ?> createEnhancedFusionRingRender() {
@@ -124,6 +128,7 @@ public class GregERenederRegistries {
         DynamicRenderManager.register(CONVERGENCE_ID, ConvergenceMatrixRender.TYPE);
         DynamicRenderManager.register(ARS_FULGURIS_ID, ArsFulgurisRender.TYPE);
         DynamicRenderManager.register(UMBRAL_CONSTRUCTOR_ID, UmbralConstructorRender.TYPE);
+        DynamicRenderManager.register(SOLAR_GAS_COLLECTOR_ID, SolarGasCollectorRender.TYPE);
 
         EnhancedFusionRingRender.init();
         StarMaykrRender.init();
@@ -145,5 +150,6 @@ public class GregERenederRegistries {
         ConvergenceMatrixRender.init();
         ArsFulgurisRender.init();
         UmbralConstructorRender.init();
+        SolarGasCollectorRender.init();
     }
 }
