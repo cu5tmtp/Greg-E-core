@@ -1,6 +1,7 @@
 {
-  "parent": "minecraft:block/cube_all",
+  "parent": "gregecore:block/casing_overlay",
   "textures": {
-    "all": "gregecore:block/engines/vibration_engine_intake"
+    "casing": "gtceu:block/casings/gcym/vibration_safe_casing",
+    "overlay": "gregecore:block/engines/vibration_engine_intake_overlay"
   }
 }

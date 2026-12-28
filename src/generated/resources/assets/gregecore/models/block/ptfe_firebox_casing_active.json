@@ -1,6 +1,7 @@
 {
-  "parent": "minecraft:block/cube_all",
+  "parent": "gregecore:block/casing_overlay",
   "textures": {
-    "all": "gregecore:block/firebox/ptfe_firebox_active"
+    "casing": "gtceu:block/casings/solid/machine_casing_inert_ptfe",
+    "overlay": "gregecore:block/firebox/ptfe_firebox_overlay_active"
   }
 }

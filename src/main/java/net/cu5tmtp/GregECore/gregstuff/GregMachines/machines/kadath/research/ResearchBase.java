@@ -7,9 +7,12 @@ import com.gregtechceu.gtceu.api.gui.fancy.TabsWidget;
 import com.gregtechceu.gtceu.api.gui.widget.SlotWidget;
 import com.gregtechceu.gtceu.api.machine.IMachineBlockEntity;
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
+import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
 import com.gregtechceu.gtceu.api.machine.feature.IMachineLife;
 import com.gregtechceu.gtceu.api.machine.multiblock.WorkableElectricMultiblockMachine;
+import com.gregtechceu.gtceu.api.pattern.BlockPattern;
 import com.gregtechceu.gtceu.api.pattern.FactoryBlockPattern;
+import com.gregtechceu.gtceu.api.pattern.MultiblockShapeInfo;
 import com.gregtechceu.gtceu.api.pattern.Predicates;
 import com.gregtechceu.gtceu.api.transfer.item.CustomItemStackHandler;
 import com.gregtechceu.gtceu.common.data.GTBlocks;
@@ -24,6 +27,9 @@ import com.lowdragmc.lowdraglib.gui.widget.Widget;
 import com.lowdragmc.lowdraglib.gui.widget.WidgetGroup;
 import com.lowdragmc.lowdraglib.syncdata.annotation.Persisted;
 import com.lowdragmc.lowdraglib.syncdata.field.ManagedFieldHolder;
+import com.lowdragmc.lowdraglib.utils.BlockInfo;
+import net.cu5tmtp.GregECore.block.GreggyBlocks;
+import net.cu5tmtp.GregECore.gregstuff.GregMachines.hpca.GregEHPCAInit;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.research.gui.ResearchNetworkPage;
 import net.cu5tmtp.GregECore.gregstuff.GregUtils.notCoreStuff.recipe.GregERecipeTypes;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.parts.research.ResearchLinkPortPartMachine;
@@ -31,15 +37,19 @@ import net.cu5tmtp.GregECore.gregstuff.GregUtils.notCoreStuff.research.ResearchM
 import net.cu5tmtp.GregECore.gregstuff.GregUtils.notCoreStuff.research.ResearchNetwork;
 import net.cu5tmtp.GregECore.gregstuff.GregUtils.notCoreStuff.structure.StructureErrorText;
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 import static net.cu5tmtp.GregECore.gregstuff.GregUtils.GregECore.REGISTRATE;
@@ -204,17 +214,28 @@ public class ResearchBase extends WorkableElectricMultiblockMachine implements I
             .multiblock("research_base", ResearchBase::new)
             .rotationState(RotationState.NON_Y_AXIS)
             .recipeType(GregERecipeTypes.DUMMYRECIPE)
-            .appearanceBlock(GTBlocks.HIGH_POWER_CASING)
+            .appearanceBlock(GTBlocks.COMPUTER_CASING)
             .pattern(definition -> FactoryBlockPattern.start()
-                    .aisle("CCC", "CCC", "CCC")
-                    .aisle("CCC", "C#C", "CCC")
-                    .aisle("CCC", "CSC", "CCC")
-                    .where('S', Predicates.controller(Predicates.blocks(definition.getBlock())))
-                    .where('C', Predicates.blocks(GTBlocks.HIGH_POWER_CASING.get())
+                    .aisle("hhaaahh", "hbbbbbh", "abbbbba", "abbbbba", "hbbbbbh", "hhaaahh")
+                    .aisle("haaaaah", "bdddddb", "bdgggdb", "bdgggdb", "bdddddb", "haaaaah")
+                    .aisle("afffffa", "ceeeeec", "ceeeeec", "ceeeeec", "ceeeeec", "afffffa")
+                    .aisle("aaaaaaa", "bdddddb", "bdgggdb", "bdgggdb", "bdddddb", "aaaaaaa")
+                    .aisle("afffffa", "ceeeeec", "ceeeeec", "ceeeeec", "ceeeeec", "afffffa")
+                    .aisle("haaaaah", "bdddddb", "bdgggdb", "bdgggdb", "bdddddb", "haaaaah")
+                    .aisle("hhaSahh", "hbbbbbh", "abbbbba", "abbbbba", "hbbbbbh", "hhaaahh")
+                    .where('a', Predicates.blocks(GTBlocks.COMPUTER_CASING.get())
                             .or(Predicates.abilities(ResearchLinkPortPartMachine.RESEARCH_LINK).setMaxGlobalLimited(1)))
-                    .where('#', Predicates.any())
+                    .where('b', Predicates.blocks(GTBlocks.CASING_LAMINATED_GLASS.get()))
+                    .where('c', Predicates.blocks(GTBlocks.COMPUTER_HEAT_VENT.get()))
+                    .where('h', Predicates.blocks(GTBlocks.HIGH_POWER_CASING.get()))
+                    .where('d', Predicates.blocks(GTBlocks.ADVANCED_COMPUTER_CASING.get()))
+                    .where('e', Predicates.air())
+                    .where('f', Predicates.blocks(GreggyBlocks.COMPUTER_ENGINE_INTAKE.get()))
+                    .where('g', Predicates.blocks(GregEHPCAInit.GREGE_COMPUTATION_COMPONENT.getBlock()))
+                    .where('S', Predicates.controller(Predicates.blocks(definition.getBlock())))
                     .build())
-            .workableCasingModel(GTCEu.id("block/casings/hpca/high_power_casing"),
+            .shapeInfo(ResearchBase::createPreview)
+            .sidedWorkableCasingModel(GTCEu.id("block/casings/hpca/computer_casing"),
                     GTCEu.id("block/multiblock/research_station"))
             .tooltips(Component.translatable("info.gregecore.dashline"))
             .tooltips(Component.translatable("info.gregecore.research_base1").withStyle(style -> style.withColor(0xFFD700)))
@@ -223,6 +244,24 @@ public class ResearchBase extends WorkableElectricMultiblockMachine implements I
             .tooltips(Component.translatable("info.gregecore.research_base3").withStyle(ChatFormatting.RED))
             .tooltips(Component.translatable("info.gregecore.research_base4").withStyle(ChatFormatting.GRAY))
             .register();
+
+    private static MultiblockShapeInfo createPreview(MultiblockMachineDefinition definition) {
+        BlockPattern pattern = definition.getPatternFactory().get();
+        int[] repetition = Arrays.stream(pattern.aisleRepetitions).mapToInt(range -> range[0]).toArray();
+        BlockInfo[][][] blocks = pattern.getPreview(repetition);
+        Block component = GregEHPCAInit.GREGE_COMPUTATION_COMPONENT.getBlock();
+        for (BlockInfo[][] slice : blocks) {
+            for (BlockInfo[] column : slice) {
+                for (BlockInfo info : column) {
+                    if (info != null && info.getBlockState().is(component)) {
+                        info.setBlockState(info.getBlockState()
+                                .setValue(BlockStateProperties.FACING, Direction.NORTH));
+                    }
+                }
+            }
+        }
+        return new MultiblockShapeInfo(blocks);
+    }
 
     public static void init() {
     }

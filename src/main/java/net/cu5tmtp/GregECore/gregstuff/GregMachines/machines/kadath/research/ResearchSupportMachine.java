@@ -149,8 +149,7 @@ public class ResearchSupportMachine extends WorkableElectricMultiblockMachine {
         }
     }
 
-    private static MachineDefinition register(String id, Kind kind, BlockEntry<? extends Block> casing,
-                                              ResourceLocation casingTexture, ResourceLocation overlay, String tooltip) {
+    private static MachineDefinition register(String id, Kind kind, BlockEntry<? extends Block> casing, ResourceLocation casingTexture, ResourceLocation overlay, String tooltip) {
         return REGISTRATE.multiblock(id, holder -> new ResearchSupportMachine(holder, kind))
                 .rotationState(RotationState.NON_Y_AXIS)
                 .recipeType(GregERecipeTypes.DUMMYRECIPE)

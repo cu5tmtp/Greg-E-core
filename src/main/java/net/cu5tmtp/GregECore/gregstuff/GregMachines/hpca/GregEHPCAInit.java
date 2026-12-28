@@ -23,7 +23,7 @@ public class GregEHPCAInit {
     //Thank you to Pheonixvine, who made his GitHub public and I shamelessly learned how to make HPCA there
 
     static MachineDefinition GREGE_COOLER_COMPONENT = null;
-    static MachineDefinition GREGE_COMPUTATION_COMPONENT = null;
+    public static MachineDefinition GREGE_COMPUTATION_COMPONENT = null;
 
     static {
         GREGE_COOLER_COMPONENT = registerCoolingHPCAPart(

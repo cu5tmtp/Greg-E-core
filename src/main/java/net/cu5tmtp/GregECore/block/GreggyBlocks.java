@@ -1,9 +1,12 @@
 package net.cu5tmtp.GregECore.block;
 
+import com.gregtechceu.gtceu.GTCEu;
 import com.gregtechceu.gtceu.api.GTCEuAPI;
 import com.gregtechceu.gtceu.api.block.ActiveBlock;
 import com.gregtechceu.gtceu.api.block.IFilterType;
 import com.gregtechceu.gtceu.api.block.property.GTBlockStateProperties;
+import com.gregtechceu.gtceu.common.data.GCYMBlocks;
+import com.gregtechceu.gtceu.common.data.GTBlocks;
 import com.gregtechceu.gtceu.common.data.models.GTModels;
 import com.gregtechceu.gtceu.data.recipe.CustomTags;
 import com.tterrag.registrate.util.entry.BlockEntry;
@@ -17,7 +20,11 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SoundType;
+import net.minecraftforge.client.model.generators.BlockModelBuilder;
 import net.minecraftforge.client.model.generators.ModelFile;
+
+import java.util.Map;
+import java.util.function.Supplier;
 
 import static net.cu5tmtp.GregECore.gregstuff.GregUtils.GregECore.REGISTRATE;
 
@@ -127,6 +134,40 @@ public class GreggyBlocks {
                 .register();
     }
 
+    protected static BlockEntry<ActiveBlock> createCasingOverlayBlock(String name, ResourceLocation baseTexture,
+                                                                      ResourceLocation casingTexture, Supplier<? extends Block> casing) {
+        return createCasingOverlayBlock(name, baseTexture, GregECore.id("block/casing_overlay"),
+                Map.of("casing", casingTexture), casing);
+    }
+
+    protected static BlockEntry<ActiveBlock> createCasingOverlayBlock(String name, ResourceLocation baseTexture,
+                                                                      ResourceLocation parent, Map<String, ResourceLocation> casingTextures,
+                                                                      Supplier<? extends Block> casing) {
+        return REGISTRATE.<ActiveBlock>block(name, properties -> new CasingOverlayActiveBlock(properties, casing))
+                .initialProperties(() -> Blocks.IRON_BLOCK)
+                .addLayer(() -> RenderType::cutoutMipped)
+                .blockstate((ctx, prov) -> {
+                    ResourceLocation overlay = baseTexture.withSuffix("_overlay");
+                    BlockModelBuilder inactive = prov.models().withExistingParent(ctx.getName(), parent)
+                            .texture("overlay", overlay);
+                    BlockModelBuilder active = prov.models().withExistingParent(ctx.getName() + "_active", parent)
+                            .texture("overlay", overlay.withSuffix("_active"));
+                    casingTextures.forEach((key, texture) -> {
+                        inactive.texture(key, texture);
+                        active.texture(key, texture);
+                    });
+
+                    prov.getVariantBuilder(ctx.get())
+                            .partialState().with(GTBlockStateProperties.ACTIVE, false)
+                            .modelForState().modelFile(inactive).addModel()
+                            .partialState().with(GTBlockStateProperties.ACTIVE, true)
+                            .modelForState().modelFile(active).addModel();
+                })
+                .item(BlockItem::new)
+                .build()
+                .register();
+    }
+
     private static BlockEntry<Block> createCleanroomFilters(IFilterType filterType) {
         var filterBlock = REGISTRATE.block(filterType.getSerializedName(), Block::new)
                 .initialProperties(() -> Blocks.IRON_BLOCK)
@@ -162,17 +203,21 @@ public class GreggyBlocks {
     public static final BlockEntry<ActiveBlock> SUPERELEMENT_COIL = createActiveBlock("superelement_coil",
             GregECore.id("block/coils/machine_coil_superelement"));
 
-    public static final BlockEntry<ActiveBlock> PTFE_ENGINE_INTAKE = createActiveBlock("ptfe_engine_intake",
-            GregECore.id("block/engines/ptfe_engine_intake"));
+    public static final BlockEntry<ActiveBlock> PTFE_ENGINE_INTAKE = createCasingOverlayBlock("ptfe_engine_intake",
+            GregECore.id("block/engines/ptfe_engine_intake"), GTCEu.id("block/casings/solid/machine_casing_inert_ptfe"),
+            () -> GTBlocks.CASING_PTFE_INERT.get());
 
-    public static final BlockEntry<ActiveBlock> VIBRATION_ENGINE_INTAKE = createActiveBlock("vibration_engine_intake",
-            GregECore.id("block/engines/vibration_engine_intake"));
+    public static final BlockEntry<ActiveBlock> VIBRATION_ENGINE_INTAKE = createCasingOverlayBlock("vibration_engine_intake",
+            GregECore.id("block/engines/vibration_engine_intake"), GTCEu.id("block/casings/gcym/vibration_safe_casing"),
+            () -> GCYMBlocks.CASING_VIBRATION_SAFE.get());
 
-    public static final BlockEntry<ActiveBlock> PTFE_FIREBOX = createActiveBlock("ptfe_firebox_casing",
-            GregECore.id("block/firebox/ptfe_firebox"));
+    public static final BlockEntry<ActiveBlock> PTFE_FIREBOX = createCasingOverlayBlock("ptfe_firebox_casing",
+            GregECore.id("block/firebox/ptfe_firebox"), GTCEu.id("block/casings/solid/machine_casing_inert_ptfe"),
+            () -> GTBlocks.CASING_PTFE_INERT.get());
 
-    public static final BlockEntry<ActiveBlock> SHOCKPROOF_ENGINE = createActiveBlock("shockproof_engine",
-            GregECore.id("block/engines/shockproof_engine_intake"));
+    public static final BlockEntry<ActiveBlock> SHOCKPROOF_ENGINE = createCasingOverlayBlock("shockproof_engine",
+            GregECore.id("block/engines/shockproof_engine_intake"), GTCEu.id("block/casings/gcym/shock_proof_cutting_casing"),
+            () -> GCYMBlocks.CASING_SHOCK_PROOF.get());
 
     public static final BlockEntry<ActiveBlock> AW_DRACONIUM_COIL = createActiveBlock("awakened_draconium_coil",
             GregECore.id("block/coils/machine_coil_aw_draconium"));
@@ -180,14 +225,26 @@ public class GreggyBlocks {
     public static final BlockEntry<ActiveBlock> CREPKIUM_COIL = createActiveBlock("crepkium_coil",
             GregECore.id("block/coils/machine_coil_crepkium"));
 
-    public static final BlockEntry<ActiveBlock> ATOMIC_ENGINE_INTAKE = createActiveBlock("atomic_engine_intake",
-            GregECore.id("block/engines/atomic_engine_intake"));
+    public static final BlockEntry<ActiveBlock> ATOMIC_ENGINE_INTAKE = createCasingOverlayBlock("atomic_engine_intake",
+            GregECore.id("block/engines/atomic_engine_intake"), GTCEu.id("block/casings/gcym/atomic_casing"),
+            () -> GCYMBlocks.CASING_ATOMIC.get());
 
-    public static final BlockEntry<ActiveBlock> SOLID_ENGINE_INTAKE = createActiveBlock("solid_engine_intake",
-            GregECore.id("block/engines/solid_engine_intake"));
+    public static final BlockEntry<ActiveBlock> SOLID_ENGINE_INTAKE = createCasingOverlayBlock("solid_engine_intake",
+            GregECore.id("block/engines/solid_engine_intake"), GTCEu.id("block/casings/solid/machine_casing_solid_steel"),
+            () -> GTBlocks.CASING_STEEL_SOLID.get());
 
-    public static final BlockEntry<ActiveBlock> ASSEMBLY_ENGINE_INTAKE = createActiveBlock("assembly_engine_intake",
-            GregECore.id("block/engines/assembly_engine_intake"));
+    public static final BlockEntry<ActiveBlock> ASSEMBLY_ENGINE_INTAKE = createCasingOverlayBlock("assembly_engine_intake",
+            GregECore.id("block/engines/assembly_engine_intake"), GTCEu.id("block/casings/gcym/large_scale_assembling_casing"),
+            () -> GCYMBlocks.CASING_LARGE_SCALE_ASSEMBLING.get());
+
+    public static final BlockEntry<ActiveBlock> COMPUTER_ENGINE_INTAKE = createCasingOverlayBlock("computer_engine_intake",
+            GregECore.id("block/engines/computer_engine_intake"), GregECore.id("block/casing_overlay_sided"),
+            Map.of("bottom", GTCEu.id("block/casings/hpca/computer_casing/bottom"),
+                    "top", GTCEu.id("block/casings/hpca/computer_casing/top"),
+                    "front", GTCEu.id("block/casings/hpca/computer_casing/front"),
+                    "back", GTCEu.id("block/casings/hpca/computer_casing/back"),
+                    "side", GTCEu.id("block/casings/hpca/computer_casing/side")),
+            () -> GTBlocks.COMPUTER_CASING.get());
 
     public static final void init(){}
 }

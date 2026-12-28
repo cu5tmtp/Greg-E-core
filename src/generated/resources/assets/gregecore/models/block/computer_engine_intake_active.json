@@ -1,0 +1,11 @@
+{
+  "parent": "gregecore:block/casing_overlay_sided",
+  "textures": {
+    "bottom": "gtceu:block/casings/hpca/computer_casing/bottom",
+    "top": "gtceu:block/casings/hpca/computer_casing/top",
+    "front": "gtceu:block/casings/hpca/computer_casing/front",
+    "back": "gtceu:block/casings/hpca/computer_casing/back",
+    "side": "gtceu:block/casings/hpca/computer_casing/side",
+    "overlay": "gregecore:block/engines/computer_engine_intake_overlay_active"
+  }
+}
