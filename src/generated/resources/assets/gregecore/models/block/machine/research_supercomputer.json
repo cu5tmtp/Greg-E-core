@@ -3,86 +3,104 @@
   "loader": "gtceu:machine",
   "machine": "gregecore:research_supercomputer",
   "texture_overrides": {
-    "all": "gtceu:block/casings/hpca/advanced_computer_casing/side"
+    "bottom": "gtceu:block/casings/hpca/computer_heat_vent_top_bot",
+    "side": "gtceu:block/casings/hpca/computer_heat_vent_side",
+    "top": "gtceu:block/casings/hpca/computer_heat_vent_top_bot"
   },
   "variants": {
     "is_formed=false,recipe_logic_status=idle": {
       "model": {
-        "parent": "gtceu:block/machine/template/cube_all/sided",
+        "parent": "gtceu:block/machine/template/sided/sided",
         "textures": {
-          "all": "gtceu:block/casings/hpca/advanced_computer_casing/side",
+          "bottom": "gtceu:block/casings/hpca/computer_heat_vent_top_bot",
           "overlay_front": "gtceu:block/multiblock/hpca/overlay_front",
-          "overlay_front_emissive": "gtceu:block/multiblock/hpca/overlay_front_emissive"
+          "overlay_front_emissive": "gtceu:block/multiblock/hpca/overlay_front_emissive",
+          "side": "gtceu:block/casings/hpca/computer_heat_vent_side",
+          "top": "gtceu:block/casings/hpca/computer_heat_vent_top_bot"
         }
       }
     },
     "is_formed=false,recipe_logic_status=suspend": {
       "model": {
-        "parent": "gtceu:block/machine/template/cube_all/sided",
+        "parent": "gtceu:block/machine/template/sided/sided",
         "textures": {
-          "all": "gtceu:block/casings/hpca/advanced_computer_casing/side",
+          "bottom": "gtceu:block/casings/hpca/computer_heat_vent_top_bot",
           "overlay_front": "gtceu:block/multiblock/hpca/overlay_front",
-          "overlay_front_emissive": "gtceu:block/multiblock/hpca/overlay_front_emissive"
+          "overlay_front_emissive": "gtceu:block/multiblock/hpca/overlay_front_emissive",
+          "side": "gtceu:block/casings/hpca/computer_heat_vent_side",
+          "top": "gtceu:block/casings/hpca/computer_heat_vent_top_bot"
         }
       }
     },
     "is_formed=false,recipe_logic_status=waiting": {
       "model": {
-        "parent": "gtceu:block/machine/template/cube_all/sided",
+        "parent": "gtceu:block/machine/template/sided/sided",
         "textures": {
-          "all": "gtceu:block/casings/hpca/advanced_computer_casing/side",
+          "bottom": "gtceu:block/casings/hpca/computer_heat_vent_top_bot",
           "overlay_front": "gtceu:block/multiblock/hpca/overlay_front_active",
-          "overlay_front_emissive": "gtceu:block/multiblock/hpca/overlay_front_active_emissive"
+          "overlay_front_emissive": "gtceu:block/multiblock/hpca/overlay_front_active_emissive",
+          "side": "gtceu:block/casings/hpca/computer_heat_vent_side",
+          "top": "gtceu:block/casings/hpca/computer_heat_vent_top_bot"
         }
       }
     },
     "is_formed=false,recipe_logic_status=working": {
       "model": {
-        "parent": "gtceu:block/machine/template/cube_all/sided",
+        "parent": "gtceu:block/machine/template/sided/sided",
         "textures": {
-          "all": "gtceu:block/casings/hpca/advanced_computer_casing/side",
+          "bottom": "gtceu:block/casings/hpca/computer_heat_vent_top_bot",
           "overlay_front": "gtceu:block/multiblock/hpca/overlay_front_active",
-          "overlay_front_emissive": "gtceu:block/multiblock/hpca/overlay_front_active_emissive"
+          "overlay_front_emissive": "gtceu:block/multiblock/hpca/overlay_front_active_emissive",
+          "side": "gtceu:block/casings/hpca/computer_heat_vent_side",
+          "top": "gtceu:block/casings/hpca/computer_heat_vent_top_bot"
         }
       }
     },
     "is_formed=true,recipe_logic_status=idle": {
       "model": {
-        "parent": "gtceu:block/machine/template/cube_all/sided",
+        "parent": "gtceu:block/machine/template/sided/sided",
         "textures": {
-          "all": "gtceu:block/casings/hpca/advanced_computer_casing/side",
+          "bottom": "gtceu:block/casings/hpca/computer_heat_vent_top_bot",
           "overlay_front": "gtceu:block/multiblock/hpca/overlay_front",
-          "overlay_front_emissive": "gtceu:block/multiblock/hpca/overlay_front_emissive"
+          "overlay_front_emissive": "gtceu:block/multiblock/hpca/overlay_front_emissive",
+          "side": "gtceu:block/casings/hpca/computer_heat_vent_side",
+          "top": "gtceu:block/casings/hpca/computer_heat_vent_top_bot"
         }
       }
     },
     "is_formed=true,recipe_logic_status=suspend": {
       "model": {
-        "parent": "gtceu:block/machine/template/cube_all/sided",
+        "parent": "gtceu:block/machine/template/sided/sided",
         "textures": {
-          "all": "gtceu:block/casings/hpca/advanced_computer_casing/side",
+          "bottom": "gtceu:block/casings/hpca/computer_heat_vent_top_bot",
           "overlay_front": "gtceu:block/multiblock/hpca/overlay_front",
-          "overlay_front_emissive": "gtceu:block/multiblock/hpca/overlay_front_emissive"
+          "overlay_front_emissive": "gtceu:block/multiblock/hpca/overlay_front_emissive",
+          "side": "gtceu:block/casings/hpca/computer_heat_vent_side",
+          "top": "gtceu:block/casings/hpca/computer_heat_vent_top_bot"
         }
       }
     },
     "is_formed=true,recipe_logic_status=waiting": {
       "model": {
-        "parent": "gtceu:block/machine/template/cube_all/sided",
+        "parent": "gtceu:block/machine/template/sided/sided",
         "textures": {
-          "all": "gtceu:block/casings/hpca/advanced_computer_casing/side",
+          "bottom": "gtceu:block/casings/hpca/computer_heat_vent_top_bot",
           "overlay_front": "gtceu:block/multiblock/hpca/overlay_front_active",
-          "overlay_front_emissive": "gtceu:block/multiblock/hpca/overlay_front_active_emissive"
+          "overlay_front_emissive": "gtceu:block/multiblock/hpca/overlay_front_active_emissive",
+          "side": "gtceu:block/casings/hpca/computer_heat_vent_side",
+          "top": "gtceu:block/casings/hpca/computer_heat_vent_top_bot"
         }
       }
     },
     "is_formed=true,recipe_logic_status=working": {
       "model": {
-        "parent": "gtceu:block/machine/template/cube_all/sided",
+        "parent": "gtceu:block/machine/template/sided/sided",
         "textures": {
-          "all": "gtceu:block/casings/hpca/advanced_computer_casing/side",
+          "bottom": "gtceu:block/casings/hpca/computer_heat_vent_top_bot",
           "overlay_front": "gtceu:block/multiblock/hpca/overlay_front_active",
-          "overlay_front_emissive": "gtceu:block/multiblock/hpca/overlay_front_active_emissive"
+          "overlay_front_emissive": "gtceu:block/multiblock/hpca/overlay_front_active_emissive",
+          "side": "gtceu:block/casings/hpca/computer_heat_vent_side",
+          "top": "gtceu:block/casings/hpca/computer_heat_vent_top_bot"
         }
       }
     }

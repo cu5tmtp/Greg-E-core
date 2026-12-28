@@ -18,7 +18,9 @@ import com.gregtechceu.gtceu.data.recipe.builder.GTRecipeBuilder;
 import com.lowdragmc.lowdraglib.syncdata.annotation.Persisted;
 import com.lowdragmc.lowdraglib.syncdata.field.ManagedFieldHolder;
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
+import net.cu5tmtp.GregECore.block.GreggyBlocks;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.parts.research.CalibrationBusPartMachine;
+import net.cu5tmtp.GregECore.gregstuff.GregUtils.GregECore;
 import net.cu5tmtp.GregECore.gregstuff.GregUtils.notCoreStuff.recipe.GregERecipeTypes;
 import net.cu5tmtp.GregECore.gregstuff.GregUtils.notCoreStuff.research.ResearchMaterials;
 import net.cu5tmtp.GregECore.item.CalibrationCardItem;
@@ -40,10 +42,10 @@ import java.util.Map;
 
 import static net.cu5tmtp.GregECore.gregstuff.GregUtils.GregECore.REGISTRATE;
 
-public class SolarisReficere extends WorkableElectricMultiblockMachine {
+public class UmbralConstructor extends WorkableElectricMultiblockMachine {
 
     protected static final ManagedFieldHolder MANAGED_FIELD_HOLDER = new ManagedFieldHolder(
-            SolarisReficere.class, WorkableElectricMultiblockMachine.MANAGED_FIELD_HOLDER);
+            UmbralConstructor.class, WorkableElectricMultiblockMachine.MANAGED_FIELD_HOLDER);
 
     public static final ResourceLocation DEFAULT_SLAG = ResourceLocation.parse("gregecore:solar_slag");
 
@@ -55,7 +57,7 @@ public class SolarisReficere extends WorkableElectricMultiblockMachine {
     @Nullable
     private ResourceLocation missingMaterial;
 
-    public SolarisReficere(IMachineBlockEntity holder, Object... args) {
+    public UmbralConstructor(IMachineBlockEntity holder, Object... args) {
         super(holder, args);
     }
 
@@ -143,24 +145,32 @@ public class SolarisReficere extends WorkableElectricMultiblockMachine {
         }
     }
 
-    public static final MachineDefinition SOLARIS_REFICERE = REGISTRATE
-            .multiblock("solaris_reficere", SolarisReficere::new)
+    public static final MachineDefinition UMBRAL_CONSTRUCTOR = REGISTRATE
+            .multiblock("solaris_reficere", UmbralConstructor::new)
             .rotationState(RotationState.NON_Y_AXIS)
             .recipeType(GregERecipeTypes.SOLARIS_REFICERE)
             .recipeModifiers(GTRecipeModifiers.OC_NON_PERFECT)
-            .appearanceBlock(GTBlocks.FUSION_CASING_MK3)
+            .appearanceBlock(GreggyBlocks.UMBRAL_CASING)
             .pattern(definition -> FactoryBlockPattern.start()
-                    .aisle("CCC", "CCC", "CCC")
-                    .aisle("CCC", "C#C", "CCC")
-                    .aisle("CCC", "CSC", "CCC")
-                    .where('S', Predicates.controller(Predicates.blocks(definition.getBlock())))
-                    .where('C', Predicates.blocks(GTBlocks.FUSION_CASING_MK3.get())
+                    .aisle("abbbabbba", "accccccca", "accccccca", "accccccca", "accccccca", "accccccca", "accccccca")
+                    .aisle("baddaddab", "cacccccac", "cacccccac", "cacccccac", "ccccccccc", "ccccccccc", "ccccccccc")
+                    .aisle("bdaadaadb", "ccacccacc", "ccccccccc", "ccccccccc", "ccccccccc", "ccccccccc", "ccccccccc")
+                    .aisle("bdadddadb", "ccccccccc", "ccccccccc", "ccccccccc", "ccccccccc", "ccccccccc", "ccccccccc")
+                    .aisle("aaddaddaa", "ccccccccc", "ccccccccc", "ccccccccc", "ccccccccc", "ccccccccc", "ccccccccc")
+                    .aisle("bdadddadb", "ccccccccc", "ccccccccc", "ccccccccc", "ccccccccc", "ccccccccc", "ccccccccc")
+                    .aisle("bdaadaadb", "ccacccacc", "ccccccccc", "ccccccccc", "ccccccccc", "ccccccccc", "ccccccccc")
+                    .aisle("baddaddab", "cacccccac", "cacccccac", "cacccccac", "ccccccccc", "ccccccccc", "ccccccccc")
+                    .aisle("abbbSbbba", "accccccca", "accccccca", "accccccca", "accccccca", "accccccca", "accccccca")
+                    .where('a', Predicates.blocks(GTBlocks.FUSION_CASING_MK3.get()))
+                    .where('b', Predicates.blocks(GreggyBlocks.UMBRAL_CASING.get())
                             .or(Predicates.autoAbilities(definition.getRecipeTypes()))
                             .or(Predicates.abilities(CalibrationBusPartMachine.getPartAbility())
                                     .setMaxGlobalLimited(1).setPreviewCount(1)))
-                    .where('#', Predicates.any())
+                    .where('c', Predicates.air())
+                    .where('d', Predicates.blocks(GreggyBlocks.OBSIDIAN_PLATED_CASING.get()))
+                    .where('S', Predicates.controller(Predicates.blocks(definition.getBlock())))
                     .build())
-            .workableCasingModel(GTCEu.id("block/casings/fusion/fusion_casing_mk3"),
+            .workableCasingModel(GregECore.id("block/casings/solar/umbral_casing"),
                     GTCEu.id("block/multiblock/fusion_reactor"))
             .tooltips(Component.translatable("info.gregecore.dashline"))
             .tooltips(Component.translatable("info.gregecore.solaris_reficere1").withStyle(style -> style.withColor(0xFFD700)))

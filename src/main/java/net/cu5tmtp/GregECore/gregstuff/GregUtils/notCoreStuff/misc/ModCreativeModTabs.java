@@ -36,8 +36,9 @@ import net.cu5tmtp.GregECore.gregstuff.GregMachines.parts.wireless.WirelessEnerg
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.parts.wireless.WirelessSubstationInputHatchPartMachine;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.arsfulguris.ArsFulguris;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.research.ResearchBase;
-import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.research.ResearchSupportMachine;
-import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.research.SolarisReficere;
+import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.research.ContainmentLaboratory;
+import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.research.ResearchSupercomputer;
+import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.research.UmbralConstructor;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.solar.SolarGasCollector;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.parts.solar.CoronalExhaustHatchPartMachine;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.parts.research.CalibrationBusPartMachine;
@@ -185,11 +186,11 @@ public class ModCreativeModTabs {
                             pOutput.accept(hatch.getItem());
                         }
                         pOutput.accept(ResearchBase.KADATH_RESEARCH_BASE.getItem());
-                        pOutput.accept(SolarisReficere.SOLARIS_REFICERE.getItem());
+                        pOutput.accept(UmbralConstructor.UMBRAL_CONSTRUCTOR.getItem());
                         pOutput.accept(ArsFulguris.ARS_FULGURIS.getItem());
                         pOutput.accept(CalibrationBusPartMachine.CALIBRATION_BUS_MACHINE.getItem());
-                        pOutput.accept(ResearchSupportMachine.RESEARCH_SUPERCOMPUTER.getItem());
-                        pOutput.accept(ResearchSupportMachine.CONTAINMENT_LABORATORY.getItem());
+                        pOutput.accept(ResearchSupercomputer.RESEARCH_SUPERCOMPUTER.getItem());
+                        pOutput.accept(ContainmentLaboratory.CONTAINMENT_LABORATORY.getItem());
                         pOutput.accept(ResearchLinkPortPartMachine.RESEARCH_LINK_PORT.getItem());
                         pOutput.accept(SolarGasCollector.SOLAR_GAS_COLLECTOR.getItem());
                         pOutput.accept(CoronalExhaustHatchPartMachine.CORONAL_EXHAUST_HATCH.getItem());

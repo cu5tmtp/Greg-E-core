@@ -5,6 +5,7 @@ import com.gregtechceu.gtceu.api.machine.feature.multiblock.IMultiController;
 import com.gregtechceu.gtceu.api.machine.feature.multiblock.IMultiPart;
 import net.cu5tmtp.GregECore.block.ResearchConduitBlock;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.research.ResearchBase;
+import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.research.ResearchSupercomputer;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.research.ResearchSupportMachine;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.parts.research.ResearchLinkPortPartMachine;
 import net.minecraft.core.BlockPos;
@@ -96,7 +97,7 @@ public final class ResearchNetwork {
                 bases++;
                 devices.add(new Device(DeviceType.BASE, found, pos, true));
             } else if (found instanceof ResearchSupportMachine support) {
-                boolean supercomputer = support.getKind() == ResearchSupportMachine.Kind.SUPERCOMPUTER;
+                boolean supercomputer = support instanceof ResearchSupercomputer;
                 boolean online = support.isOnline();
                 devices.add(new Device(supercomputer ? DeviceType.SUPERCOMPUTER : DeviceType.LABORATORY, found, pos, online));
                 if (online && supercomputer) {

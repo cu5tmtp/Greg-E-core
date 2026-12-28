@@ -18,8 +18,9 @@ import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.reactors.FissionRea
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.reactors.GiantChemicalReactor;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.arsfulguris.ArsFulguris;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.research.ResearchBase;
-import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.research.ResearchSupportMachine;
-import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.research.SolarisReficere;
+import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.research.ContainmentLaboratory;
+import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.research.ResearchSupercomputer;
+import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.research.UmbralConstructor;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.solar.SolarGasCollector;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.parts.solar.CoronalExhaustHatchPartMachine;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.parts.research.CalibrationBusPartMachine;
@@ -82,8 +83,9 @@ public class GregEStuffInit {
         ConvergenceMatrix.init();
         BigChemicalReactor.init();
         ResearchBase.init();
-        SolarisReficere.init();
-        ResearchSupportMachine.init();
+        UmbralConstructor.init();
+        ResearchSupercomputer.init();
+        ContainmentLaboratory.init();
         SolarGasCollector.init();
         ArsFulguris.init();
     }
