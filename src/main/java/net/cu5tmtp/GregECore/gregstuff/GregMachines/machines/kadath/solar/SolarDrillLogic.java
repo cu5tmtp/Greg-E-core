@@ -29,6 +29,7 @@ public class SolarDrillLogic extends RecipeLogic {
             return;
         }
         Stop stop = drill.drillTick();
+        drill.updateShownRow();
         duration = drill.getRowDuration();
         progress = Math.min(duration, (int) (duration * drill.getRowProgress()));
         if (stop == null) {

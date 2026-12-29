@@ -50,4 +50,7 @@ public class GregEGUITextures {
 
     public static final ResourceTexture COOLING_PIPES_SLOT = new ResourceTexture(
             "gregecore:textures/gui/slot/cooling_pipes.png");
+
+    public static final ResourceTexture CRUCIBLE_LINING_SLOT = new ResourceTexture(
+            "gregecore:textures/gui/slot/crucible_lining.png");
 }

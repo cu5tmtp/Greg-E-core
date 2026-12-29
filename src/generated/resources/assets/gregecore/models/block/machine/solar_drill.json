@@ -1,5 +1,10 @@
 {
   "parent": "minecraft:block/block",
+  "dynamic_renders": [
+    {
+      "type": "gregecore:solar_drill_rig"
+    }
+  ],
   "loader": "gtceu:machine",
   "machine": "gregecore:solar_drill",
   "texture_overrides": {

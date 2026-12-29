@@ -23,7 +23,7 @@ public class SolarDrillPartItem extends Item {
         HEAD, CORE, COOLING
     }
 
-    private static final int[] HEAD_DURABILITY = {900, 2700, 8100};
+    private static final int[] HEAD_DURABILITY = {200, 800, 2400};
     private static final int[] COOLANT_PER_CYCLE = {200, 1000, 2000};
     private static final int[] MAX_RPM = {2500, 10000, 20000};
 

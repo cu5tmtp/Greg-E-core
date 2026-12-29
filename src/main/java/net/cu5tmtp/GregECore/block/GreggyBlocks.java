@@ -10,6 +10,7 @@ import com.gregtechceu.gtceu.common.data.GTBlocks;
 import com.gregtechceu.gtceu.common.data.models.GTModels;
 import com.gregtechceu.gtceu.data.recipe.CustomTags;
 import com.tterrag.registrate.util.entry.BlockEntry;
+import com.tterrag.registrate.util.nullness.NonNullFunction;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.cleanroom.DimensionalFilterType;
 import net.cu5tmtp.GregECore.gregstuff.GregUtils.GregECore;
 import net.minecraft.resources.ResourceLocation;
@@ -20,6 +21,7 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraftforge.client.model.generators.BlockModelBuilder;
 import net.minecraftforge.client.model.generators.ModelFile;
 
@@ -114,7 +116,12 @@ public class GreggyBlocks {
 
     //Thanks to StarT core for teaching me how to do this
     protected static BlockEntry<ActiveBlock> createActiveBlock(String name, ResourceLocation baseTexture) {
-        return REGISTRATE.block(name, ActiveBlock::new)
+        return createActiveBlock(name, baseTexture, ActiveBlock::new);
+    }
+
+    protected static BlockEntry<ActiveBlock> createActiveBlock(String name, ResourceLocation baseTexture,
+                                                               NonNullFunction<BlockBehaviour.Properties, ActiveBlock> factory) {
+        return REGISTRATE.block(name, factory)
                 .initialProperties(() -> Blocks.IRON_BLOCK)
                 .addLayer(() -> RenderType::cutoutMipped)
                 .blockstate((ctx, prov) -> {
@@ -223,7 +230,7 @@ public class GreggyBlocks {
             GregECore.id("block/coils/machine_coil_aw_draconium"));
 
     public static final BlockEntry<ActiveBlock> CREPKIUM_COIL = createActiveBlock("crepkium_coil",
-            GregECore.id("block/coils/machine_coil_crepkium"));
+            GregECore.id("block/coils/machine_coil_crepkium"), HideableCoilBlock::new);
 
     public static final BlockEntry<ActiveBlock> ATOMIC_ENGINE_INTAKE = createCasingOverlayBlock("atomic_engine_intake",
             GregECore.id("block/engines/atomic_engine_intake"), GTCEu.id("block/casings/gcym/atomic_casing"),

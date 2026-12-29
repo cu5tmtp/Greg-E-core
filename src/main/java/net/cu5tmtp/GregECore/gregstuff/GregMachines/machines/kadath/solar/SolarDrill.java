@@ -25,6 +25,7 @@ import net.cu5tmtp.GregECore.block.ModBlocks;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.solar.SolarDrillLogic.Stop;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.solar.gui.SolarDrillPage;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.parts.solar.BorePortPartMachine;
+import net.cu5tmtp.GregECore.gregstuff.GregMachines.renderer.renderRegistries.GregERenederRegistries;
 import net.cu5tmtp.GregECore.gregstuff.GregUtils.notCoreStuff.misc.FluidInputs;
 import net.cu5tmtp.GregECore.gregstuff.GregUtils.notCoreStuff.misc.RawRecipes;
 import net.cu5tmtp.GregECore.gregstuff.GregUtils.notCoreStuff.recipe.GregERecipeTypes;
@@ -50,6 +51,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
+import static com.gregtechceu.gtceu.common.data.models.GTMachineModels.createWorkableCasingMachineModel;
 import static net.cu5tmtp.GregECore.gregstuff.GregUtils.GregECore.REGISTRATE;
 
 public class SolarDrill extends WorkableElectricMultiblockMachine implements IMachineLife {
@@ -63,7 +65,7 @@ public class SolarDrill extends WorkableElectricMultiblockMachine implements IMa
     public static final int MIN_RPM = 1;
     public static final int MAX_BORE_PORTS = 3;
 
-    private static final int SHAFT_DISTANCE = 10;
+    public static final int SHAFT_DISTANCE = 10;
     private static final int BLOCKS_PER_ROW = 9;
     private static final int[] ROW_TICKS = {200, 400, 800};
     private static final long BASE_EU = GTValues.V[GTValues.UIV];
@@ -80,6 +82,7 @@ public class SolarDrill extends WorkableElectricMultiblockMachine implements IMa
     @DescSynced
     private int targetRpm = SolarDrillPartItem.BASE_RPM;
     @Persisted
+    @DescSynced
     private int currentRpm = 0;
     @Persisted
     private int coolantTicks = 0;
@@ -87,6 +90,16 @@ public class SolarDrill extends WorkableElectricMultiblockMachine implements IMa
     private double rowProgress = 0;
     @Persisted
     private double wear = 0;
+    @DescSynced
+    private int headTier = 0;
+    @DescSynced
+    private int drillDepth = 0;
+    @DescSynced
+    private int drillLayer = 0;
+    @DescSynced
+    private int brokenHeadTier = 0;
+    @DescSynced
+    private long headBrokenAt = Long.MIN_VALUE / 2;
 
     @Nullable
     private Row row;
@@ -117,6 +130,10 @@ public class SolarDrill extends WorkableElectricMultiblockMachine implements IMa
             @Override
             public void onContentsChanged(int slot) {
                 super.onContentsChanged(slot);
+                if (isRemote()) {
+                    return;
+                }
+                updateShownParts();
                 if (slot == COOLING_SLOT) {
                     setTargetRpm(targetRpm);
                 }
@@ -153,6 +170,55 @@ public class SolarDrill extends WorkableElectricMultiblockMachine implements IMa
 
     private int getPartTier(Part part) {
         return SolarDrillPartItem.getTier(partSlots.getStackInSlot(part.ordinal()), part);
+    }
+
+    public int getCurrentRpm() {
+        return currentRpm;
+    }
+
+    public int getHeadTier() {
+        return headTier;
+    }
+
+    public int getDrillDepth() {
+        return drillDepth;
+    }
+
+    public int getDrilledLayer() {
+        return drillLayer;
+    }
+
+    public int getBrokenHeadTier() {
+        return brokenHeadTier;
+    }
+
+    public long getHeadBrokenAt() {
+        return headBrokenAt;
+    }
+
+    public void clearClientSlots() {
+        if (isRemote()) {
+            for (int slot = 0; slot < partSlots.getSlots(); slot++) {
+                partSlots.setStackInSlot(slot, ItemStack.EMPTY);
+            }
+        }
+    }
+
+    private void updateShownParts() {
+        headTier = getPartTier(Part.HEAD);
+    }
+
+    void updateShownRow() {
+        drillLayer = row == null ? 0 : row.layer();
+        drillDepth = row == null ? 0 : getShaftTop().getY() - row.y();
+    }
+
+    @Override
+    public void onLoad() {
+        super.onLoad();
+        if (!isRemote()) {
+            updateShownParts();
+        }
     }
 
     private static double speedOf(int rpm) {
@@ -194,6 +260,7 @@ public class SolarDrill extends WorkableElectricMultiblockMachine implements IMa
 
     private void resetSearch() {
         row = null;
+        updateShownRow();
         searchDelay = 0;
         retryDelay = 0;
     }
@@ -285,6 +352,8 @@ public class SolarDrill extends WorkableElectricMultiblockMachine implements IMa
         ItemStack head = partSlots.getStackInSlot(HEAD_SLOT).copy();
         head.setDamageValue(head.getDamageValue() + damage);
         if (head.getDamageValue() >= head.getMaxDamage()) {
+            brokenHeadTier = getPartTier(Part.HEAD);
+            headBrokenAt = level.getGameTime();
             head = ItemStack.EMPTY;
             level.playSound(null, getPos(), SoundEvents.ITEM_BREAK, SoundSource.BLOCKS, 2.0F, 0.6F);
         }
@@ -489,11 +558,15 @@ public class SolarDrill extends WorkableElectricMultiblockMachine implements IMa
         } else if (recipeLogic.isSuspend()) {
             textList.add(Component.translatable("gregecore.solar_drill.paused").withStyle(ChatFormatting.YELLOW));
         } else if (recipeLogic.isWorking()) {
-            textList.add(Component.translatable(isLayingPipe() ? "gregecore.solar_drill.laying" : "gregecore.solar_drill.drilling").withStyle(ChatFormatting.GREEN));
+            textList.add(Component.translatable("gregecore.solar_drill.ready").withStyle(ChatFormatting.GREEN));
             textList.add(Component.translatable("gregecore.gui.solar_drill.locked").withStyle(ChatFormatting.GRAY));
         } else {
-            for (Component reason : recipeLogic.getFancyTooltip()) {
+            List<Component> reasons = recipeLogic.getFancyTooltip();
+            for (Component reason : reasons) {
                 textList.add(reason.copy().withStyle(ChatFormatting.RED));
+            }
+            if (reasons.isEmpty()) {
+                textList.add(Component.translatable("gregecore.solar_drill.ready").withStyle(ChatFormatting.GREEN));
             }
         }
     }
@@ -550,8 +623,9 @@ public class SolarDrill extends WorkableElectricMultiblockMachine implements IMa
                     .where('g', Predicates.blocks(GreggyBlocks.HELIUM_FLUX_CASING.get()))
                     .where('h', Predicates.frames(GTMaterials.TungstenCarbide))
                     .build())
-            .workableCasingModel(GTCEu.id("block/casings/gcym/stress_proof_casing"),
+            .model(createWorkableCasingMachineModel(GTCEu.id("block/casings/gcym/stress_proof_casing"),
                     GTCEu.id("block/multiblock/bedrock_ore_miner"))
+                    .andThen(b -> b.addDynamicRenderer(GregERenederRegistries::createSolarDrillRender)))
             .tooltips(Component.translatable("info.gregecore.dashline"))
             .tooltips(Component.translatable("info.gregecore.solar_drill1").withStyle(style -> style.withColor(0xFFD700)))
             .tooltips(Component.translatable("info.gregecore.dashline"))

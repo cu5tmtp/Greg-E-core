@@ -1,5 +1,6 @@
 package net.cu5tmtp.GregECore.gregstuff.GregUtils.notCoreStuff.recipe;
 
+import net.cu5tmtp.GregECore.gregstuff.GregUtils.notCoreStuff.crucible.DreamMap;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.solar.SolarExtractor;
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
 import com.gregtechceu.gtceu.api.gui.GuiTextures;
@@ -439,6 +440,14 @@ public class GregERecipeTypes {
                 return layer >= 1 && layer <= SolarExtractor.LAYERS ?
                         LocalizationUtils.format("gregecore.solar_extractor.layer", LocalizationUtils.format("gregecore.solar_drill.layer" + layer)) : "";
             });
+
+    public static GTRecipeType DREAMERS_CRUCIBLE = GTRecipeTypes.register("dreamers_crucible", GTRecipeTypes.MULTIBLOCK)
+            .setMaxIOSize(0, 1, 1, 0)
+            .setEUIO(IO.IN)
+            .setProgressBar(GuiTextures.PROGRESS_BAR_ARROW_MULTIPLE, ProgressTexture.FillDirection.LEFT_TO_RIGHT)
+            .setSound(GTSoundEntries.COOLING)
+            .addDataInfo(data -> data.contains(DreamMap.RING_KEY) ?
+                    LocalizationUtils.format("gregecore.dreamers_crucible.ring", data.get(DreamMap.RING_KEY).getAsString()) : "");
 
     public static GTRecipeType PLASMA_FORGING = GTRecipeTypes.register("plasma_forging", GTRecipeTypes.MULTIBLOCK)
             .setMaxIOSize(9, 3, 3, 3)

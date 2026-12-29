@@ -120,6 +120,18 @@ public class ModItems {
     public static final RegistryObject<Item> COOLING_PIPES_2 = drillPart("cooling_pipes_2", SolarDrillPartItem.Part.COOLING, 2);
     public static final RegistryObject<Item> COOLING_PIPES_3 = drillPart("cooling_pipes_3", SolarDrillPartItem.Part.COOLING, 3);
 
+    public static final RegistryObject<Item> CRUCIBLE_LINING_1 = ITEMS.register("crucible_lining_1",
+            () -> new CrucibleLiningItem(1));
+
+    public static final RegistryObject<Item> CRUCIBLE_LINING_2 = ITEMS.register("crucible_lining_2",
+            () -> new CrucibleLiningItem(2));
+
+    public static final RegistryObject<Item> CRUCIBLE_LINING_3 = ITEMS.register("crucible_lining_3",
+            () -> new CrucibleLiningItem(3));
+
+    public static final RegistryObject<Item> DREAM_DROSS = ITEMS.register("dream_dross",
+            () -> new Item(new Item.Properties()));
+
     private static RegistryObject<Item> drillPart(String id, SolarDrillPartItem.Part part, int tier) {
         return ITEMS.register(id, () -> new SolarDrillPartItem(part, tier));
     }

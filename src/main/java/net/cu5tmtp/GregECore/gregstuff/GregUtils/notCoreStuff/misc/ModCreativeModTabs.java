@@ -1,6 +1,7 @@
 package net.cu5tmtp.GregECore.gregstuff.GregUtils.notCoreStuff.misc;
 
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
+import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.crucible.DreamersCrucible;
 import net.cu5tmtp.GregECore.block.ModBlocks;
 import net.cu5tmtp.GregECore.block.GreggyBlocks;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.chillers.BigFreezer;
@@ -205,6 +206,7 @@ public class ModCreativeModTabs {
                         pOutput.accept(SolarGasCollector.SOLAR_GAS_COLLECTOR.getItem());
                         pOutput.accept(SolarDrill.SOLAR_DRILL.getItem());
                         pOutput.accept(SolarExtractor.SOLAR_EXTRACTOR.getItem());
+                        pOutput.accept(DreamersCrucible.DREAMERS_CRUCIBLE.getItem());
                         pOutput.accept(BorePortPartMachine.BORE_PORT.getItem());
                         pOutput.accept(ModBlocks.SOLAR_BORE_PIPE.get());
                         pOutput.accept(CoronalExhaustHatchPartMachine.CORONAL_EXHAUST_HATCH.getItem());
@@ -219,6 +221,10 @@ public class ModCreativeModTabs {
                         pOutput.accept(ModItems.COOLING_PIPES_1.get());
                         pOutput.accept(ModItems.COOLING_PIPES_2.get());
                         pOutput.accept(ModItems.COOLING_PIPES_3.get());
+                        pOutput.accept(ModItems.CRUCIBLE_LINING_1.get());
+                        pOutput.accept(ModItems.CRUCIBLE_LINING_2.get());
+                        pOutput.accept(ModItems.CRUCIBLE_LINING_3.get());
+                        pOutput.accept(ModItems.DREAM_DROSS.get());
 
                     })
                     .build());

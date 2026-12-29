@@ -19,6 +19,7 @@ import com.lowdragmc.lowdraglib.gui.widget.Widget;
 import com.lowdragmc.lowdraglib.gui.widget.WidgetGroup;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.solar.SolarDrill;
 import net.cu5tmtp.GregECore.gregstuff.GregUtils.notCoreStuff.misc.GregEGUITextures;
+import net.cu5tmtp.GregECore.gregstuff.GregUtils.notCoreStuff.misc.MarkedPage;
 import net.cu5tmtp.GregECore.item.ModItems;
 import net.cu5tmtp.GregECore.item.SolarDrillPartItem;
 import net.minecraft.network.chat.Component;
@@ -43,7 +44,8 @@ public class SolarDrillPage implements IFancyUIProvider {
 
     @Override
     public Widget createMainPage(FancyMachineUIWidget widget) {
-        WidgetGroup group = new WidgetGroup(0, 0, WIDTH, HEIGHT);
+        machine.clearClientSlots();
+        WidgetGroup group = new MarkedPage("solar_drill", WIDTH, HEIGHT);
         addPartSlot(group, SolarDrill.HEAD_SLOT, 8, "gregecore.gui.solar_drill.head", GregEGUITextures.DRILL_HEAD_SLOT);
         addPartSlot(group, SolarDrill.CORE_SLOT, 100, "gregecore.gui.solar_drill.core", GregEGUITextures.DRILL_CORE_SLOT);
         addPartSlot(group, SolarDrill.COOLING_SLOT, 184, "gregecore.gui.solar_drill.cooling", GregEGUITextures.COOLING_PIPES_SLOT);
@@ -62,9 +64,7 @@ public class SolarDrillPage implements IFancyUIProvider {
                         machine.setTargetRpm(Integer.parseInt(text));
                     }
                 })
-                .setNumbersOnly(SolarDrill.MIN_RPM, SolarDrillPartItem.HIGHEST_RPM)
-                .setValidator(this::validateRpm)
-                .setWheelDur(100));
+                .setValidator(this::validateRpm));
         addRpmButton(group, cleared, 171, 58, 30, "+100", () -> machine.getTargetRpm() + 100);
         addRpmButton(group, cleared, 204, 58, 36, "+1000", () -> machine.getTargetRpm() + 1000);
 

@@ -1,5 +1,10 @@
 {
   "parent": "minecraft:block/block",
+  "dynamic_renders": [
+    {
+      "type": "gregecore:solar_extractor_cube"
+    }
+  ],
   "loader": "gtceu:machine",
   "machine": "gregecore:solar_extractor",
   "texture_overrides": {

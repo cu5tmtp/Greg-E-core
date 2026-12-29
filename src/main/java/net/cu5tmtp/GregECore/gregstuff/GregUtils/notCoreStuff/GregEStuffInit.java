@@ -1,5 +1,6 @@
 package net.cu5tmtp.GregECore.gregstuff.GregUtils.notCoreStuff;
 
+import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.crucible.DreamersCrucible;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.hpca.GregEHPCAInit;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.chillers.BigFreezer;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.chillers.EnhancedBlastChiller;
@@ -92,6 +93,7 @@ public class GregEStuffInit {
         SolarGasCollector.init();
         SolarDrill.init();
         SolarExtractor.init();
+        DreamersCrucible.init();
         ArsFulguris.init();
     }
 

@@ -5,9 +5,11 @@ import com.gregtechceu.gtceu.api.data.RotationState;
 import com.gregtechceu.gtceu.api.gui.GuiTextures;
 import com.gregtechceu.gtceu.api.machine.IMachineBlockEntity;
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
+import com.gregtechceu.gtceu.api.machine.feature.IMachineLife;
 import com.gregtechceu.gtceu.api.machine.multiblock.WorkableElectricMultiblockMachine;
 import com.gregtechceu.gtceu.api.machine.trait.RecipeLogic;
 import com.gregtechceu.gtceu.api.pattern.FactoryBlockPattern;
+import com.gregtechceu.gtceu.api.pattern.MultiblockWorldSavedData;
 import com.gregtechceu.gtceu.api.pattern.Predicates;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.common.data.GCYMBlocks;
@@ -28,7 +30,10 @@ import com.lowdragmc.lowdraglib.syncdata.annotation.DescSynced;
 import com.lowdragmc.lowdraglib.syncdata.annotation.Persisted;
 import com.lowdragmc.lowdraglib.syncdata.field.ManagedFieldHolder;
 import net.cu5tmtp.GregECore.block.GreggyBlocks;
+import net.cu5tmtp.GregECore.block.HideableCoilBlock;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.parts.solar.BorePortPartMachine;
+import net.cu5tmtp.GregECore.gregstuff.GregMachines.renderer.common.Axes;
+import net.cu5tmtp.GregECore.gregstuff.GregMachines.renderer.renderRegistries.GregERenederRegistries;
 import net.cu5tmtp.GregECore.gregstuff.GregUtils.GregECore;
 import net.cu5tmtp.GregECore.gregstuff.GregUtils.notCoreStuff.recipe.GregEModifiers;
 import net.cu5tmtp.GregECore.gregstuff.GregUtils.notCoreStuff.recipe.GregERecipeTypes;
@@ -36,18 +41,24 @@ import net.cu5tmtp.GregECore.gregstuff.GregUtils.notCoreStuff.solar.BoreLink;
 import net.cu5tmtp.GregECore.gregstuff.GregUtils.notCoreStuff.structure.StructureErrorText;
 import net.cu5tmtp.GregECore.item.SolarDrillPartItem;
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
+import static com.gregtechceu.gtceu.common.data.models.GTMachineModels.createWorkableCasingMachineModel;
 import static net.cu5tmtp.GregECore.gregstuff.GregUtils.GregECore.REGISTRATE;
 
-public class SolarExtractor extends WorkableElectricMultiblockMachine {
+public class SolarExtractor extends WorkableElectricMultiblockMachine implements IMachineLife {
 
     protected static final ManagedFieldHolder MANAGED_FIELD_HOLDER = new ManagedFieldHolder(
             SolarExtractor.class, WorkableElectricMultiblockMachine.MANAGED_FIELD_HOLDER);
@@ -55,11 +66,19 @@ public class SolarExtractor extends WorkableElectricMultiblockMachine {
     public static final String LAYER_KEY = "layer";
     public static final int LAYERS = GreggyBlocks.SUN_LAYERS.length;
 
+    public static final int CUBE_HEIGHT = 6;
+    public static final int CUBE_DISTANCE = 9;
+
     private static final int LINK_INTERVAL = 20;
 
     @Persisted
     @DescSynced
     private int selectedLayer = 1;
+
+    @Persisted
+    private boolean cubeHidden;
+    @Persisted
+    private BlockPos hiddenCube = BlockPos.ZERO;
 
     @Nullable
     private BoreLink link;
@@ -109,7 +128,7 @@ public class SolarExtractor extends WorkableElectricMultiblockMachine {
         }
     }
 
-    private int getActiveLayer() {
+    public int getActiveLayer() {
         GTRecipe running = recipeLogic.isActive() ? recipeLogic.getLastRecipe() : null;
         return running == null ? selectedLayer : recipeLayer(running.data);
     }
@@ -143,12 +162,64 @@ public class SolarExtractor extends WorkableElectricMultiblockMachine {
     public void onStructureFormed() {
         super.onStructureFormed();
         link = null;
+        hideCube();
     }
 
     @Override
     public void onStructureInvalid() {
         link = null;
+        if (getLevel() instanceof ServerLevel level) {
+            MultiblockWorldSavedData.getOrCreate(level).removeMapping(getMultiblockState());
+        }
         super.onStructureInvalid();
+        showCube();
+    }
+
+    @Override
+    public void setUpwardsFacing(@NotNull Direction upwardsFacing) {
+        if (isFormed() && upwardsFacing != getUpwardsFacing() && upwardsFacing.getAxis() != Direction.Axis.Y &&
+                getLevel() instanceof ServerLevel level) {
+            onStructureInvalid();
+            MultiblockWorldSavedData.getOrCreate(level).addAsyncLogic(this);
+        }
+        super.setUpwardsFacing(upwardsFacing);
+    }
+
+    @Override
+    public void onMachineRemoved() {
+        showCube();
+    }
+
+    public static BlockPos cubeCenter(BlockPos controller, Axes axes) {
+        return controller.relative(axes.up(), CUBE_HEIGHT).relative(axes.back(), CUBE_DISTANCE);
+    }
+
+    private void hideCube() {
+        BlockPos center = cubeCenter(getPos(), Axes.of(this));
+        if (cubeHidden && !hiddenCube.equals(center)) {
+            showCube();
+        }
+        if (getLevel() instanceof ServerLevel level) {
+            cubeHidden = true;
+            hiddenCube = center;
+            setCubeHidden(level, center, true);
+        }
+    }
+
+    private void showCube() {
+        if (cubeHidden && getLevel() instanceof ServerLevel level) {
+            cubeHidden = false;
+            setCubeHidden(level, hiddenCube, false);
+        }
+    }
+
+    private static void setCubeHidden(ServerLevel level, BlockPos center, boolean hidden) {
+        for (BlockPos pos : BlockPos.betweenClosed(center.offset(-1, -1, -1), center.offset(1, 1, 1))) {
+            BlockState state = level.getBlockState(pos);
+            if (state.hasProperty(HideableCoilBlock.HIDDEN) && state.getValue(HideableCoilBlock.HIDDEN) != hidden) {
+                level.setBlock(pos.immutable(), state.setValue(HideableCoilBlock.HIDDEN, hidden), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+            }
+        }
     }
 
     @Override
@@ -243,10 +314,11 @@ public class SolarExtractor extends WorkableElectricMultiblockMachine {
                     .where('d', Predicates.blocks(GTBlocks.CASING_LAMINATED_GLASS.get()))
                     .where('e', Predicates.blocks(GTBlocks.SUPERCONDUCTING_COIL.get()))
                     .where('f', Predicates.blocks(GreggyBlocks.OBSIDIAN_PLATED_CASING.get()))
-                    .where('g', Predicates.blocks(GreggyBlocks.CREPKIUM_COIL.get()))
+                    .where('g', Predicates.blocks(GreggyBlocks.CREPKIUM_COIL.get()).disableRenderFormed())
                     .build())
-            .workableCasingModel(GregECore.id("block/casings/solar/helium_flux_casing"),
+            .model(createWorkableCasingMachineModel(GregECore.id("block/casings/solar/helium_flux_casing"),
                     GTCEu.id("block/multiblock/gcym/large_extractor"))
+                    .andThen(b -> b.addDynamicRenderer(GregERenederRegistries::createSolarExtractorRender)))
             .tooltips(Component.translatable("info.gregecore.dashline"))
             .tooltips(Component.translatable("info.gregecore.solar_extractor1").withStyle(style -> style.withColor(0xFFD700)))
             .tooltips(Component.translatable("info.gregecore.dashline"))
