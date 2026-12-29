@@ -3,7 +3,6 @@ package net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.crucible.gu
 import com.gregtechceu.gtceu.api.gui.GuiTextures;
 import com.gregtechceu.gtceu.api.gui.fancy.FancyMachineUIWidget;
 import com.gregtechceu.gtceu.api.gui.fancy.IFancyUIProvider;
-import com.gregtechceu.gtceu.utils.FormattingUtil;
 import com.lowdragmc.lowdraglib.gui.texture.IGuiTexture;
 import com.lowdragmc.lowdraglib.gui.texture.ItemStackTexture;
 import com.lowdragmc.lowdraglib.gui.widget.ComponentPanelWidget;
@@ -14,8 +13,6 @@ import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.crucible.Dre
 import net.cu5tmtp.GregECore.gregstuff.GregUtils.notCoreStuff.crucible.DreamAlloy;
 import net.cu5tmtp.GregECore.gregstuff.GregUtils.notCoreStuff.crucible.DreamLayout;
 import net.cu5tmtp.GregECore.gregstuff.GregUtils.notCoreStuff.crucible.DreamMap;
-import net.cu5tmtp.GregECore.gregstuff.GregUtils.notCoreStuff.crucible.DreamMelt;
-import net.cu5tmtp.GregECore.gregstuff.GregUtils.notCoreStuff.crucible.DreamMetal;
 import net.cu5tmtp.GregECore.gregstuff.GregUtils.notCoreStuff.misc.MarkedPage;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -54,38 +51,14 @@ public class JournalPage implements IFancyUIProvider {
         }
         DreamMap map = DreamMap.get(level);
         DreamLayout layout = map.getLayout(level);
-        if (machine.hasMelt()) {
-            text.add(Component.translatable("gregecore.dreamers_crucible.journal.current").withStyle(ChatFormatting.LIGHT_PURPLE));
-            addSteps(text, layout, machine.getMelt().steps());
-            text.add(Component.empty());
-        }
         long found = layout.alloys().stream().filter(alloy -> map.isDiscovered(alloy.id())).count();
         text.add(Component.translatable("gregecore.dreamers_crucible.journal.found",
                 String.valueOf(found), String.valueOf(layout.alloys().size())).withStyle(ChatFormatting.AQUA));
+        text.add(Component.empty());
         for (DreamAlloy alloy : layout.alloys()) {
-            text.add(Component.empty());
-            if (!map.isDiscovered(alloy.id())) {
-                text.add(Component.translatable("gregecore.dreamers_crucible.journal.unknown", String.valueOf(alloy.ring()))
-                        .withStyle(ChatFormatting.DARK_GRAY));
-                continue;
-            }
-            List<DreamMelt.Step> steps = map.getSteps(alloy.id());
-            text.add(Component.translatable("gregecore.dreamers_crucible.journal.alloy", alloy.item().getHoverName(),
-                    FormattingUtil.formatNumbers(DreamMap.amountOf(steps))).withStyle(ChatFormatting.GOLD));
-            if (steps.isEmpty()) {
-                text.add(Component.translatable("gregecore.dreamers_crucible.journal.lost").withStyle(ChatFormatting.GRAY));
-            }
-            addSteps(text, layout, steps);
-        }
-    }
-
-    private static void addSteps(List<Component> text, DreamLayout layout, List<DreamMelt.Step> steps) {
-        int number = 1;
-        for (DreamMelt.Step step : steps) {
-            DreamMetal metal = layout.metal(step.metal());
-            Component name = metal == null ? Component.literal(step.metal()) : DreamersCrucible.metalName(metal);
-            text.add(Component.translatable("gregecore.dreamers_crucible.journal.step", String.valueOf(number++), name,
-                    FormattingUtil.formatNumbers(step.amount())).withStyle(ChatFormatting.WHITE));
+            text.add(map.isDiscovered(alloy.id()) ? alloy.item().getHoverName().copy().withStyle(ChatFormatting.GOLD) :
+                    Component.translatable("gregecore.dreamers_crucible.journal.unknown", String.valueOf(alloy.ring()))
+                            .withStyle(ChatFormatting.DARK_GRAY));
         }
     }
 

@@ -65,7 +65,7 @@ public class DreamMap extends SavedData {
     private final Map<String, Double> angles = new HashMap<>();
     private final Set<String> knownMetals = new HashSet<>();
     private final Map<String, Site> sites = new HashMap<>();
-    private final Map<String, List<DreamMelt.Step>> journal = new LinkedHashMap<>();
+    private final Set<String> discovered = new HashSet<>();
     private BitSet seen = new BitSet();
     private int revision;
 
@@ -237,7 +237,6 @@ public class DreamMap extends SavedData {
             angles.put(order.get(i), start + Math.PI * 2 * i / order.size() + jitter);
         }
         ids.forEach(knownMetals::remove);
-        journal.replaceAll((alloy, steps) -> steps.stream().anyMatch(step -> ids.contains(step.metal())) ? List.of() : steps);
     }
 
     private double[] widestGap(Collection<String> ids) {
@@ -337,38 +336,15 @@ public class DreamMap extends SavedData {
     }
 
     public boolean isDiscovered(String alloy) {
-        return journal.containsKey(alloy);
+        return discovered.contains(alloy);
     }
 
-    public List<DreamMelt.Step> getSteps(String alloy) {
-        return journal.getOrDefault(alloy, List.of());
-    }
-
-    public boolean recordCast(DreamLayout layout, DreamAlloy alloy, DreamMelt melt) {
-        List<DreamMelt.Step> known = journal.get(alloy.id());
-        List<DreamMelt.Step> steps = leadsTo(layout, alloy, melt.steps()) ? List.copyOf(melt.steps()) : List.of();
-        if (known == null || !steps.isEmpty() && (known.isEmpty() || amountOf(known) > amountOf(steps))) {
-            journal.put(alloy.id(), steps);
+    public boolean discover(DreamAlloy alloy) {
+        boolean added = discovered.add(alloy.id());
+        if (added) {
             setDirty();
         }
-        return known == null;
-    }
-
-    private static boolean leadsTo(DreamLayout layout, DreamAlloy alloy, List<DreamMelt.Step> steps) {
-        DreamMelt replay = new DreamMelt();
-        for (DreamMelt.Step step : steps) {
-            DreamMetal metal = layout.metal(step.metal());
-            for (int i = 0; i < step.amount(); i++) {
-                if (metal == null || replay.pour(layout.zones(), metal) != DreamMelt.Outcome.MOVED) {
-                    return false;
-                }
-            }
-        }
-        return alloy.contains(replay.x(), replay.y());
-    }
-
-    public static int amountOf(List<DreamMelt.Step> steps) {
-        return steps.stream().mapToInt(DreamMelt.Step::amount).sum();
+        return added;
     }
 
     @Nullable
@@ -432,8 +408,11 @@ public class DreamMap extends SavedData {
             CompoundTag site = sites.getCompound(id);
             map.sites.put(id, new Site(site.getInt("Ring"), site.getDouble("X"), site.getDouble("Y")));
         }
-        CompoundTag journal = tag.getCompound("Journal");
-        journal.getAllKeys().forEach(id -> map.journal.put(id, DreamMelt.Step.load(journal.getList(id, Tag.TAG_COMPOUND))));
+        ListTag discovered = tag.getList("Discovered", Tag.TAG_STRING);
+        for (int i = 0; i < discovered.size(); i++) {
+            map.discovered.add(discovered.getString(i));
+        }
+        map.discovered.addAll(tag.getCompound("Journal").getAllKeys());
         map.seen = BitSet.valueOf(tag.getLongArray("Seen"));
         return map;
     }
@@ -455,9 +434,9 @@ public class DreamMap extends SavedData {
             savedSites.put(id, saved);
         });
         tag.put("Sites", savedSites);
-        CompoundTag savedJournal = new CompoundTag();
-        journal.forEach((id, steps) -> savedJournal.put(id, DreamMelt.Step.save(steps)));
-        tag.put("Journal", savedJournal);
+        ListTag savedDiscovered = new ListTag();
+        discovered.forEach(id -> savedDiscovered.add(StringTag.valueOf(id)));
+        tag.put("Discovered", savedDiscovered);
         tag.putLongArray("Seen", seen.toLongArray());
         return tag;
     }

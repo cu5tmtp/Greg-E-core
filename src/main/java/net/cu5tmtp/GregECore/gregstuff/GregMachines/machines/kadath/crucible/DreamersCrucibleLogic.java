@@ -18,9 +18,11 @@ public class DreamersCrucibleLogic extends RecipeLogic {
         if (suspendAfterFinish) {
             suspendAfterFinish = false;
             isActive = false;
+            crucible.restLadle();
             setStatus(Status.SUSPEND);
             return;
         }
+        crucible.updateShown();
         duration = crucible.getPourTotal();
         progress = duration - crucible.getPourLeft();
         if (!crucible.isPouring()) {

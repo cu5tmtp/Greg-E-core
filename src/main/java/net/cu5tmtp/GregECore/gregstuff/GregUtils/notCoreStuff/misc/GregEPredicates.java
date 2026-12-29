@@ -6,7 +6,6 @@ import com.gregtechceu.gtceu.api.pattern.util.PatternMatchContext;
 import com.gregtechceu.gtceu.common.data.GTBlocks;
 import com.lowdragmc.lowdraglib.utils.BlockInfo;
 import net.cu5tmtp.GregECore.block.GreggyBlocks;
-import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.misc.PressureChamber;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.block.Block;
 

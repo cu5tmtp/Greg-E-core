@@ -15,7 +15,6 @@ import com.gregtechceu.gtceu.api.transfer.item.CustomItemStackHandler;
 import com.gregtechceu.gtceu.common.data.GCYMBlocks;
 import com.gregtechceu.gtceu.common.data.GTBlocks;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
-import com.gregtechceu.gtceu.common.cover.data.VoidingMode;
 import com.gregtechceu.gtceu.data.recipe.builder.GTRecipeBuilder;
 import com.gregtechceu.gtceu.utils.FormattingUtil;
 import com.lowdragmc.lowdraglib.gui.widget.Widget;
@@ -25,6 +24,7 @@ import com.lowdragmc.lowdraglib.syncdata.field.ManagedFieldHolder;
 import net.cu5tmtp.GregECore.block.GreggyBlocks;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.crucible.gui.CruciblePage;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.crucible.gui.JournalPage;
+import net.cu5tmtp.GregECore.gregstuff.GregMachines.renderer.renderRegistries.GregERenederRegistries;
 import net.cu5tmtp.GregECore.gregstuff.GregUtils.notCoreStuff.crucible.DreamAlloy;
 import net.cu5tmtp.GregECore.gregstuff.GregUtils.notCoreStuff.crucible.DreamCell;
 import net.cu5tmtp.GregECore.gregstuff.GregUtils.notCoreStuff.crucible.DreamLayout;
@@ -68,6 +68,14 @@ public class DreamersCrucible extends WorkableElectricMultiblockMachine implemen
     public static final int LADLES = 2;
     public static final int SAMPLE_VOLUME = 300;
 
+    public static final int POUR_TICKS = 10;
+    public static final int LADLE_HOLD_TICKS = 24;
+    public static final int NO_COLOR = -1;
+
+    private static final int TILT_TICKS = 16;
+    private static final int STALL_TICKS = 40;
+    private static final int SHOWN_INTERVAL = 10;
+    private static final long NEVER = Long.MIN_VALUE / 2;
     private static final String DATA_KEY = "DreamersCrucible";
     private static final int NO_LADLE = -1;
     private static final int POUR_PER_TICK = 20;
@@ -85,7 +93,32 @@ public class DreamersCrucible extends WorkableElectricMultiblockMachine implemen
     @Nullable
     private DreamMap.Hint hint;
     private Component message = Component.empty();
+    @DescSynced
     private int pouringLadle = NO_LADLE;
+    @DescSynced
+    private int flowLadle = NO_LADLE;
+    @DescSynced
+    private long flowedAt = NEVER;
+    @DescSynced
+    private int meltVolume;
+    @DescSynced
+    private int shownCapacity;
+    @DescSynced
+    private int meltColor;
+    @DescSynced
+    private int firstColor = NO_COLOR;
+    @DescSynced
+    private int secondColor = NO_COLOR;
+    @DescSynced
+    private ItemStack castItem = ItemStack.EMPTY;
+    @DescSynced
+    private long castAt = NEVER;
+    @DescSynced
+    private long lostAt = NEVER;
+    @DescSynced
+    private boolean ladleResting;
+    private int tiltLeft;
+    private int stalledTicks;
     private int pourLeft;
     private int pourTotal;
 
@@ -140,6 +173,83 @@ public class DreamersCrucible extends WorkableElectricMultiblockMachine implemen
         this.amount = Mth.clamp(amount, 1, CrucibleLiningItem.HIGHEST_CAPACITY);
     }
 
+    public boolean isFlowing(int ladle, long flowAge) {
+        return flowLadle == ladle && flowAge < POUR_TICKS;
+    }
+
+    public boolean isLadleTilted(int ladle, long flowAge) {
+        return pouringLadle == ladle && !ladleResting || flowLadle == ladle && flowAge < LADLE_HOLD_TICKS;
+    }
+
+    public long getFlowedAt() {
+        return flowedAt;
+    }
+
+    void restLadle() {
+        ladleResting = isPouring();
+    }
+
+    public int getLadleColor(int ladle) {
+        return ladle == 0 ? firstColor : secondColor;
+    }
+
+    public float getMeltFill() {
+        return shownCapacity == 0 ? 0.0F : Mth.clamp(meltVolume / (float) shownCapacity, 0.0F, 1.0F);
+    }
+
+    public int getMeltColor() {
+        return meltColor;
+    }
+
+    public ItemStack getCastItem() {
+        return castItem;
+    }
+
+    public long getCastAt() {
+        return castAt;
+    }
+
+    public long getLostAt() {
+        return lostAt;
+    }
+
+    void updateShown() {
+        if (!(getLevel() instanceof ServerLevel level) || level.getGameTime() % SHOWN_INTERVAL != 0) {
+            return;
+        }
+        showMelt(DreamMap.get(level).getLayout(level));
+    }
+
+    private void showMelt(DreamLayout layout) {
+        meltVolume = melt.volume();
+        shownCapacity = getCapacity();
+        firstColor = shownColor(layout, 0);
+        secondColor = shownColor(layout, 1);
+        double red = 0;
+        double green = 0;
+        double blue = 0;
+        int total = 0;
+        for (DreamMelt.Step step : melt.steps()) {
+            DreamMetal metal = layout.metal(step.metal());
+            if (metal != null) {
+                red += (metal.color() >> 16 & 0xFF) * (double) step.amount();
+                green += (metal.color() >> 8 & 0xFF) * (double) step.amount();
+                blue += (metal.color() & 0xFF) * (double) step.amount();
+                total += step.amount();
+            }
+        }
+        if (total > 0) {
+            meltColor = (int) (red / total) << 16 | (int) (green / total) << 8 | (int) (blue / total);
+        }
+    }
+
+    private int shownColor(DreamLayout layout, int ladle) {
+        DreamMetal metal = ladleMetal(layout, ladle);
+        boolean filled = isFormed() && (isFlowing(ladle, getLevel().getGameTime() - flowedAt) ||
+                drainMetal(this, metal, 1, IFluidHandler.FluidAction.SIMULATE) > 0);
+        return filled ? metal.color() : NO_COLOR;
+    }
+
     public boolean isPouring() {
         return pouringLadle != NO_LADLE;
     }
@@ -174,6 +284,7 @@ public class DreamersCrucible extends WorkableElectricMultiblockMachine implemen
             DreamLayout layout = DreamMap.get(level).getLayout(level);
             int next = Math.floorMod(ladleIndex(layout, ladle) + step, layout.metals().size());
             ladles[ladle] = layout.metals().get(next).id();
+            showMelt(layout);
             markDirty();
         }
     }
@@ -199,9 +310,17 @@ public class DreamersCrucible extends WorkableElectricMultiblockMachine implemen
         } else if (melt.volume() >= getCapacity()) {
             say("full", ChatFormatting.RED);
         } else {
+            DreamMetal metal = ladleMetal(DreamMap.get(level).getLayout(level), ladle);
+            if (drainMetal(this, metal, 1, IFluidHandler.FluidAction.SIMULATE) <= 0) {
+                say("no_metal", ChatFormatting.RED, metalName(metal));
+                return;
+            }
             message = Component.empty();
-            ladles[ladle] = ladleMetal(DreamMap.get(level).getLayout(level), ladle).id();
+            ladles[ladle] = metal.id();
+            tiltLeft = isLadleTilted(ladle, level.getGameTime() - flowedAt) ? 0 : TILT_TICKS;
             pouringLadle = ladle;
+            ladleResting = recipeLogic.isSuspend();
+            stalledTicks = 0;
             pourTotal = amount;
             pourLeft = amount;
         }
@@ -209,6 +328,7 @@ public class DreamersCrucible extends WorkableElectricMultiblockMachine implemen
 
     private void stopPouring() {
         pouringLadle = NO_LADLE;
+        ladleResting = false;
         pourTotal = 0;
         pourLeft = 0;
     }
@@ -229,7 +349,19 @@ public class DreamersCrucible extends WorkableElectricMultiblockMachine implemen
             return true;
         }
         if (energyContainer == null || energyContainer.getEnergyStored() < ENERGY) {
+            if (++stalledTicks >= STALL_TICKS) {
+                restLadle();
+            }
             return false;
+        }
+        stalledTicks = 0;
+        if (ladleResting) {
+            ladleResting = false;
+            tiltLeft = TILT_TICKS;
+        }
+        if (tiltLeft > 0) {
+            tiltLeft--;
+            return true;
         }
         DreamMap map = DreamMap.get(level);
         DreamLayout layout = map.getLayout(level);
@@ -258,6 +390,8 @@ public class DreamersCrucible extends WorkableElectricMultiblockMachine implemen
         if (used > 0) {
             drainMetal(this, metal, used, IFluidHandler.FluidAction.EXECUTE);
             map.learnMetal(metal);
+            flowLadle = pouringLadle;
+            flowedAt = level.getGameTime();
         }
         map.reveal(melt.x(), melt.y());
         pourLeft -= used;
@@ -269,6 +403,7 @@ public class DreamersCrucible extends WorkableElectricMultiblockMachine implemen
         } else if (pourLeft <= 0) {
             stopPouring();
         }
+        showMelt(layout);
         markDirty();
         return true;
     }
@@ -276,6 +411,7 @@ public class DreamersCrucible extends WorkableElectricMultiblockMachine implemen
     private void loseMelt(ServerLevel level) {
         melt.clear();
         stopPouring();
+        lostAt = level.getGameTime();
         insert(new ItemStack(ModItems.DREAM_DROSS.get()));
         say("lost", ChatFormatting.RED);
         play(level, SoundEvents.LAVA_EXTINGUISH, 0.6F);
@@ -305,6 +441,7 @@ public class DreamersCrucible extends WorkableElectricMultiblockMachine implemen
         }
         melt.addSample(SAMPLE_VOLUME);
         hint = found;
+        showMelt(map.getLayout(level));
         say("sampled", ChatFormatting.LIGHT_PURPLE);
         play(level, SoundEvents.BREWING_STAND_BREW, 0.8F);
         markDirty();
@@ -329,8 +466,11 @@ public class DreamersCrucible extends WorkableElectricMultiblockMachine implemen
             say("no_space", ChatFormatting.RED);
             return;
         }
-        boolean discovered = map.recordCast(layout, alloy, melt);
+        boolean discovered = map.discover(alloy);
         melt.clear();
+        castItem = alloy.item().copy();
+        castAt = level.getGameTime();
+        showMelt(layout);
         say(discovered ? "discovered" : "cast", ChatFormatting.GOLD, alloy.item().getHoverName());
         play(level, SoundEvents.ANVIL_USE, 0.7F);
         markDirty();
@@ -341,6 +481,7 @@ public class DreamersCrucible extends WorkableElectricMultiblockMachine implemen
             return;
         }
         melt.clear();
+        showMelt(DreamMap.get(level).getLayout(level));
         say("dumped", ChatFormatting.GRAY);
         play(level, SoundEvents.LAVA_EXTINGUISH, 1.0F);
         markDirty();
@@ -454,6 +595,14 @@ public class DreamersCrucible extends WorkableElectricMultiblockMachine implemen
     }
 
     @Override
+    public void onLoad() {
+        super.onLoad();
+        if (getLevel() instanceof ServerLevel level) {
+            showMelt(DreamMap.get(level).getLayout(level));
+        }
+    }
+
+    @Override
     public void onStructureInvalid() {
         stopPouring();
         super.onStructureInvalid();
@@ -521,7 +670,8 @@ public class DreamersCrucible extends WorkableElectricMultiblockMachine implemen
                     .where('i', Predicates.blocks(GreggyBlocks.PTFE_ENGINE_INTAKE.get()))
                     .build())
             .model(createWorkableCasingMachineModel(GTCEu.id("block/casings/gcym/stress_proof_casing"),
-                    GTCEu.id("block/multiblock/gcym/blast_alloy_smelter")))
+                    GTCEu.id("block/multiblock/gcym/blast_alloy_smelter"))
+                    .andThen(b -> b.addDynamicRenderer(GregERenederRegistries::createDreamersCrucibleRender)))
             .tooltips(Component.translatable("info.gregecore.dashline"))
             .tooltips(Component.translatable("info.gregecore.dreamers_crucible1").withStyle(style -> style.withColor(0xB08CFF)))
             .tooltips(Component.translatable("info.gregecore.dashline"))
