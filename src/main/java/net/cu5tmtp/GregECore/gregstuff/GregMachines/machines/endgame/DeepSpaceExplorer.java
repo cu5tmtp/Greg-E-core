@@ -13,7 +13,11 @@ import com.gregtechceu.gtceu.api.machine.trait.RecipeLogic;
 import com.gregtechceu.gtceu.api.pattern.FactoryBlockPattern;
 import com.gregtechceu.gtceu.api.pattern.Predicates;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
+import com.gregtechceu.gtceu.api.recipe.content.Content;
+import com.gregtechceu.gtceu.api.recipe.ingredient.IntProviderIngredient;
 import com.gregtechceu.gtceu.common.data.GCYMBlocks;
+import com.lowdragmc.lowdraglib.syncdata.annotation.DescSynced;
+import com.lowdragmc.lowdraglib.syncdata.field.ManagedFieldHolder;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.parts.endgame.DroneAccessHatchPartMachine;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.parts.threadParts.ThreadT3PartMachine;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.renderer.renderRegistries.GregERenederRegistries;
@@ -26,6 +30,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.registries.ForgeRegistries;
 import org.jetbrains.annotations.NotNull;
@@ -40,8 +45,23 @@ import static net.cu5tmtp.GregECore.gregstuff.GregUtils.GregECore.REGISTRATE;
 
 public class DeepSpaceExplorer extends WorkableElectricMultiblockMachine{
 
+    protected static final ManagedFieldHolder MANAGED_FIELD_HOLDER = new ManagedFieldHolder(
+            DeepSpaceExplorer.class, WorkableElectricMultiblockMachine.MANAGED_FIELD_HOLDER);
+
+    private static final int MAX_CARGO = 6;
+
+    @DescSynced
+    public final List<ItemStack> cargo = new ArrayList<>();
+
+    private ResourceLocation cargoRecipe;
+
     public DeepSpaceExplorer(IMachineBlockEntity holder, Object... args) {
         super(holder, args);
+    }
+
+    @Override
+    public @NotNull ManagedFieldHolder getFieldHolder() {
+        return MANAGED_FIELD_HOLDER;
     }
 
     private final List<IItemHandler> cachedDroneHandler = new ArrayList<>();
@@ -104,11 +124,34 @@ public class DeepSpaceExplorer extends WorkableElectricMultiblockMachine{
         return super.beforeWorking(recipe);
     }
 
+    private void updateCargo() {
+        GTRecipe recipe = getRecipeLogic().getLastRecipe();
+        if (getRecipeLogic() instanceof MultiThreadedRecipeLogic logic && logic.isMultiThreaded()) {
+            recipe = logic.getActiveThreads().isEmpty() ? null : logic.getActiveThreads().get(0).recipe;
+        }
+        if (recipe == null || recipe.id.equals(cargoRecipe)) {
+            return;
+        }
+        cargoRecipe = recipe.id;
+        cargo.clear();
+        for (Content content : recipe.getOutputContents(ItemRecipeCapability.CAP)) {
+            Ingredient ingredient = ItemRecipeCapability.CAP.of(content.getContent());
+            if (ingredient instanceof IntProviderIngredient ranged) {
+                ingredient = ranged.getInner();
+            }
+            ItemStack[] stacks = ingredient.getItems();
+            if (stacks.length > 0 && cargo.size() < MAX_CARGO) {
+                cargo.add(stacks[0].copyWithCount(1));
+            }
+        }
+    }
+
     @Override
     public boolean onWorking() {
         if (neededDrone > droneIn){
             return false;
         }
+        updateCargo();
         return super.onWorking();
     }
 

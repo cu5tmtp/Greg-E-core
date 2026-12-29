@@ -1,24 +1,23 @@
 package net.cu5tmtp.GregECore.gregstuff.GregMachines.renderer.thingsToRender;
 
-import com.gregtechceu.gtceu.api.pattern.util.RelativeDirection;
 import com.gregtechceu.gtceu.client.renderer.GTRenderTypes;
-import com.gregtechceu.gtceu.client.renderer.machine.DynamicRender;
 import com.gregtechceu.gtceu.client.renderer.machine.DynamicRenderType;
 import com.gregtechceu.gtceu.client.util.RenderBufferHelper;
-import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.reactors.EnhancedFusionReactor;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.util.Mth;
-import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.serialization.Codec;
+import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.reactors.EnhancedFusionReactor;
+import net.cu5tmtp.GregECore.gregstuff.GregMachines.renderer.common.Axes;
+import net.cu5tmtp.GregECore.gregstuff.GregMachines.renderer.common.GregERender;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.util.Mth;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
+import org.joml.Vector3f;
 import static net.minecraft.util.FastColor.ARGB32.*;
 
-public class EnhancedFusionRingRender extends DynamicRender<EnhancedFusionReactor, EnhancedFusionRingRender> {
+public class EnhancedFusionRingRender extends GregERender<EnhancedFusionReactor, EnhancedFusionRingRender> {
 
     public static final Codec<EnhancedFusionRingRender> CODEC = Codec.unit(EnhancedFusionRingRender::new);
     public static final DynamicRenderType<EnhancedFusionReactor, EnhancedFusionRingRender> TYPE = new DynamicRenderType<>(EnhancedFusionRingRender.CODEC);
@@ -28,7 +27,9 @@ public class EnhancedFusionRingRender extends DynamicRender<EnhancedFusionReacto
     protected int lastColor = -1;
 
     //Modified render file from GTCEu fusion reactor arc renderer, thanks for making it public!
-    public EnhancedFusionRingRender() {}
+    public EnhancedFusionRingRender() {
+        super(8.0D);
+    }
 
     @Override
     public DynamicRenderType<EnhancedFusionReactor, EnhancedFusionRingRender> getType() {
@@ -36,7 +37,7 @@ public class EnhancedFusionRingRender extends DynamicRender<EnhancedFusionReacto
     }
 
     @Override
-    public boolean shouldRender(EnhancedFusionReactor machine, Vec3 cameraPos) {
+    protected boolean isVisible(EnhancedFusionReactor machine) {
         return machine.getRecipeLogic().isWorking();
     }
 
@@ -66,41 +67,22 @@ public class EnhancedFusionRingRender extends DynamicRender<EnhancedFusionReacto
         }
 
         final var lerpFactor = Math.abs((Math.abs(machine.getOffsetTimer() % 50) + partialTicks) - 25) / 25;
-        var front = machine.getFrontFacing();
-        var upwards = machine.getUpwardsFacing();
-        var flipped = machine.isFlipped();
-
-        var back = RelativeDirection.BACK.getRelative(front, upwards, flipped);
-        var up = RelativeDirection.UP.getRelative(front, upwards, flipped);
-        var axis = up.getAxis();
+        Axes axes = Axes.of(machine);
+        Vector3f center = axes.at(0.0F, 1.0F, 6.0F);
 
         var r = Mth.lerp(lerpFactor, red(lastColor), 255) / 255f;
         var g = Mth.lerp(lerpFactor, green(lastColor), 255) / 255f;
         var b = Mth.lerp(lerpFactor, blue(lastColor), 255) / 255f;
 
-        float posX = (back.getStepX() * 6) + up.getStepX() + 0.5F;
-        float posY = (back.getStepY() * 6) + up.getStepY() + 0.5F;
-        float posZ = (back.getStepZ() * 6) + up.getStepZ() + 0.5F;
-
         RenderBufferHelper.renderRing(stack, buffer,
-                posX, posY, posZ,
+                center.x, center.y, center.z,
                 4.2F, 0.2F, 10, 20,
-                r, g, b, alpha, axis);
+                r, g, b, alpha, axes.up().getAxis());
     }
 
     @Override
     public boolean shouldRenderOffScreen(EnhancedFusionReactor machine) {
         return machine.getRecipeLogic().isWorking();
-    }
-
-    @Override
-    public int getViewDistance() {
-        return 64;
-    }
-
-    @Override
-    public AABB getRenderBoundingBox(EnhancedFusionReactor machine) {
-        return new AABB(machine.getPos()).inflate(8.0D);
     }
 
     public static void init(){}

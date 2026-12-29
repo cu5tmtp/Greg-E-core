@@ -1,47 +1,53 @@
 package net.cu5tmtp.GregECore.gregstuff.GregMachines.renderer.thingsToRender;
 
-import com.gregtechceu.gtceu.api.pattern.util.RelativeDirection;
-import com.gregtechceu.gtceu.client.renderer.machine.DynamicRender;
+import com.gregtechceu.gtceu.api.machine.trait.RecipeLogic;
 import com.gregtechceu.gtceu.client.renderer.machine.DynamicRenderType;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.serialization.Codec;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.endgame.SpaceElevator;
+import net.cu5tmtp.GregECore.gregstuff.GregMachines.renderer.common.Axes;
+import net.cu5tmtp.GregECore.gregstuff.GregMachines.renderer.common.FadingVertexConsumer;
+import net.cu5tmtp.GregECore.gregstuff.GregMachines.renderer.common.GregERender;
+import net.cu5tmtp.GregECore.gregstuff.GregMachines.renderer.common.Shapes;
+import net.cu5tmtp.GregECore.gregstuff.GregMachines.renderer.common.SmoothProgress;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.BlockRenderDispatcher;
-import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.client.renderer.LevelRenderer;
+import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
-import net.minecraft.world.inventory.InventoryMenu;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
+import net.minecraftforge.client.RenderTypeHelper;
 import net.minecraftforge.client.model.data.ModelData;
 import net.minecraftforge.registries.ForgeRegistries;
-import org.joml.Matrix3f;
-import org.joml.Matrix4f;
+import org.joml.Vector3f;
 
-import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
+import java.util.ArrayList;
+import java.util.List;
 
-@SuppressWarnings("removal")
-public class SpaceElevatorRender extends DynamicRender<SpaceElevator, SpaceElevatorRender> {
+public class SpaceElevatorRender extends GregERender<SpaceElevator, SpaceElevatorRender> {
 
     public static final Codec<SpaceElevatorRender> CODEC = Codec.unit(new SpaceElevatorRender());
     public static final DynamicRenderType<SpaceElevator, SpaceElevatorRender> TYPE = new DynamicRenderType<>(SpaceElevatorRender.CODEC);
 
-    private static TextureAtlasSprite CABLE_SPRITE_CACHE;
+    private static final SmoothProgress HEIGHT = new SmoothProgress(0.02F);
 
-    private static final Map<BlockPos, Float> SMOOTH_HEIGHT = new ConcurrentHashMap<>();
+    private record CabinBlock(BlockState state, float x, float y, float z, List<Direction> visible) {}
+
+    private static List<CabinBlock> cabin;
 
     private static final String[][] CABIN_LAYOUT = {
             {
@@ -156,16 +162,9 @@ public class SpaceElevatorRender extends DynamicRender<SpaceElevator, SpaceEleva
         return fallback;
     }
 
-    private static BlockState getBlockStateForChar(char c) {
-        return switch (c) {
-            case 'A' -> getModBlockState("gtceu:atomic_casing", Blocks.SMOOTH_STONE.defaultBlockState());
-            case 'B' -> Blocks.GLASS.defaultBlockState();
-            case 'C' -> getModBlockState("gtceu:tungstensteel_gearbox", Blocks.SMOOTH_STONE.defaultBlockState());
-            default -> null;
-        };
+    public SpaceElevatorRender() {
+        super(0.0D);
     }
-
-    public SpaceElevatorRender() {}
 
     @Override
     public DynamicRenderType<SpaceElevator, SpaceElevatorRender> getType() {
@@ -173,30 +172,12 @@ public class SpaceElevatorRender extends DynamicRender<SpaceElevator, SpaceEleva
     }
 
     @Override
-    public boolean shouldRender(SpaceElevator machine, Vec3 cameraPos) {
-        return machine.isFormed();
-    }
-
-    @Override
     public void render(SpaceElevator machine, float partialTick,
                        PoseStack poseStack, MultiBufferSource buffer,
                        int packedLight, int packedOverlay) {
 
-        if (CABLE_SPRITE_CACHE == null) {
-            CABLE_SPRITE_CACHE = Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(new ResourceLocation("minecraft:block/iron_block"));
-        }
-
-        var front = machine.getFrontFacing();
-        var upwards = machine.getUpwardsFacing();
-        var flipped = machine.isFlipped();
-        var back = RelativeDirection.BACK.getRelative(front, upwards, flipped);
-        var up = RelativeDirection.UP.getRelative(front, upwards, flipped);
-
-        float posX = (back.getStepX() * 15.0F) + (up.getStepX() * 1.0F) + 0.5F;
-        float posY = (back.getStepY() * 15.0F) + (up.getStepY() * 1.0F) + 0.5F;
-        float posZ = (back.getStepZ() * 15.0F) + (up.getStepZ() * 1.0F) + 0.5F;
-
-        renderElevatorCableAndCrate(machine, partialTick, poseStack, buffer, posX, posY, posZ, packedLight, packedOverlay);
+        Vector3f center = Axes.of(machine).at(0.0F, 1.0F, 15.0F);
+        renderElevatorCableAndCrate(machine, partialTick, poseStack, buffer, center.x, center.y, center.z, packedLight, packedOverlay);
     }
 
     @OnlyIn(Dist.CLIENT)
@@ -210,40 +191,12 @@ public class SpaceElevatorRender extends DynamicRender<SpaceElevator, SpaceEleva
         float cableRadius = 0.1F;
         VertexConsumer cableBuffer = bufferSource.getBuffer(RenderType.translucent());
 
-        BlockPos pos = machine.getPos();
-        float currentHeight = SMOOTH_HEIGHT.getOrDefault(pos, 0.0F);
-        var recipeLogic = machine.getRecipeLogic();
+        TextureAtlasSprite iron = sprite(IRON_BLOCK);
 
-        float visualProgress = 0.0F;
-
-        if (recipeLogic.isWorking() && recipeLogic.getMaxProgress() > 0) {
-            float serverProgress = (float) recipeLogic.getProgress() / (float) recipeLogic.getMaxProgress();
-            float tickIncrement = 1.0F / (float) recipeLogic.getMaxProgress();
-            float targetProgress = Mth.clamp(serverProgress + (partialTick * tickIncrement), 0.0F, 1.0F);
-
-            float targetHeight = Mth.sin(targetProgress * (float) Math.PI);
-
-            if (Math.abs(currentHeight - targetHeight) > 0.8F) {
-                currentHeight = targetHeight;
-            } else {
-                currentHeight = currentHeight + (targetHeight - currentHeight) * 0.15F;
-            }
-            SMOOTH_HEIGHT.put(pos, currentHeight);
-            visualProgress = currentHeight;
-        } else {
-            if (currentHeight > 0.0F) {
-                currentHeight -= 0.02F * partialTick;
-                if (currentHeight < 0.0F) {
-                    currentHeight = 0.0F;
-                    SMOOTH_HEIGHT.remove(pos);
-                } else {
-                    SMOOTH_HEIGHT.put(pos, currentHeight);
-                }
-            } else {
-                SMOOTH_HEIGHT.remove(pos);
-            }
-            visualProgress = currentHeight;
-        }
+        RecipeLogic recipeLogic = machine.getRecipeLogic();
+        boolean running = SmoothProgress.isRunning(recipeLogic);
+        float target = running ? Mth.sin(SmoothProgress.target(recipeLogic, partialTick) * Mth.PI) : 0.0F;
+        float visualProgress = HEIGHT.update(machine.getPos(), running, target, partialTick);
 
         float crateY = 3.5F + (visualProgress * 145.0F);
 
@@ -259,10 +212,10 @@ public class SpaceElevatorRender extends DynamicRender<SpaceElevator, SpaceEleva
             lightAtHeight = (skyLight << 16) | (blockLight << 4);
         }
 
-        renderBox(stack, cableBuffer,
+        Shapes.box(stack, cableBuffer,
                 -cableRadius, 0.0F, -cableRadius,
                 cableRadius, 120.0F, cableRadius,
-                0.8F, 0.8F, 0.8F, 1.0F, 1.0F, CABLE_SPRITE_CACHE, lightAtHeight);
+                0.8F, 0.8F, 0.8F, 1.0F, 1.0F, iron, lightAtHeight);
 
         int segments = 15;
         float fadeStart = 120.0F;
@@ -279,10 +232,10 @@ public class SpaceElevatorRender extends DynamicRender<SpaceElevator, SpaceEleva
             float alphaStart = Mth.cos(progressStart * (float) Math.PI / 2.0F);
             float alphaEnd = Mth.cos(progressEnd * (float) Math.PI / 2.0F);
 
-            renderBox(stack, cableBuffer,
+            Shapes.box(stack, cableBuffer,
                     -cableRadius, yStart, -cableRadius,
                     cableRadius, yEnd, cableRadius,
-                    0.8F, 0.8F, 0.8F, alphaStart, alphaEnd, CABLE_SPRITE_CACHE, lightAtHeight);
+                    0.8F, 0.8F, 0.8F, alphaStart, alphaEnd, iron, lightAtHeight);
         }
 
         float crateAlpha = 1.0F;
@@ -298,133 +251,89 @@ public class SpaceElevatorRender extends DynamicRender<SpaceElevator, SpaceEleva
         stack.pushPose();
         stack.translate(0.0F, crateY, 0.0F);
 
-        final float finalAlpha = crateAlpha;
-        MultiBufferSource alphaBufferSource = renderType -> {
-            VertexConsumer original = bufferSource.getBuffer(renderType);
-            return new AlphaOverrideVertexConsumer(original, finalAlpha);
-        };
+        MultiBufferSource alphaBufferSource = FadingVertexConsumer.wrap(bufferSource, crateAlpha);
 
         BlockRenderDispatcher dispatcher = Minecraft.getInstance().getBlockRenderer();
+        if (cabin == null) {
+            cabin = buildCabin();
+        }
 
-        for (int yOffset = 0; yOffset < CABIN_LAYOUT.length; yOffset++) {
-            for (int zOffset = 0; zOffset < 5; zOffset++) {
-                for (int xOffset = 0; xOffset < 5; xOffset++) {
-                    char blockChar = CABIN_LAYOUT[yOffset][zOffset].charAt(xOffset);
-                    BlockState state = getBlockStateForChar(blockChar);
-
-                    if (state != null) {
-                        stack.pushPose();
-
-                        float offsetX = xOffset - 2.5F;
-                        float offsetY = yOffset - 1.0F;
-                        float offsetZ = zOffset - 2.5F;
-
-                        stack.translate(offsetX, offsetY, offsetZ);
-
-                        if(crateY < 120) {
-                            dispatcher.renderSingleBlock(
-                                    state,
-                                    stack,
-                                    alphaBufferSource,
-                                    lightAtHeight,
-                                    packedOverlay,
-                                    ModelData.EMPTY,
-                                    null
-                            );
-                        } else {
-                            dispatcher.renderSingleBlock(
-                                    state,
-                                    stack,
-                                    alphaBufferSource,
-                                    lightAtHeight,
-                                    packedOverlay,
-                                    ModelData.EMPTY,
-                                    RenderType.translucent()
-                            );
-                        }
-
-                        stack.popPose();
-                    }
-                }
+        for (CabinBlock block : cabin) {
+            stack.pushPose();
+            stack.translate(block.x, block.y, block.z);
+            if (crateY < 120) {
+                renderVisibleFaces(dispatcher, block, stack.last(), alphaBufferSource, lightAtHeight, packedOverlay);
+            } else {
+                dispatcher.renderSingleBlock(block.state, stack, alphaBufferSource, lightAtHeight, packedOverlay,
+                        ModelData.EMPTY, RenderType.translucent());
             }
+            stack.popPose();
         }
 
         stack.popPose();
         stack.popPose();
     }
 
+    private static List<CabinBlock> buildCabin() {
+        BlockState casing = getModBlockState("gtceu:atomic_casing", Blocks.SMOOTH_STONE.defaultBlockState());
+        BlockState gearbox = getModBlockState("gtceu:tungstensteel_gearbox", Blocks.SMOOTH_STONE.defaultBlockState());
+        BlockState glass = Blocks.GLASS.defaultBlockState();
+
+        List<CabinBlock> blocks = new ArrayList<>();
+        for (int y = 0; y < CABIN_LAYOUT.length; y++) {
+            for (int z = 0; z < 5; z++) {
+                for (int x = 0; x < 5; x++) {
+                    BlockState state = switch (CABIN_LAYOUT[y][z].charAt(x)) {
+                        case 'A' -> casing;
+                        case 'B' -> glass;
+                        case 'C' -> gearbox;
+                        default -> null;
+                    };
+                    if (state == null) {
+                        continue;
+                    }
+                    List<Direction> visible = new ArrayList<>();
+                    for (Direction side : Direction.values()) {
+                        if (!isOpaque(x + side.getStepX(), y + side.getStepY(), z + side.getStepZ())) {
+                            visible.add(side);
+                        }
+                    }
+                    blocks.add(new CabinBlock(state, x - 2.5F, y - 1.0F, z - 2.5F, visible));
+                }
+            }
+        }
+        return blocks;
+    }
+
+    private static boolean isOpaque(int x, int y, int z) {
+        if (y < 0 || y >= CABIN_LAYOUT.length || z < 0 || z >= 5 || x < 0 || x >= 5) {
+            return false;
+        }
+        char block = CABIN_LAYOUT[y][z].charAt(x);
+        return block == 'A' || block == 'C';
+    }
+
     @OnlyIn(Dist.CLIENT)
-    private void renderBox(PoseStack poseStack, VertexConsumer buffer,
-                           float minX, float minY, float minZ,
-                           float maxX, float maxY, float maxZ,
-                           float r, float g, float b, float bottomAlpha, float topAlpha,
-                           TextureAtlasSprite sprite, int light) {
-        Matrix4f mat = poseStack.last().pose();
-        Matrix3f normalMat = poseStack.last().normal();
-
-        float u0 = sprite.getU0();
-        float u1 = sprite.getU1();
-        float v0 = sprite.getV0();
-        float v1 = sprite.getV1();
-
-        //Down
-        addBoxVertex(buffer, mat, normalMat, minX, minY, minZ, u0, v0, r, g, b, bottomAlpha, 0, -1, 0, light);
-        addBoxVertex(buffer, mat, normalMat, maxX, minY, minZ, u1, v0, r, g, b, bottomAlpha, 0, -1, 0, light);
-        addBoxVertex(buffer, mat, normalMat, maxX, minY, maxZ, u1, v1, r, g, b, bottomAlpha, 0, -1, 0, light);
-        addBoxVertex(buffer, mat, normalMat, minX, minY, maxZ, u0, v1, r, g, b, bottomAlpha, 0, -1, 0, light);
-
-        //Up
-        addBoxVertex(buffer, mat, normalMat, minX, maxY, maxZ, u0, v1, r, g, b, topAlpha, 0, 1, 0, light);
-        addBoxVertex(buffer, mat, normalMat, maxX, maxY, maxZ, u1, v1, r, g, b, topAlpha, 0, 1, 0, light);
-        addBoxVertex(buffer, mat, normalMat, maxX, maxY, minZ, u1, v0, r, g, b, topAlpha, 0, 1, 0, light);
-        addBoxVertex(buffer, mat, normalMat, minX, maxY, minZ, u0, v0, r, g, b, topAlpha, 0, 1, 0, light);
-
-        //North
-        addBoxVertex(buffer, mat, normalMat, minX, maxY, minZ, u0, v1, r, g, b, topAlpha, 0, 0, -1, light);
-        addBoxVertex(buffer, mat, normalMat, maxX, maxY, minZ, u1, v1, r, g, b, topAlpha, 0, 0, -1, light);
-        addBoxVertex(buffer, mat, normalMat, maxX, minY, minZ, u1, v0, r, g, b, bottomAlpha, 0, 0, -1, light);
-        addBoxVertex(buffer, mat, normalMat, minX, minY, minZ, u0, v0, r, g, b, bottomAlpha, 0, 0, -1, light);
-
-        //South
-        addBoxVertex(buffer, mat, normalMat, minX, minY, maxZ, u0, v0, r, g, b, bottomAlpha, 0, 0, 1, light);
-        addBoxVertex(buffer, mat, normalMat, maxX, minY, maxZ, u1, v0, r, g, b, bottomAlpha, 0, 0, 1, light);
-        addBoxVertex(buffer, mat, normalMat, maxX, maxY, maxZ, u1, v1, r, g, b, topAlpha, 0, 0, 1, light);
-        addBoxVertex(buffer, mat, normalMat, minX, maxY, maxZ, u0, v1, r, g, b, topAlpha, 0, 0, 1, light);
-
-        //West
-        addBoxVertex(buffer, mat, normalMat, minX, maxY, maxZ, u0, v1, r, g, b, topAlpha, -1, 0, 0, light);
-        addBoxVertex(buffer, mat, normalMat, minX, maxY, minZ, u1, v1, r, g, b, topAlpha, -1, 0, 0, light);
-        addBoxVertex(buffer, mat, normalMat, minX, minY, minZ, u1, v0, r, g, b, bottomAlpha, -1, 0, 0, light);
-        addBoxVertex(buffer, mat, normalMat, minX, minY, maxZ, u0, v0, r, g, b, bottomAlpha, -1, 0, 0, light);
-
-        //East
-        addBoxVertex(buffer, mat, normalMat, maxX, minY, maxZ, u0, v0, r, g, b, bottomAlpha, 1, 0, 0, light);
-        addBoxVertex(buffer, mat, normalMat, maxX, minY, minZ, u1, v0, r, g, b, bottomAlpha, 1, 0, 0, light);
-        addBoxVertex(buffer, mat, normalMat, maxX, maxY, minZ, u1, v1, r, g, b, topAlpha, 1, 0, 0, light);
-        addBoxVertex(buffer, mat, normalMat, maxX, maxY, maxZ, u0, v1, r, g, b, topAlpha, 1, 0, 0, light);
+    private static void renderVisibleFaces(BlockRenderDispatcher dispatcher, CabinBlock block, PoseStack.Pose pose,
+                                           MultiBufferSource buffers, int light, int overlay) {
+        BakedModel model = dispatcher.getBlockModel(block.state);
+        RandomSource random = RandomSource.create(42L);
+        for (RenderType type : model.getRenderTypes(block.state, random, ModelData.EMPTY)) {
+            VertexConsumer buffer = buffers.getBuffer(RenderTypeHelper.getEntityRenderType(type, false));
+            for (Direction side : block.visible) {
+                random.setSeed(42L);
+                renderQuads(model.getQuads(block.state, side, random, ModelData.EMPTY, type), pose, buffer, light, overlay);
+            }
+            random.setSeed(42L);
+            renderQuads(model.getQuads(block.state, null, random, ModelData.EMPTY, type), pose, buffer, light, overlay);
+        }
     }
 
-    private void addBoxVertex(VertexConsumer buffer, Matrix4f mat, Matrix3f normalMat,
-                              float x, float y, float z, float u, float v,
-                              float r, float g, float b, float a,
-                              float nx, float ny, float nz, int light) {
-        buffer.vertex(mat, x, y, z)
-                .color(r, g, b, a)
-                .uv(u, v)
-                .overlayCoords(OverlayTexture.NO_OVERLAY)
-                .uv2(light)
-                .normal(normalMat, nx, ny, nz)
-                .endVertex();
-    }
-
-    @Override
-    public boolean shouldRenderOffScreen(SpaceElevator machine) {
-        return true;
-    }
-
-    @Override
-    public int getViewDistance() {
-        return 256;
+    @OnlyIn(Dist.CLIENT)
+    private static void renderQuads(List<BakedQuad> quads, PoseStack.Pose pose, VertexConsumer buffer, int light, int overlay) {
+        for (BakedQuad quad : quads) {
+            buffer.putBulkData(pose, quad, 1.0F, 1.0F, 1.0F, light, overlay);
+        }
     }
 
     @Override
@@ -433,66 +342,4 @@ public class SpaceElevatorRender extends DynamicRender<SpaceElevator, SpaceEleva
     }
 
     public static void init(){}
-
-    @OnlyIn(Dist.CLIENT)
-    private static class AlphaOverrideVertexConsumer implements VertexConsumer {
-        private final VertexConsumer parent;
-        private final float alphaMultiplier;
-
-        public AlphaOverrideVertexConsumer(VertexConsumer parent, float alphaMultiplier) {
-            this.parent = parent;
-            this.alphaMultiplier = alphaMultiplier;
-        }
-
-        @Override
-        public VertexConsumer vertex(double x, double y, double z) {
-            parent.vertex(x, y, z);
-            return this;
-        }
-
-        @Override
-        public VertexConsumer color(int r, int g, int b, int a) {
-            parent.color(r, g, b, (int) (a * alphaMultiplier));
-            return this;
-        }
-
-        @Override
-        public VertexConsumer uv(float u, float v) {
-            parent.uv(u, v);
-            return this;
-        }
-
-        @Override
-        public VertexConsumer overlayCoords(int u, int v) {
-            parent.overlayCoords(u, v);
-            return this;
-        }
-
-        @Override
-        public VertexConsumer uv2(int u, int v) {
-            parent.uv2(u, v);
-            return this;
-        }
-
-        @Override
-        public VertexConsumer normal(float x, float y, float z) {
-            parent.normal(x, y, z);
-            return this;
-        }
-
-        @Override
-        public void endVertex() {
-            parent.endVertex();
-        }
-
-        @Override
-        public void defaultColor(int r, int g, int b, int a) {
-            parent.defaultColor(r, g, b, (int) (a * alphaMultiplier));
-        }
-
-        @Override
-        public void unsetDefaultColor() {
-            parent.unsetDefaultColor();
-        }
-    }
 }

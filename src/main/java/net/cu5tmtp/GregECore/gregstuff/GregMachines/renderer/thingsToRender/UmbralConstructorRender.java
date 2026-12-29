@@ -1,13 +1,13 @@
 package net.cu5tmtp.GregECore.gregstuff.GregMachines.renderer.thingsToRender;
 
 import com.gregtechceu.gtceu.api.machine.trait.RecipeLogic;
-import com.gregtechceu.gtceu.api.pattern.util.RelativeDirection;
-import com.gregtechceu.gtceu.client.renderer.machine.DynamicRender;
 import com.gregtechceu.gtceu.client.renderer.machine.DynamicRenderType;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.serialization.Codec;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.research.UmbralConstructor;
+import net.cu5tmtp.GregECore.gregstuff.GregMachines.renderer.common.Axes;
+import net.cu5tmtp.GregECore.gregstuff.GregMachines.renderer.common.LocalRender;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.LightTexture;
@@ -19,15 +19,12 @@ import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.client.ForgeHooksClient;
 import org.joml.Matrix3f;
 import org.joml.Matrix4f;
@@ -39,12 +36,16 @@ import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
 
-public class UmbralConstructorRender extends DynamicRender<UmbralConstructor, UmbralConstructorRender> {
+import static net.cu5tmtp.GregECore.gregstuff.GregMachines.renderer.common.RenderMath.hash;
+import static net.cu5tmtp.GregECore.gregstuff.GregMachines.renderer.common.RenderMath.mix;
+import static net.cu5tmtp.GregECore.gregstuff.GregMachines.renderer.common.RenderMath.rgb;
+import static net.cu5tmtp.GregECore.gregstuff.GregMachines.renderer.common.RenderMath.smooth;
+
+public class UmbralConstructorRender extends LocalRender<UmbralConstructor, UmbralConstructorRender> {
 
     public static final Codec<UmbralConstructorRender> CODEC = Codec.unit(new UmbralConstructorRender());
     public static final DynamicRenderType<UmbralConstructor, UmbralConstructorRender> TYPE = new DynamicRenderType<>(UmbralConstructorRender.CODEC);
 
-    private static final int FULL_BRIGHT = 15728880;
     private static final float FINISH_TICKS = 14.0F;
     private static final float FAIL_TICKS = 32.0F;
     private static final float ITEM_SIZE = 1.5F;
@@ -71,8 +72,6 @@ public class UmbralConstructorRender extends DynamicRender<UmbralConstructor, Um
     private static final float[] RED = rgb(0xFF2616);
     private static final float[] WHITE = {1.0F, 1.0F, 1.0F};
 
-    private static TextureAtlasSprite WHITE_SPRITE;
-
     private record Ring(float radius, float halfWidth, float halfHeight, int plates) {}
 
     private record Poly(List<float[]> points, float[] color, Vector3f normal, TextureAtlasSprite sprite) {}
@@ -91,30 +90,17 @@ public class UmbralConstructorRender extends DynamicRender<UmbralConstructor, Um
 
     private final Map<UmbralConstructor, State> states = new WeakHashMap<>();
 
-    private Matrix4f pose;
-    private Matrix3f normal;
-    private float whiteU;
-    private float whiteV;
-    private int metalLight = FULL_BRIGHT;
-
     private final Matrix4f outerFrame = new Matrix4f();
     private final Matrix4f innerFrame = new Matrix4f();
     private final Matrix4f itemFrame = new Matrix4f();
 
-    private static float[] rgb(int color) {
-        return new float[]{((color >> 16) & 0xFF) / 255.0F, ((color >> 8) & 0xFF) / 255.0F, (color & 0xFF) / 255.0F};
+    public UmbralConstructorRender() {
+        super(12.0D, 4, 8, 12);
     }
-
-    public UmbralConstructorRender() {}
 
     @Override
     public DynamicRenderType<UmbralConstructor, UmbralConstructorRender> getType() {
         return TYPE;
-    }
-
-    @Override
-    public boolean shouldRender(UmbralConstructor machine, Vec3 cameraPos) {
-        return machine.isFormed();
     }
 
     @Override
@@ -124,13 +110,6 @@ public class UmbralConstructorRender extends DynamicRender<UmbralConstructor, Um
         if (level == null) {
             return;
         }
-        if (WHITE_SPRITE == null) {
-            WHITE_SPRITE = Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS)
-                    .apply(ResourceLocation.parse("minecraft:block/white_concrete"));
-        }
-        whiteU = WHITE_SPRITE.getU(8.0D);
-        whiteV = WHITE_SPRITE.getV(8.0D);
-
         RecipeLogic logic = machine.getRecipeLogic();
         boolean working = logic.isWorking();
         double now = level.getGameTime() + (double) partialTick;
@@ -154,24 +133,15 @@ public class UmbralConstructorRender extends DynamicRender<UmbralConstructor, Um
         ItemStack stack = machine.getDisplayItem();
         boolean showItem = progress >= 0.0F && !stack.isEmpty();
 
-        var front = machine.getFrontFacing();
-        var upwards = machine.getUpwardsFacing();
-        var flipped = machine.isFlipped();
-        Direction right = RelativeDirection.RIGHT.getRelative(front, upwards, flipped);
-        Direction up = RelativeDirection.UP.getRelative(front, upwards, flipped);
-        Direction back = RelativeDirection.BACK.getRelative(front, upwards, flipped);
+        Axes axes = Axes.of(machine);
 
-        BlockPos lightPos = machine.getPos().relative(up, 4).relative(back, 4);
+        BlockPos lightPos = machine.getPos().relative(axes.up(), 4).relative(axes.back(), 4);
         int light = LevelRenderer.getLightColor(level, lightPos);
         int blockLight = Math.max(LightTexture.block(light), Math.round(4.0F + 7.0F * state.power));
         metalLight = LightTexture.pack(blockLight, LightTexture.sky(light));
 
         poseStack.pushPose();
-        poseStack.mulPoseMatrix(new Matrix4f(
-                right.getStepX(), right.getStepY(), right.getStepZ(), 0.0F,
-                up.getStepX(), up.getStepY(), up.getStepZ(), 0.0F,
-                back.getStepX(), back.getStepY(), back.getStepZ(), 0.0F,
-                0.5F, 0.5F, 0.5F, 1.0F));
+        poseStack.mulPoseMatrix(axes.matrix());
         updateFrames(state);
 
         if (showItem) {
@@ -181,8 +151,7 @@ public class UmbralConstructorRender extends DynamicRender<UmbralConstructor, Um
             }
         }
 
-        pose = poseStack.last().pose();
-        normal = poseStack.last().normal();
+        usePose(poseStack);
 
         List<Poly> ghost = new ArrayList<>();
         List<Vector3f[]> cut = new ArrayList<>();
@@ -247,22 +216,6 @@ public class UmbralConstructorRender extends DynamicRender<UmbralConstructor, Um
         float step = clock / 70.0F;
         float whole = Mth.floor(step);
         return (whole + smooth(Math.min(1.0F, (step - whole) * 2.5F))) * 1.25F;
-    }
-
-    private static float smooth(float x) {
-        return x * x * (3.0F - 2.0F * x);
-    }
-
-    private static float hash(int seed) {
-        int h = seed * 0x27d4eb2d;
-        h ^= h >>> 15;
-        h *= 0x165667b1;
-        h ^= h >>> 13;
-        return ((h & 0xFFFF) / 65535.0F) * 2.0F - 1.0F;
-    }
-
-    private static float[] mix(float[] from, float[] to, float t) {
-        return new float[]{Mth.lerp(t, from[0], to[0]), Mth.lerp(t, from[1], to[1]), Mth.lerp(t, from[2], to[2])};
     }
 
     private static float[] shade(float[] color, float factor) {
@@ -351,42 +304,6 @@ public class UmbralConstructorRender extends DynamicRender<UmbralConstructor, Um
         box(solid, frame, r - 0.66F, 0.0F, 0.21F, 0.12F, 0.05F, 0.05F, HOLDER_LIGHT);
         box(solid, frame, r - 0.66F, 0.0F, -0.21F, 0.12F, 0.05F, 0.05F, HOLDER_LIGHT);
         box(solid, frame, r - 0.93F, 0.0F, 0.0F, 0.06F, 0.1F, 0.1F, HOLDER_LIGHT);
-    }
-
-    private void box(VertexConsumer solid, Matrix4f frame, float x, float y, float z, float hx, float hy, float hz, float[] color) {
-        for (Direction direction : Direction.values()) {
-            Vector3f n = direction.step();
-            Vector3f u = direction.getAxis() == Direction.Axis.Y ? new Vector3f(1.0F, 0.0F, 0.0F) : new Vector3f(0.0F, 1.0F, 0.0F);
-            Vector3f v = new Vector3f(n).cross(u);
-            Vector3f[] corners = new Vector3f[4];
-            for (int i = 0; i < 4; i++) {
-                float su = i == 0 || i == 3 ? -1.0F : 1.0F;
-                float sv = i < 2 ? -1.0F : 1.0F;
-                corners[i] = new Vector3f(x + (n.x + u.x * su + v.x * sv) * hx,
-                        y + (n.y + u.y * su + v.y * sv) * hy,
-                        z + (n.z + u.z * su + v.z * sv) * hz);
-            }
-            face(solid, frame, corners[0], corners[1], corners[2], corners[3], n, color);
-        }
-    }
-
-    private void face(VertexConsumer solid, Matrix4f frame, Vector3f a, Vector3f b, Vector3f c, Vector3f d,
-                      Vector3f faceNormal, float[] color) {
-        Vector3f n = frame.transformDirection(faceNormal, new Vector3f());
-        solidVertex(solid, frame.transformPosition(a), n, color, whiteU, whiteV, metalLight);
-        solidVertex(solid, frame.transformPosition(b), n, color, whiteU, whiteV, metalLight);
-        solidVertex(solid, frame.transformPosition(c), n, color, whiteU, whiteV, metalLight);
-        solidVertex(solid, frame.transformPosition(d), n, color, whiteU, whiteV, metalLight);
-    }
-
-    private void solidVertex(VertexConsumer solid, Vector3f p, Vector3f n, float[] color, float u, float v, int light) {
-        solid.vertex(pose, p.x, p.y, p.z)
-                .color(color[0], color[1], color[2], 1.0F)
-                .uv(u, v)
-                .overlayCoords(OverlayTexture.NO_OVERLAY)
-                .uv2(light)
-                .normal(normal, n.x, n.y, n.z)
-                .endVertex();
     }
 
     private void updateMesh(State state, ItemStack stack, Level level) {
@@ -816,87 +733,6 @@ public class UmbralConstructorRender extends DynamicRender<UmbralConstructor, Um
             Vector3f to = spark(CENTER, velocity, t + 0.06F);
             tube(glow, from, to, 0.025F, 0.008F, mix(ORANGE, RED, t), 1.0F - t);
         }
-    }
-
-    private void tube(VertexConsumer glow, Vector3f from, Vector3f to, float fromRadius, float toRadius, float[] color, float alpha) {
-        Vector3f direction = new Vector3f(to).sub(from);
-        if (alpha <= 0.0F || direction.lengthSquared() < 1.0E-8F) {
-            return;
-        }
-        direction.normalize();
-        Vector3f reference = Math.abs(direction.y) < 0.9F ? new Vector3f(0.0F, 1.0F, 0.0F) : new Vector3f(1.0F, 0.0F, 0.0F);
-        Vector3f u = new Vector3f(direction).cross(reference).normalize();
-        Vector3f v = new Vector3f(direction).cross(u).normalize();
-        for (int i = 0; i < 4; i++) {
-            float a0 = i * Mth.HALF_PI;
-            float a1 = (i + 1) * Mth.HALF_PI;
-            tubePoint(glow, from, u, v, a0, fromRadius, color, alpha);
-            tubePoint(glow, from, u, v, a1, fromRadius, color, alpha);
-            tubePoint(glow, to, u, v, a1, toRadius, color, alpha);
-            tubePoint(glow, to, u, v, a0, toRadius, color, alpha);
-        }
-    }
-
-    private void tubePoint(VertexConsumer glow, Vector3f center, Vector3f u, Vector3f v, float angle, float radius, float[] color, float alpha) {
-        float c = Mth.cos(angle) * radius;
-        float s = Mth.sin(angle) * radius;
-        glowVertex(glow, center.x + u.x * c + v.x * s, center.y + u.y * c + v.y * s, center.z + u.z * c + v.z * s,
-                color, alpha, whiteU, whiteV);
-    }
-
-    private void sphere(VertexConsumer glow, Vector3f center, float radius, float[] color, float alpha) {
-        if (alpha <= 0.0F) {
-            return;
-        }
-        int latitudes = 8;
-        int longitudes = 12;
-        for (int i = 0; i < latitudes; i++) {
-            float lat0 = Mth.PI * ((float) i / latitudes - 0.5F);
-            float lat1 = Mth.PI * ((float) (i + 1) / latitudes - 0.5F);
-            for (int j = 0; j < longitudes; j++) {
-                float lng0 = Mth.TWO_PI * j / longitudes;
-                float lng1 = Mth.TWO_PI * (j + 1) / longitudes;
-                spherePoint(glow, center, radius, lng0, lat0, color, alpha);
-                spherePoint(glow, center, radius, lng0, lat1, color, alpha);
-                spherePoint(glow, center, radius, lng1, lat1, color, alpha);
-                spherePoint(glow, center, radius, lng1, lat0, color, alpha);
-            }
-        }
-    }
-
-    private void spherePoint(VertexConsumer glow, Vector3f center, float radius, float lng, float lat, float[] color, float alpha) {
-        float c = Mth.cos(lat) * radius;
-        glowVertex(glow, center.x + Mth.cos(lng) * c, center.y + Mth.sin(lat) * radius, center.z + Mth.sin(lng) * c,
-                color, alpha, whiteU, whiteV);
-    }
-
-    private void glowPoint(VertexConsumer glow, Vector3f p, float[] color, float alpha) {
-        glowVertex(glow, p.x, p.y, p.z, color, alpha, whiteU, whiteV);
-    }
-
-    private void glowVertex(VertexConsumer glow, float x, float y, float z, float[] color, float alpha, float u, float v) {
-        glow.vertex(pose, x, y, z)
-                .color(color[0], color[1], color[2], Mth.clamp(alpha, 0.0F, 1.0F))
-                .uv(u, v)
-                .overlayCoords(OverlayTexture.NO_OVERLAY)
-                .uv2(FULL_BRIGHT)
-                .normal(normal, 0.0F, 1.0F, 0.0F)
-                .endVertex();
-    }
-
-    @Override
-    public boolean shouldRenderOffScreen(UmbralConstructor machine) {
-        return machine.isFormed();
-    }
-
-    @Override
-    public int getViewDistance() {
-        return 96;
-    }
-
-    @Override
-    public AABB getRenderBoundingBox(UmbralConstructor machine) {
-        return new AABB(machine.getPos()).inflate(12.0D);
     }
 
     public static void init() {}

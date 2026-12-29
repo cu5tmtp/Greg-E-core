@@ -9,6 +9,7 @@ import com.gregtechceu.gtceu.client.util.ModelUtils;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.serialization.Codec;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.endgame.IncompleteWorldEaterTamer;
+import net.cu5tmtp.GregECore.gregstuff.GregMachines.renderer.common.GregERender;
 import net.cu5tmtp.GregECore.gregstuff.GregRecipeLogic.WorldEaterTamerRecipeLogic;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -40,7 +41,13 @@ public class WorldEaterPartRender extends DynamicRender<IncompleteWorldEaterTame
 
     @Override
     public boolean shouldRender(IncompleteWorldEaterTamer machine, Vec3 cameraPos) {
-        return machine.isFormed() && !((WorldEaterTamerRecipeLogic) machine.getRecipeLogic()).getDemand().isEmpty();
+        return machine.isFormed() && !((WorldEaterTamerRecipeLogic) machine.getRecipeLogic()).getDemand().isEmpty() &&
+                super.shouldRender(machine, cameraPos);
+    }
+
+    @Override
+    public int getViewDistance() {
+        return GregERender.VIEW_DISTANCE;
     }
 
     @Override

@@ -1,44 +1,39 @@
 package net.cu5tmtp.GregECore.gregstuff.GregMachines.renderer.thingsToRender;
 
 import com.gregtechceu.gtceu.api.capability.recipe.FluidRecipeCapability;
-import com.gregtechceu.gtceu.api.pattern.util.RelativeDirection;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.api.recipe.content.Content;
-import com.gregtechceu.gtceu.client.renderer.machine.DynamicRender;
 import com.gregtechceu.gtceu.client.renderer.machine.DynamicRenderType;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.serialization.Codec;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.solar.SolarGasCollector;
-import net.minecraft.client.Minecraft;
+import net.cu5tmtp.GregECore.gregstuff.GregMachines.renderer.common.Axes;
+import net.cu5tmtp.GregECore.gregstuff.GregMachines.renderer.common.LocalRender;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.core.Direction;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.minecraftforge.fluids.FluidStack;
 import org.jetbrains.annotations.Nullable;
-import org.joml.Matrix3f;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
 
 import java.util.Map;
 import java.util.WeakHashMap;
 
-public class SolarGasCollectorRender extends DynamicRender<SolarGasCollector, SolarGasCollectorRender> {
+import static net.cu5tmtp.GregECore.gregstuff.GregMachines.renderer.common.RenderMath.hash;
+import static net.cu5tmtp.GregECore.gregstuff.GregMachines.renderer.common.RenderMath.mix;
+import static net.cu5tmtp.GregECore.gregstuff.GregMachines.renderer.common.RenderMath.rgb;
+import static net.cu5tmtp.GregECore.gregstuff.GregMachines.renderer.common.RenderMath.smooth;
+
+public class SolarGasCollectorRender extends LocalRender<SolarGasCollector, SolarGasCollectorRender> {
 
     public static final Codec<SolarGasCollectorRender> CODEC = Codec.unit(new SolarGasCollectorRender());
     public static final DynamicRenderType<SolarGasCollector, SolarGasCollectorRender> TYPE = new DynamicRenderType<>(SolarGasCollectorRender.CODEC);
-
-    private static final int FULL_BRIGHT = 15728880;
 
     private static final float AXIS_Z = 9.0F;
     private static final float TIP_Y = 11.9F;
@@ -65,8 +60,6 @@ public class SolarGasCollectorRender extends DynamicRender<SolarGasCollector, So
     private static final float[] METAL = rgb(0x3A3344);
     private static final float[] METAL_LIGHT = rgb(0x9C90AA);
 
-    private static TextureAtlasSprite WHITE_SPRITE;
-
     private static class State {
         private double lastTime = Double.NaN;
         private float power;
@@ -78,26 +71,13 @@ public class SolarGasCollectorRender extends DynamicRender<SolarGasCollector, So
 
     private final Map<SolarGasCollector, State> states = new WeakHashMap<>();
 
-    private Matrix4f pose;
-    private Matrix3f normal;
-    private float whiteU;
-    private float whiteV;
-    private int metalLight = FULL_BRIGHT;
-
-    private static float[] rgb(int color) {
-        return new float[]{((color >> 16) & 0xFF) / 255.0F, ((color >> 8) & 0xFF) / 255.0F, (color & 0xFF) / 255.0F};
+    public SolarGasCollectorRender() {
+        super(32.0D, 3, 10, 14);
     }
-
-    public SolarGasCollectorRender() {}
 
     @Override
     public DynamicRenderType<SolarGasCollector, SolarGasCollectorRender> getType() {
         return TYPE;
-    }
-
-    @Override
-    public boolean shouldRender(SolarGasCollector machine, Vec3 cameraPos) {
-        return machine.isFormed();
     }
 
     @Override
@@ -107,35 +87,18 @@ public class SolarGasCollectorRender extends DynamicRender<SolarGasCollector, So
         if (level == null) {
             return;
         }
-        if (WHITE_SPRITE == null) {
-            WHITE_SPRITE = Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS)
-                    .apply(ResourceLocation.parse("minecraft:block/white_concrete"));
-        }
-        whiteU = WHITE_SPRITE.getU(8.0D);
-        whiteV = WHITE_SPRITE.getV(8.0D);
-
         State state = states.computeIfAbsent(machine, key -> new State());
         advance(state, level.getGameTime() + (double) partialTick, machine.getRecipeLogic().isWorking(),
                 machine.getExhaustPercent() / 100.0F);
         updateGas(state, machine.getRecipeLogic().getLastRecipe());
 
-        var front = machine.getFrontFacing();
-        var upwards = machine.getUpwardsFacing();
-        var flipped = machine.isFlipped();
-        Direction right = RelativeDirection.RIGHT.getRelative(front, upwards, flipped);
-        Direction up = RelativeDirection.UP.getRelative(front, upwards, flipped);
-        Direction back = RelativeDirection.BACK.getRelative(front, upwards, flipped);
-        metalLight = LevelRenderer.getLightColor(level, machine.getPos().relative(up, 11).relative(back, 9));
+        Axes axes = Axes.of(machine);
+        metalLight = LevelRenderer.getLightColor(level, machine.getPos().relative(axes.up(), 11).relative(axes.back(), 9));
 
         poseStack.pushPose();
-        poseStack.mulPoseMatrix(new Matrix4f(
-                right.getStepX(), right.getStepY(), right.getStepZ(), 0.0F,
-                up.getStepX(), up.getStepY(), up.getStepZ(), 0.0F,
-                back.getStepX(), back.getStepY(), back.getStepZ(), 0.0F,
-                0.5F, 0.5F, 0.5F, 1.0F));
+        poseStack.mulPoseMatrix(axes.matrix());
         poseStack.translate(0.0F, 0.0F, AXIS_Z);
-        pose = poseStack.last().pose();
-        normal = poseStack.last().normal();
+        usePose(poseStack);
 
         renderMetal(buffer.getBuffer(RenderType.entityCutoutNoCull(InventoryMenu.BLOCK_ATLAS)), state);
         renderGlow(buffer.getBuffer(RenderType.entityTranslucentEmissive(InventoryMenu.BLOCK_ATLAS)), state);
@@ -174,23 +137,6 @@ public class SolarGasCollectorRender extends DynamicRender<SolarGasCollector, So
                 return;
             }
         }
-    }
-
-    private static float smooth(float x) {
-        float t = Mth.clamp(x, 0.0F, 1.0F);
-        return t * t * (3.0F - 2.0F * t);
-    }
-
-    private static float hash(int seed) {
-        int h = seed * 0x27d4eb2d;
-        h ^= h >>> 15;
-        h *= 0x165667b1;
-        h ^= h >>> 13;
-        return ((h & 0xFFFF) / 65535.0F) * 2.0F - 1.0F;
-    }
-
-    private static float[] mix(float[] from, float[] to, float t) {
-        return new float[]{Mth.lerp(t, from[0], to[0]), Mth.lerp(t, from[1], to[1]), Mth.lerp(t, from[2], to[2])};
     }
 
     private static float[] stage(float[][] colors, float fill) {
@@ -252,29 +198,6 @@ public class SolarGasCollectorRender extends DynamicRender<SolarGasCollector, So
     private static Matrix4f crownFrame(State state, float radius, float height, int plates, float speed, int index) {
         float bob = 0.06F * Mth.sin(state.clock * 0.08F + height);
         return new Matrix4f().rotateY(state.clock * speed + index * Mth.TWO_PI / plates).translate(radius, height + bob, 0.0F);
-    }
-
-    private void box(VertexConsumer solid, Matrix4f frame, float x, float y, float z, float hx, float hy, float hz, float[] color) {
-        for (Direction direction : Direction.values()) {
-            Vector3f n = direction.step();
-            Vector3f u = direction.getAxis() == Direction.Axis.Y ? new Vector3f(1.0F, 0.0F, 0.0F) : new Vector3f(0.0F, 1.0F, 0.0F);
-            Vector3f v = new Vector3f(n).cross(u);
-            Vector3f facing = frame.transformDirection(n, new Vector3f());
-            for (int i = 0; i < 4; i++) {
-                float su = i == 0 || i == 3 ? -1.0F : 1.0F;
-                float sv = i < 2 ? -1.0F : 1.0F;
-                Vector3f p = frame.transformPosition(new Vector3f(x + (n.x + u.x * su + v.x * sv) * hx,
-                        y + (n.y + u.y * su + v.y * sv) * hy,
-                        z + (n.z + u.z * su + v.z * sv) * hz));
-                solid.vertex(pose, p.x, p.y, p.z)
-                        .color(color[0], color[1], color[2], 1.0F)
-                        .uv(whiteU, whiteV)
-                        .overlayCoords(OverlayTexture.NO_OVERLAY)
-                        .uv2(metalLight)
-                        .normal(normal, facing.x, facing.y, facing.z)
-                        .endVertex();
-            }
-        }
     }
 
     private void renderGlow(VertexConsumer glow, State state) {
@@ -515,85 +438,6 @@ public class SolarGasCollectorRender extends DynamicRender<SolarGasCollector, So
                 }
             }
         }
-    }
-
-    private void tube(VertexConsumer glow, Vector3f from, Vector3f to, float fromRadius, float toRadius, float[] color, float alpha) {
-        Vector3f direction = new Vector3f(to).sub(from);
-        if (alpha <= 0.0F || direction.lengthSquared() < 1.0E-8F) {
-            return;
-        }
-        direction.normalize();
-        Vector3f reference = Math.abs(direction.y) < 0.9F ? new Vector3f(0.0F, 1.0F, 0.0F) : new Vector3f(1.0F, 0.0F, 0.0F);
-        Vector3f u = new Vector3f(direction).cross(reference).normalize();
-        Vector3f v = new Vector3f(direction).cross(u).normalize();
-        for (int i = 0; i < 3; i++) {
-            float a0 = i * Mth.TWO_PI / 3.0F;
-            float a1 = (i + 1) * Mth.TWO_PI / 3.0F;
-            tubePoint(glow, from, u, v, a0, fromRadius, color, alpha);
-            tubePoint(glow, from, u, v, a1, fromRadius, color, alpha);
-            tubePoint(glow, to, u, v, a1, toRadius, color, alpha);
-            tubePoint(glow, to, u, v, a0, toRadius, color, alpha);
-        }
-    }
-
-    private void tubePoint(VertexConsumer glow, Vector3f center, Vector3f u, Vector3f v, float angle, float radius, float[] color, float alpha) {
-        float c = Mth.cos(angle) * radius;
-        float s = Mth.sin(angle) * radius;
-        glowVertex(glow, center.x + u.x * c + v.x * s, center.y + u.y * c + v.y * s, center.z + u.z * c + v.z * s, color, alpha);
-    }
-
-    private void sphere(VertexConsumer glow, Vector3f center, float radius, float[] color, float alpha) {
-        if (alpha <= 0.0F) {
-            return;
-        }
-        int latitudes = 10;
-        int longitudes = 14;
-        for (int i = 0; i < latitudes; i++) {
-            float lat0 = Mth.PI * ((float) i / latitudes - 0.5F);
-            float lat1 = Mth.PI * ((float) (i + 1) / latitudes - 0.5F);
-            for (int j = 0; j < longitudes; j++) {
-                float lng0 = Mth.TWO_PI * j / longitudes;
-                float lng1 = Mth.TWO_PI * (j + 1) / longitudes;
-                spherePoint(glow, center, radius, lng0, lat0, color, alpha);
-                spherePoint(glow, center, radius, lng0, lat1, color, alpha);
-                spherePoint(glow, center, radius, lng1, lat1, color, alpha);
-                spherePoint(glow, center, radius, lng1, lat0, color, alpha);
-            }
-        }
-    }
-
-    private void spherePoint(VertexConsumer glow, Vector3f center, float radius, float lng, float lat, float[] color, float alpha) {
-        float c = Mth.cos(lat) * radius;
-        glowVertex(glow, center.x + Mth.cos(lng) * c, center.y + Mth.sin(lat) * radius, center.z + Mth.sin(lng) * c, color, alpha);
-    }
-
-    private void glowPoint(VertexConsumer glow, Vector3f p, float[] color, float alpha) {
-        glowVertex(glow, p.x, p.y, p.z, color, alpha);
-    }
-
-    private void glowVertex(VertexConsumer glow, float x, float y, float z, float[] color, float alpha) {
-        glow.vertex(pose, x, y, z)
-                .color(color[0], color[1], color[2], Mth.clamp(alpha, 0.0F, 1.0F))
-                .uv(whiteU, whiteV)
-                .overlayCoords(OverlayTexture.NO_OVERLAY)
-                .uv2(FULL_BRIGHT)
-                .normal(normal, 0.0F, 1.0F, 0.0F)
-                .endVertex();
-    }
-
-    @Override
-    public boolean shouldRenderOffScreen(SolarGasCollector machine) {
-        return machine.isFormed();
-    }
-
-    @Override
-    public int getViewDistance() {
-        return 128;
-    }
-
-    @Override
-    public AABB getRenderBoundingBox(SolarGasCollector machine) {
-        return new AABB(machine.getPos()).inflate(32.0D);
     }
 
     public static void init() {}
