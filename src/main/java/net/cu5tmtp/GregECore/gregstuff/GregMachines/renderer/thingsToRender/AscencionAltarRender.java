@@ -22,7 +22,7 @@ public class AscencionAltarRender extends GregERender<AscencionAltar, AscencionA
     public static final DynamicRenderType<AscencionAltar, AscencionAltarRender> TYPE = new DynamicRenderType<>(AscencionAltarRender.CODEC);
 
     private static final float MAX_OFFSET = 2.25F;
-    private static final SmoothProgress PROGRESS = new SmoothProgress(0.05F);
+    private static final SmoothProgress PROGRESS = new SmoothProgress(0.075F);
 
     private static final float[][] FINGER_POSITIONS = {
             {0.45F, 0.0F, 0.32F},
@@ -43,7 +43,7 @@ public class AscencionAltarRender extends GregERender<AscencionAltar, AscencionA
 
     @Override
     protected boolean isVisible(AscencionAltar machine) {
-        return machine.getRecipeLogic().isWorking() || PROGRESS.get(machine.getPos()) > 0.0F;
+        return machine.isFormed() && !SmoothProgress.isIdle(machine.getRecipeLogic());
     }
 
     @Override
@@ -55,7 +55,7 @@ public class AscencionAltarRender extends GregERender<AscencionAltar, AscencionA
         Axes axes = Axes.of(machine);
         Vector3f portal = axes.at(0.0F, 7.0F, -5.0F);
         float time = machine.getOffsetTimer() + partialTick;
-        float progress = PROGRESS.update(machine.getPos(), machine.getRecipeLogic(), partialTick);
+        float progress = PROGRESS.forward(machine.getPos(), machine.getRecipeLogic(), partialTick);
 
         float portalScale = 1.0F;
         float handOffset = 0.0F;

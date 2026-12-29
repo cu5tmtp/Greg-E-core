@@ -40,10 +40,5 @@ public class DysonSwarmEnergyCollectorRender extends GregERender<DysonSwarmEnerg
                 0.5F, 4.5F, 0.2F, START_COLOR, TARGET_COLOR);
     }
 
-    @Override
-    public boolean shouldRenderOffScreen(DysonSwarmEnergyCollector machine) {
-        return machine.getRecipeLogic().isWorking();
-    }
-
     public static void init() {}
 }

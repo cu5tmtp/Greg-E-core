@@ -8,13 +8,14 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import com.mojang.serialization.Codec;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.misc.PressureChamber;
+import net.cu5tmtp.GregECore.gregstuff.GregMachines.renderer.common.Axes;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.renderer.common.GregERender;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.renderer.common.SmoothProgress;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
+import org.joml.Vector3f;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -26,7 +27,7 @@ public class PressureChamberRender extends GregERender<PressureChamber, Pressure
 
     private static final float MAX_RADIUS = 0.75F; // Poloměr zmenšen z 1.2 na 0.75, aby nezasahoval do skla
     private static final float MIN_RADIUS = 0.1F;
-    private static final SmoothProgress PROGRESS = new SmoothProgress(0.05F);
+    private static final SmoothProgress PROGRESS = new SmoothProgress(0.075F);
 
     public PressureChamberRender() {
         super(4.0D);
@@ -65,16 +66,13 @@ public class PressureChamberRender extends GregERender<PressureChamber, Pressure
             }
         }
 
-        Direction right = machine.getFrontFacing().getCounterClockWise();
-        Direction back = machine.getFrontFacing().getOpposite();
-        float centerX = 0.5F + (right.getStepX() + back.getStepX()) * 1.5F;
-        float centerZ = 0.5F + (right.getStepZ() + back.getStepZ()) * 1.5F;
+        Vector3f center = Axes.of(machine).at(-1.5F, 0.8125F, 1.5F);
         float radius = Mth.lerp(progress, MAX_RADIUS, MIN_RADIUS);
 
         for (int i = 0; i < items.size(); i++) {
             float angle = (time * 2.0F + (float) i / items.size() * 360.0F) * Mth.DEG_TO_RAD;
             poseStack.pushPose();
-            poseStack.translate(centerX + radius * Mth.cos(angle), 1.3125F, centerZ + radius * Mth.sin(angle));
+            poseStack.translate(center.x + radius * Mth.cos(angle), center.y, center.z + radius * Mth.sin(angle));
             poseStack.mulPose(Axis.YP.rotationDegrees(time * 3.0F));
             poseStack.scale(0.8F, 0.8F, 0.8F);
             renderItem(items.get(i), ItemDisplayContext.GROUND, FULL_BRIGHT, packedOverlay, poseStack, buffer, machine.getLevel());

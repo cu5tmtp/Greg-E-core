@@ -57,10 +57,5 @@ public class StarMaykrRender extends GregERender<StarMaykr, StarMaykrRender> {
         poseStack.popPose();
     }
 
-    @Override
-    public boolean shouldRenderOffScreen(StarMaykr machine) {
-        return machine.getRecipeLogic().isWorking();
-    }
-
     public static void init() {}
 }

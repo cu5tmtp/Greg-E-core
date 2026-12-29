@@ -39,10 +39,5 @@ public class DysonSwarmLauncherRender extends GregERender<DysonSwarmLauncher, Dy
                 2.5F, 2.5F, 0.2F, COLOR, COLOR);
     }
 
-    @Override
-    public boolean shouldRenderOffScreen(DysonSwarmLauncher machine) {
-        return machine.getRecipeLogic().isWorking();
-    }
-
     public static void init() {}
 }

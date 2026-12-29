@@ -43,7 +43,7 @@ public class SpaceElevatorRender extends GregERender<SpaceElevator, SpaceElevato
     public static final Codec<SpaceElevatorRender> CODEC = Codec.unit(new SpaceElevatorRender());
     public static final DynamicRenderType<SpaceElevator, SpaceElevatorRender> TYPE = new DynamicRenderType<>(SpaceElevatorRender.CODEC);
 
-    private static final SmoothProgress HEIGHT = new SmoothProgress(0.02F);
+    private static final SmoothProgress HEIGHT = new SmoothProgress(0.03F);
 
     private record CabinBlock(BlockState state, float x, float y, float z, List<Direction> visible) {}
 
@@ -195,8 +195,15 @@ public class SpaceElevatorRender extends GregERender<SpaceElevator, SpaceElevato
 
         RecipeLogic recipeLogic = machine.getRecipeLogic();
         boolean running = SmoothProgress.isRunning(recipeLogic);
-        float target = running ? Mth.sin(SmoothProgress.target(recipeLogic, partialTick) * Mth.PI) : 0.0F;
-        float visualProgress = HEIGHT.update(machine.getPos(), running, target, partialTick);
+        float phase = recipeLogic.getMaxProgress() > 0 ? SmoothProgress.target(recipeLogic, partialTick) : 0.0F;
+        float target = Mth.sin(phase * Mth.PI);
+        float visualProgress;
+        if (running || SmoothProgress.isIdle(recipeLogic)) {
+            boolean descending = phase < 0.5F && HEIGHT.get(machine.getPos()) - target > 0.2F;
+            visualProgress = HEIGHT.update(machine.getPos(), running && !descending, target);
+        } else {
+            visualProgress = HEIGHT.hold(machine.getPos(), target);
+        }
 
         float crateY = 3.5F + (visualProgress * 145.0F);
 
@@ -338,7 +345,7 @@ public class SpaceElevatorRender extends GregERender<SpaceElevator, SpaceElevato
 
     @Override
     public AABB getRenderBoundingBox(SpaceElevator machine) {
-        return new AABB(machine.getPos()).expandTowards(0.0D, 160.0D, 0.0D).inflate(15.0D, 0.0D, 15.0D);
+        return new AABB(machine.getPos()).expandTowards(0.0D, 160.0D, 0.0D).inflate(18.0D, 0.0D, 18.0D);
     }
 
     public static void init(){}

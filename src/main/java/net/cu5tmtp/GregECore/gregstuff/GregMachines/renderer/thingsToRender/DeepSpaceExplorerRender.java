@@ -42,7 +42,7 @@ public class DeepSpaceExplorerRender extends LocalRender<DeepSpaceExplorer, Deep
     public static final Codec<DeepSpaceExplorerRender> CODEC = Codec.unit(new DeepSpaceExplorerRender());
     public static final DynamicRenderType<DeepSpaceExplorer, DeepSpaceExplorerRender> TYPE = new DynamicRenderType<>(DeepSpaceExplorerRender.CODEC);
 
-    private static final SmoothProgress PROGRESS = new SmoothProgress(0.05F);
+    private static final SmoothProgress PROGRESS = new SmoothProgress(0.075F);
     private static ItemStack cachedRocket;
 
     private static final float RETURN_START = 0.65F;
@@ -138,21 +138,20 @@ public class DeepSpaceExplorerRender extends LocalRender<DeepSpaceExplorer, Deep
                        int packedLight, int packedOverlay) {
 
         Vector3f center = Axes.of(machine).at(0.0F, 0.0F, 2.0F);
-        renderRocketAndSatelliteCycle(machine, partialTick, poseStack, buffer, center.x, center.y, center.z, packedLight, packedOverlay);
+        renderRocketAndSatelliteCycle(machine, partialTick, poseStack, buffer, center.x, center.y, center.z, packedOverlay);
     }
 
     @OnlyIn(Dist.CLIENT)
     private void renderRocketAndSatelliteCycle(DeepSpaceExplorer machine, float partialTick, PoseStack stack,
                                                MultiBufferSource bufferSource, float x, float y, float z,
-                                               int packedLight, int packedOverlay) {
+                                               int packedOverlay) {
         if (machine.getLevel() == null) return;
 
         RecipeLogic logic = machine.getRecipeLogic();
-        if (!logic.isWorking() && logic.getProgress() <= 0) {
-            PROGRESS.remove(machine.getPos());
+        float visualProgress = PROGRESS.forward(machine.getPos(), logic, partialTick);
+        if (SmoothProgress.isIdle(logic)) {
             return;
         }
-        float visualProgress = PROGRESS.forward(machine.getPos(), logic, partialTick);
         if (visualProgress >= RETURN_START) {
             renderCapsule(machine, Math.min(1.0F, (visualProgress - RETURN_START) / (1.0F - RETURN_START)),
                     machine.getOffsetTimer() + partialTick, stack, bufferSource, new Vector3f(x, y, z), packedOverlay);
@@ -161,17 +160,8 @@ public class DeepSpaceExplorerRender extends LocalRender<DeepSpaceExplorer, Deep
 
         TextureAtlasSprite iron = sprite(IRON_BLOCK);
 
-        int lightAtHeight = packedLight;
-        int blockLight = (lightAtHeight & 0xF0) >> 4;
-        int skyLight = (lightAtHeight >> 16) & 0xF0;
-        if (blockLight < 12) blockLight = 12;
-        if (skyLight < 12) skyLight = 12;
-        lightAtHeight = (skyLight << 16) | (blockLight << 4);
-
         stack.pushPose();
         stack.translate(x, y, z);
-
-        VertexConsumer transBuffer = bufferSource.getBuffer(RenderType.translucent());
 
         if (visualProgress <= 0.5F) {
             float phaseT = visualProgress * 4.0F;
@@ -194,6 +184,8 @@ public class DeepSpaceExplorerRender extends LocalRender<DeepSpaceExplorer, Deep
                 showFlame = true;
             }
 
+            int lightAtHeight = siloLight(machine, rocketY, 12);
+
             stack.pushPose();
             stack.translate(0.0F, rocketY, 0.0F);
 
@@ -205,6 +197,7 @@ public class DeepSpaceExplorerRender extends LocalRender<DeepSpaceExplorer, Deep
             ItemStack rocketStack = cachedRocket;
 
             if (rocketStack.isEmpty()) {
+                VertexConsumer transBuffer = bufferSource.getBuffer(RenderType.translucent());
                 Shapes.box(stack, transBuffer, -0.4F, 0.0F, -0.4F, 0.4F, 3.2F, 0.4F, 0.9F, 0.9F, 0.9F, rocketAlpha, rocketAlpha, iron, lightAtHeight);
 
                 Shapes.box(stack, transBuffer, -0.3F, 3.2F, -0.3F, 0.3F, 4.0F, 0.3F, 0.9F, 0.15F, 0.15F, rocketAlpha, rocketAlpha, iron, lightAtHeight);
@@ -225,16 +218,17 @@ public class DeepSpaceExplorerRender extends LocalRender<DeepSpaceExplorer, Deep
             }
 
             if (showFlame) {
+                VertexConsumer transBuffer = bufferSource.getBuffer(RenderType.translucent());
                 float flicker = 0.85F + 0.3F * (float) Math.sin((machine.getLevel().getGameTime() + partialTick) * 2.5F);
                 Shapes.box(stack, transBuffer,
                         -0.2F * flicker, -1.2F * flicker, -0.2F * flicker,
                         0.2F * flicker, 0.0F, 0.2F * flicker,
-                        1.0F, 0.9F, 0.3F, rocketAlpha, 0.0F, iron, FULL_BRIGHT);
+                        1.0F, 0.9F, 0.3F, 0.0F, rocketAlpha, iron, FULL_BRIGHT);
 
                 Shapes.box(stack, transBuffer,
                         -0.38F * flicker, -2.4F * flicker, -0.38F * flicker,
                         0.38F * flicker, 0.0F, 0.38F * flicker,
-                        1.0F, 0.3F, 0.0F, rocketAlpha, 0.0F, iron, FULL_BRIGHT);
+                        1.0F, 0.3F, 0.0F, 0.0F, rocketAlpha, iron, FULL_BRIGHT);
             }
 
             stack.popPose();
@@ -247,17 +241,14 @@ public class DeepSpaceExplorerRender extends LocalRender<DeepSpaceExplorer, Deep
     @OnlyIn(Dist.CLIENT)
     private void renderCapsule(DeepSpaceExplorer machine, float t, float time, PoseStack poseStack, MultiBufferSource buffers,
                                Vector3f center, int overlay) {
-        Direction back = Axes.of(machine).back();
         Vector3f position = position(t);
         float fade = Math.min(t / 0.03F, 1.0F - smooth((t - FADE_START) / (1.0F - FADE_START)));
 
-        int light = LevelRenderer.getLightColor(machine.getLevel(), 
-                machine.getPos().relative(back, 2).above(Math.max(1, Mth.floor(position.y + 1.0F))));
-        metalLight = LightTexture.pack(Math.max(LightTexture.block(light), 9), LightTexture.sky(light));
+        metalLight = siloLight(machine, position.y, 9);
 
         poseStack.pushPose();
         poseStack.translate(center.x, center.y, center.z);
-        poseStack.mulPose(Axis.YP.rotation(yaw(back)));
+        poseStack.mulPose(Axis.YP.rotation(yaw(Axes.of(machine).back())));
         usePose(poseStack);
 
         Matrix4f frame = capsuleFrame(t, time);
@@ -275,6 +266,12 @@ public class DeepSpaceExplorerRender extends LocalRender<DeepSpaceExplorer, Deep
         renderSteam(glow, t);
         renderCargoLight(glow, t, time, fade);
         poseStack.popPose();
+    }
+
+    private static int siloLight(DeepSpaceExplorer machine, float height, int minimum) {
+        int light = LevelRenderer.getLightColor(machine.getLevel(),
+                machine.getPos().relative(Axes.of(machine).back(), 2).above(Math.max(1, Mth.floor(height + 1.0F))));
+        return LightTexture.pack(Math.max(LightTexture.block(light), minimum), LightTexture.sky(light));
     }
 
     private static VertexConsumer fadingSolid(MultiBufferSource buffers, float alpha) {

@@ -46,6 +46,11 @@ public class WorldEaterPartRender extends DynamicRender<IncompleteWorldEaterTame
     }
 
     @Override
+    public boolean shouldRenderOffScreen(IncompleteWorldEaterTamer machine) {
+        return true;
+    }
+
+    @Override
     public int getViewDistance() {
         return GregERender.VIEW_DISTANCE;
     }

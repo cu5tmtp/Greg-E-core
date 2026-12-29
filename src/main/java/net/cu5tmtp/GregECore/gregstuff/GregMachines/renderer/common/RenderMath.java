@@ -4,6 +4,8 @@ import net.minecraft.util.Mth;
 
 public final class RenderMath {
 
+    private static final float FRAMES_PER_TICK = 3.0F;
+
     private RenderMath() {}
 
     public static float[] rgb(int color) {
@@ -17,6 +19,10 @@ public final class RenderMath {
     public static float smooth(float x) {
         float t = Mth.clamp(x, 0.0F, 1.0F);
         return t * t * (3.0F - 2.0F * t);
+    }
+
+    public static float ease(float perFrame, float ticks) {
+        return 1.0F - (float) Math.pow(1.0F - perFrame, ticks * FRAMES_PER_TICK);
     }
 
     public static float hash(int seed) {

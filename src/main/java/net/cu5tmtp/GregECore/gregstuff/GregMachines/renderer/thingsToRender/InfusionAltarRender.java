@@ -8,6 +8,7 @@ import com.mojang.serialization.Codec;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.misc.InfusionAltar;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.renderer.common.Axes;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.renderer.common.GregERender;
+import net.cu5tmtp.GregECore.gregstuff.GregMachines.renderer.common.RenderMath;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.renderer.common.Shapes;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.renderer.common.SmoothProgress;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -38,7 +39,7 @@ public class InfusionAltarRender extends GregERender<InfusionAltar, InfusionAlta
     private static final ResourceLocation GLOW_TEXTURE = ResourceLocation.parse("minecraft:block/purple_concrete");
     private static final ResourceLocation CLAW_TEXTURE = ResourceLocation.parse("minecraft:block/polished_blackstone_bricks");
 
-    private static final SmoothProgress PROGRESS = new SmoothProgress(0.05F);
+    private static final SmoothProgress PROGRESS = new SmoothProgress(0.075F);
     private static final Map<BlockPos, Float> ROTATION_ANGLE = new HashMap<>();
     private static final Map<BlockPos, Float> LAST_RENDER_TIME = new HashMap<>();
     private static final Map<BlockPos, Float> SMOOTH_SPEED = new HashMap<>();
@@ -103,7 +104,7 @@ public class InfusionAltarRender extends GregERender<InfusionAltar, InfusionAlta
         float targetSpeed = isWorking ? 4.0F : 1.0F;
         float currentSpeed = SMOOTH_SPEED.getOrDefault(pos, 1.0F);
 
-        currentSpeed = currentSpeed + (targetSpeed - currentSpeed) * 0.08F;
+        currentSpeed = currentSpeed + (targetSpeed - currentSpeed) * RenderMath.ease(0.08F, deltaTime);
         SMOOTH_SPEED.put(pos, currentSpeed);
 
         float currentAngle = ROTATION_ANGLE.getOrDefault(pos, 0.0F);
@@ -111,7 +112,7 @@ public class InfusionAltarRender extends GregERender<InfusionAltar, InfusionAlta
         currentAngle %= 360.0F;
         ROTATION_ANGLE.put(pos, currentAngle);
 
-        float visualProgress = PROGRESS.update(pos, machine.getRecipeLogic(), partialTick);
+        float visualProgress = PROGRESS.forward(pos, machine.getRecipeLogic(), partialTick);
 
         renderClawsAndPedestal(poseStack, buffer, matrix.x, matrix.y, matrix.z, FULL_BRIGHT, packedOverlay);
 

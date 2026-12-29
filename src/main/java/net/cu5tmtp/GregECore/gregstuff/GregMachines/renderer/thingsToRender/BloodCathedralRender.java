@@ -142,10 +142,5 @@ public class BloodCathedralRender extends GregERender<BloodCathedral, BloodCathe
                 .endVertex();
     }
 
-    @Override
-    public boolean shouldRenderOffScreen(BloodCathedral machine) {
-        return machine.getRecipeLogic().isWorking();
-    }
-
     public static void init(){}
 }
