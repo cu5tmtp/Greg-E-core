@@ -58,6 +58,10 @@ public class CoronalExhaustHatchPartMachine extends FluidHatchPartMachine {
         tank.fillInternal(GreggyItems.CORONAL_EXHAUST.getFluid(amount), IFluidHandler.FluidAction.EXECUTE);
     }
 
+    public void clearExhaust() {
+        tank.drainInternal(getStored(), IFluidHandler.FluidAction.EXECUTE);
+    }
+
     public static final MachineDefinition CORONAL_EXHAUST_HATCH = REGISTRATE.machine("coronal_exhaust_hatch", (holder) ->
                     new CoronalExhaustHatchPartMachine(holder, GTValues.UXV))
             .rotationState(RotationState.ALL)

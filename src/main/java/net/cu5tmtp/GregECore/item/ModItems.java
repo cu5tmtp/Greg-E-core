@@ -107,6 +107,22 @@ public class ModItems {
 
     public static final RegistryObject<Item> CHRONO_STASIS_ANCHOR = ITEMS.register("chrono_stasis_anchor",
             () -> new ChronoStasisAnchorItem(new Item.Properties().stacksTo(16).rarity(Rarity.EPIC)));
+
+    public static final RegistryObject<Item> CONVECTIVE_DRILL_HEAD = drillPart("convective_drill_head", SolarDrillPartItem.Part.HEAD, 1);
+    public static final RegistryObject<Item> RADIATIVE_DRILL_HEAD = drillPart("radiative_drill_head", SolarDrillPartItem.Part.HEAD, 2);
+    public static final RegistryObject<Item> CORE_MATTER_DRILL_HEAD = drillPart("core_matter_drill_head", SolarDrillPartItem.Part.HEAD, 3);
+
+    public static final RegistryObject<Item> SOLAR_DRILL_CORE_1 = drillPart("solar_drill_core_1", SolarDrillPartItem.Part.CORE, 1);
+    public static final RegistryObject<Item> SOLAR_DRILL_CORE_2 = drillPart("solar_drill_core_2", SolarDrillPartItem.Part.CORE, 2);
+    public static final RegistryObject<Item> SOLAR_DRILL_CORE_3 = drillPart("solar_drill_core_3", SolarDrillPartItem.Part.CORE, 3);
+
+    public static final RegistryObject<Item> COOLING_PIPES_1 = drillPart("cooling_pipes_1", SolarDrillPartItem.Part.COOLING, 1);
+    public static final RegistryObject<Item> COOLING_PIPES_2 = drillPart("cooling_pipes_2", SolarDrillPartItem.Part.COOLING, 2);
+    public static final RegistryObject<Item> COOLING_PIPES_3 = drillPart("cooling_pipes_3", SolarDrillPartItem.Part.COOLING, 3);
+
+    private static RegistryObject<Item> drillPart(String id, SolarDrillPartItem.Part part, int tier) {
+        return ITEMS.register(id, () -> new SolarDrillPartItem(part, tier));
+    }
     
 }
 

@@ -1,10 +1,12 @@
 package net.cu5tmtp.GregECore.gregstuff.GregUtils.notCoreStuff.recipe;
 
+import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.solar.SolarExtractor;
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
 import com.gregtechceu.gtceu.api.gui.GuiTextures;
 import com.gregtechceu.gtceu.api.recipe.GTRecipeType;
 import com.gregtechceu.gtceu.common.data.GTRecipeTypes;
 import com.gregtechceu.gtceu.common.data.GTSoundEntries;
+import com.lowdragmc.lowdraglib.utils.LocalizationUtils;
 import com.lowdragmc.lowdraglib.gui.texture.ProgressTexture;
 import com.lowdragmc.lowdraglib.gui.widget.PhantomSlotWidget;
 import com.lowdragmc.lowdraglib.misc.ItemStackTransfer;
@@ -426,6 +428,17 @@ public class GregERecipeTypes {
             .setEUIO(IO.IN)
             .setProgressBar(GuiTextures.PROGRESS_BAR_GAS_COLLECTOR, ProgressTexture.FillDirection.LEFT_TO_RIGHT)
             .setSound(GTSoundEntries.COOLING);
+
+    public static GTRecipeType SOLAR_EXTRACTION = GTRecipeTypes.register("solar_extraction", GTRecipeTypes.MULTIBLOCK)
+            .setMaxIOSize(3, 6, 3, 6)
+            .setEUIO(IO.IN)
+            .setProgressBar(GuiTextures.PROGRESS_BAR_EXTRACT, ProgressTexture.FillDirection.LEFT_TO_RIGHT)
+            .setSound(GTSoundEntries.COOLING)
+            .addDataInfo(data -> {
+                int layer = SolarExtractor.recipeLayer(data);
+                return layer >= 1 && layer <= SolarExtractor.LAYERS ?
+                        LocalizationUtils.format("gregecore.solar_extractor.layer", LocalizationUtils.format("gregecore.solar_drill.layer" + layer)) : "";
+            });
 
     public static GTRecipeType PLASMA_FORGING = GTRecipeTypes.register("plasma_forging", GTRecipeTypes.MULTIBLOCK)
             .setMaxIOSize(9, 3, 3, 3)

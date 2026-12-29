@@ -164,6 +164,9 @@ public class SolarGasCollector extends WorkableElectricMultiblockMachine {
         Level level = getLevel();
         if (level != null && !level.isClientSide) {
             var pos = getPos();
+            if (exhaustHatch != null) {
+                exhaustHatch.clearExhaust();
+            }
             level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
             level.explode(null, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, EXPLOSION_POWER,
                     Level.ExplosionInteraction.BLOCK);

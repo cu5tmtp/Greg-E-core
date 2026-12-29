@@ -22,7 +22,10 @@ import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.research.Con
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.research.ResearchSupercomputer;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.research.UmbralConstructor;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.solar.SolarGasCollector;
+import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.solar.SolarDrill;
+import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.solar.SolarExtractor;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.parts.solar.CoronalExhaustHatchPartMachine;
+import net.cu5tmtp.GregECore.gregstuff.GregMachines.parts.solar.BorePortPartMachine;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.parts.research.CalibrationBusPartMachine;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.parts.research.ResearchLinkPortPartMachine;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.single.DimensionalCleaningMaintenance;
@@ -87,6 +90,8 @@ public class GregEStuffInit {
         ResearchSupercomputer.init();
         ContainmentLaboratory.init();
         SolarGasCollector.init();
+        SolarDrill.init();
+        SolarExtractor.init();
         ArsFulguris.init();
     }
 
@@ -128,6 +133,7 @@ public class GregEStuffInit {
         WirelessSubstationInputHatchPartMachine.init();
         CalibrationBusPartMachine.init();
         ResearchLinkPortPartMachine.init();
+        BorePortPartMachine.init();
         CoronalExhaustHatchPartMachine.init();
     }
 

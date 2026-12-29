@@ -1,5 +1,6 @@
 package net.cu5tmtp.GregECore.gregstuff.GregUtils.notCoreStuff.recipe;
 
+import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.solar.SolarExtractor;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.api.recipe.RecipeHelper;
@@ -287,6 +288,18 @@ public class GregEModifiers {
                 .modifyAllContents(ContentModifier.multiplier(parallelsAvailableEBC))
                 .durationMultiplier(speedBoost)
                 .build();
+    }
+
+    public static ModifierFunction solarExtraction(MetaMachine machine, GTRecipe recipe) {
+        if (!(machine instanceof SolarExtractor extractor)) {
+            return ModifierFunction.NULL;
+        }
+        int layer = SolarExtractor.recipeLayer(recipe.data);
+        if (layer != extractor.getSelectedLayer()) {
+            return ModifierFunction.cancel(Component.translatable("gregecore.solar_extractor.wrong_layer"));
+        }
+        Component problem = extractor.getLinkProblem(layer);
+        return problem == null ? ModifierFunction.IDENTITY : ModifierFunction.cancel(problem);
     }
 
     public static ModifierFunction arsFulgurisMastery(MetaMachine machine, GTRecipe recipe) {

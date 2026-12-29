@@ -49,6 +49,9 @@ public class ModBlocks {
     public static final RegistryObject<Block> RESEARCH_CONDUIT =
             registerBlock("research_conduit", () -> new ResearchConduitBlock(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK)
                     .strength(1.5F).noOcclusion()));
+    public static final RegistryObject<Block> SOLAR_BORE_PIPE =
+            registerBlock("solar_bore_pipe", () -> new BorePipeBlock(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK)
+                    .strength(1.5F).noOcclusion()));
 
     public static final BlockEntry<RealityPortalBlock> REALITY_PORTAL = REGISTRATE
             .block("reality_portal", RealityPortalBlock::new)

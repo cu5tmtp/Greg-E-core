@@ -278,7 +278,7 @@ public class DeepSpaceExplorerRender extends LocalRender<DeepSpaceExplorer, Deep
         if (alpha >= 1.0F) {
             return buffers.getBuffer(RenderType.entityCutoutNoCull(InventoryMenu.BLOCK_ATLAS));
         }
-        return new FadingVertexConsumer(buffers.getBuffer(RenderType.entityTranslucent(InventoryMenu.BLOCK_ATLAS)), alpha);
+        return FadingVertexConsumer.wrap(buffers.getBuffer(RenderType.entityTranslucent(InventoryMenu.BLOCK_ATLAS)), alpha);
     }
 
     private static float yaw(Direction back) {

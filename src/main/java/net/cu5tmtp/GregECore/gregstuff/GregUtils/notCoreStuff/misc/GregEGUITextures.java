@@ -41,4 +41,13 @@ public class GregEGUITextures {
 
     public static final ResourceTexture MATRIX = new ResourceTexture(
             "gregecore:textures/progress/matrix.png");
+
+    public static final ResourceTexture DRILL_HEAD_SLOT = new ResourceTexture(
+            "gregecore:textures/gui/slot/drill_head.png");
+
+    public static final ResourceTexture DRILL_CORE_SLOT = new ResourceTexture(
+            "gregecore:textures/gui/slot/drill_core.png");
+
+    public static final ResourceTexture COOLING_PIPES_SLOT = new ResourceTexture(
+            "gregecore:textures/gui/slot/cooling_pipes.png");
 }

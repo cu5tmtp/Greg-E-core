@@ -8,22 +8,19 @@ import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.research.Res
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.research.ResearchSupercomputer;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.research.ResearchSupportMachine;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.parts.research.ResearchLinkPortPartMachine;
+import net.cu5tmtp.GregECore.gregstuff.GregUtils.notCoreStuff.misc.PipeLine;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.state.BlockState;
 
-import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Comparator;
-import java.util.Deque;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
 public final class ResearchNetwork {
 
-    public static final int MAX_CONDUITS = 1024;
+    public static final int MAX_CONDUITS = PipeLine.MAX_PIPES;
 
     public enum DeviceType {
         BASE, SUPERCOMPUTER, LABORATORY
@@ -67,19 +64,10 @@ public final class ResearchNetwork {
         if (ports.isEmpty()) {
             return Result.NONE;
         }
-        Set<BlockPos> visited = new HashSet<>();
-        Deque<BlockPos> queue = new ArrayDeque<>();
-        for (BlockPos start : Set.copyOf(ports)) {
-            visit(level, start, false, visited, queue, ports);
-        }
-        int walked = 0;
-        while (!queue.isEmpty() && walked < MAX_CONDUITS) {
-            BlockPos pos = queue.poll();
-            walked++;
-            visit(level, pos, true, visited, queue, ports);
-        }
+        PipeLine line = PipeLine.scan(level, ports, state -> state.getBlock() instanceof ResearchConduitBlock,
+                ResearchLinkPortPartMachine::isPort);
         Set<IMultiController> controllers = new HashSet<>();
-        for (BlockPos pos : ports) {
+        for (BlockPos pos : line.ports()) {
             if (level.isLoaded(pos) && MetaMachine.getMachine(level, pos) instanceof ResearchLinkPortPartMachine port) {
                 controllers.addAll(port.getControllers());
             }
@@ -108,25 +96,7 @@ public final class ResearchNetwork {
             }
         }
         devices.sort(Comparator.comparing(Device::type).thenComparing(Device::pos));
-        return new Result(true, bases, supercomputers, laboratories, visited.size(),
+        return new Result(true, bases, supercomputers, laboratories, line.pipes().size(),
                 List.copyOf(devices));
-    }
-
-    private static void visit(Level level, BlockPos pos, boolean fromConduit, Set<BlockPos> visited,
-                              Deque<BlockPos> queue, Set<BlockPos> ports) {
-        for (Direction direction : Direction.values()) {
-            BlockPos next = pos.relative(direction);
-            if (!level.isLoaded(next)) {
-                continue;
-            }
-            BlockState state = level.getBlockState(next);
-            if (state.getBlock() instanceof ResearchConduitBlock) {
-                if (visited.add(next)) {
-                    queue.add(next);
-                }
-            } else if (fromConduit && ResearchLinkPortPartMachine.isPort(state)) {
-                ports.add(next);
-            }
-        }
     }
 }

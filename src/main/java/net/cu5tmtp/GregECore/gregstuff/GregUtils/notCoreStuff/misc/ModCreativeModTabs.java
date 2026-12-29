@@ -40,7 +40,10 @@ import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.research.Con
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.research.ResearchSupercomputer;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.research.UmbralConstructor;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.solar.SolarGasCollector;
+import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.solar.SolarDrill;
+import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.solar.SolarExtractor;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.parts.solar.CoronalExhaustHatchPartMachine;
+import net.cu5tmtp.GregECore.gregstuff.GregMachines.parts.solar.BorePortPartMachine;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.parts.research.CalibrationBusPartMachine;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.parts.research.ResearchLinkPortPartMachine;
 import net.cu5tmtp.GregECore.gregstuff.GregUtils.GregECore;
@@ -130,7 +133,14 @@ public class ModCreativeModTabs {
                         if (com.gregtechceu.gtceu.GTCEu.Mods.isAE2Loaded()) pOutput.accept(CreativeDemandPatternProviderMachine.PROVIDER.getItem());
                         pOutput.accept(GreggyBlocks.WORLD_EATER_TAMER_CASING);
                         pOutput.accept(GreggyBlocks.WORLD_EATER_TAMER_CASING_PURPLE);
+                        pOutput.accept(GreggyBlocks.PTFE_ENGINE_INTAKE);
+                        pOutput.accept(GreggyBlocks.VIBRATION_ENGINE_INTAKE);
+                        pOutput.accept(GreggyBlocks.SHOCKPROOF_ENGINE);
+                        pOutput.accept(GreggyBlocks.ATOMIC_ENGINE_INTAKE);
+                        pOutput.accept(GreggyBlocks.SOLID_ENGINE_INTAKE);
+                        pOutput.accept(GreggyBlocks.ASSEMBLY_ENGINE_INTAKE);
                         pOutput.accept(GreggyBlocks.COMPUTER_ENGINE_INTAKE);
+                        pOutput.accept(GreggyBlocks.PTFE_FIREBOX);
                         for (var casing : GreggyBlocks.CTM_CASINGS) {
                             pOutput.accept(casing.get().asItem());
                         }
@@ -193,9 +203,22 @@ public class ModCreativeModTabs {
                         pOutput.accept(ContainmentLaboratory.CONTAINMENT_LABORATORY.getItem());
                         pOutput.accept(ResearchLinkPortPartMachine.RESEARCH_LINK_PORT.getItem());
                         pOutput.accept(SolarGasCollector.SOLAR_GAS_COLLECTOR.getItem());
+                        pOutput.accept(SolarDrill.SOLAR_DRILL.getItem());
+                        pOutput.accept(SolarExtractor.SOLAR_EXTRACTOR.getItem());
+                        pOutput.accept(BorePortPartMachine.BORE_PORT.getItem());
+                        pOutput.accept(ModBlocks.SOLAR_BORE_PIPE.get());
                         pOutput.accept(CoronalExhaustHatchPartMachine.CORONAL_EXHAUST_HATCH.getItem());
                         pOutput.accept(ModItems.CALIBRATION_CARD.get());
                         pOutput.accept(ModItems.SOLAR_SLAG.get());
+                        pOutput.accept(ModItems.CONVECTIVE_DRILL_HEAD.get());
+                        pOutput.accept(ModItems.RADIATIVE_DRILL_HEAD.get());
+                        pOutput.accept(ModItems.CORE_MATTER_DRILL_HEAD.get());
+                        pOutput.accept(ModItems.SOLAR_DRILL_CORE_1.get());
+                        pOutput.accept(ModItems.SOLAR_DRILL_CORE_2.get());
+                        pOutput.accept(ModItems.SOLAR_DRILL_CORE_3.get());
+                        pOutput.accept(ModItems.COOLING_PIPES_1.get());
+                        pOutput.accept(ModItems.COOLING_PIPES_2.get());
+                        pOutput.accept(ModItems.COOLING_PIPES_3.get());
 
                     })
                     .build());

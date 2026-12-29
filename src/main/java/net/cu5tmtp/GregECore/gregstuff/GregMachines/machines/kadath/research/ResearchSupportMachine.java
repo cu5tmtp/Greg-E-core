@@ -1,25 +1,19 @@
 package net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.research;
 
-import com.gregtechceu.gtceu.api.capability.recipe.FluidRecipeCapability;
-import com.gregtechceu.gtceu.api.capability.recipe.IO;
-import com.gregtechceu.gtceu.api.capability.recipe.IRecipeHandler;
 import com.gregtechceu.gtceu.api.machine.IMachineBlockEntity;
 import com.gregtechceu.gtceu.api.machine.TickableSubscription;
 import com.gregtechceu.gtceu.api.machine.multiblock.WorkableElectricMultiblockMachine;
-import com.gregtechceu.gtceu.api.machine.trait.NotifiableFluidTank;
 import com.lowdragmc.lowdraglib.syncdata.annotation.DescSynced;
 import com.lowdragmc.lowdraglib.syncdata.annotation.Persisted;
 import com.lowdragmc.lowdraglib.syncdata.field.ManagedFieldHolder;
 import net.cu5tmtp.GregECore.gregstuff.GregUtils.notCoreStuff.research.ResearchNetwork;
+import net.cu5tmtp.GregECore.gregstuff.GregUtils.notCoreStuff.misc.FluidInputs;
 import net.cu5tmtp.GregECore.item.GreggyItems;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
-import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.capability.IFluidHandler;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.ArrayList;
-import java.util.LinkedHashSet;
 import java.util.List;
 
 public abstract class ResearchSupportMachine extends WorkableElectricMultiblockMachine {
@@ -77,29 +71,12 @@ public abstract class ResearchSupportMachine extends WorkableElectricMultiblockM
     }
 
     private boolean drainFritrium() {
-        List<NotifiableFluidTank> tanks = new ArrayList<>();
-        for (IRecipeHandler<?> handler : new LinkedHashSet<>(getCapabilitiesFlat(IO.IN, FluidRecipeCapability.CAP))) {
-            if (handler instanceof NotifiableFluidTank tank) {
-                tanks.add(tank);
-            }
-        }
-        if (drain(tanks, IFluidHandler.FluidAction.SIMULATE) < FRITRIUM_PER_SECOND) {
+        if (FluidInputs.drain(this, GreggyItems.SUPERCOOLED_FRITRIUM, FRITRIUM_PER_SECOND,
+                IFluidHandler.FluidAction.SIMULATE) < FRITRIUM_PER_SECOND) {
             return false;
         }
-        drain(tanks, IFluidHandler.FluidAction.EXECUTE);
+        FluidInputs.drain(this, GreggyItems.SUPERCOOLED_FRITRIUM, FRITRIUM_PER_SECOND, IFluidHandler.FluidAction.EXECUTE);
         return true;
-    }
-
-    private static int drain(List<NotifiableFluidTank> tanks, IFluidHandler.FluidAction action) {
-        int remaining = FRITRIUM_PER_SECOND;
-        for (NotifiableFluidTank tank : tanks) {
-            if (remaining <= 0) {
-                break;
-            }
-            FluidStack request = GreggyItems.SUPERCOOLED_FRITRIUM.getFluid(remaining);
-            remaining -= tank.drainInternal(request, action).getAmount();
-        }
-        return FRITRIUM_PER_SECOND - remaining;
     }
 
     @Override

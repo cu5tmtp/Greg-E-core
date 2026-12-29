@@ -18,7 +18,10 @@
     "gregecore:awakened_draconium_coil",
     "gregecore:crepkium_coil",
     "gregecore:research_conduit",
+    "gregecore:solar_bore_pipe",
     "gregecore:atomic_engine_intake",
+    "gregecore:solid_engine_intake",
+    "gregecore:assembly_engine_intake",
     "gregecore:computer_engine_intake"
   ]
 }

@@ -12,6 +12,10 @@ public record FadingVertexConsumer(VertexConsumer parent, float alpha) implement
         return renderType -> new FadingVertexConsumer(buffers.getBuffer(renderType), alpha);
     }
 
+    public static VertexConsumer wrap(VertexConsumer buffer, float alpha) {
+        return new FadingVertexConsumer(buffer, alpha);
+    }
+
     @Override
     public VertexConsumer vertex(double x, double y, double z) {
         parent.vertex(x, y, z);
