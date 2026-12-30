@@ -859,7 +859,7 @@
   "gregecore.solar_drill.energy": "Energy: %s EU/t",
   "gregecore.solar_drill.coolant": "Coolant: %s mB / %s ticks",
   "gregecore.solar_drill.head_life": "Head: %s blocks, %s",
-  "gregecore.gui.solar_drill.title": "Drill",
+  "gregecore.gui.solar_drill.title": "Drill Management",
   "gregecore.gui.solar_drill.head": "Drill Head",
   "gregecore.gui.solar_drill.core": "Core",
   "gregecore.gui.solar_drill.cooling": "Cooling Pipes",

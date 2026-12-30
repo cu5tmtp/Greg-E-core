@@ -125,4 +125,9 @@ public class TrialPage implements IFancyUIProvider {
     public Component getTitle() {
         return Component.translatable("gregecore.gui.nidavellir.title");
     }
+
+    @Override
+    public List<Component> getTabTooltips() {
+        return List.of(getTitle());
+    }
 }

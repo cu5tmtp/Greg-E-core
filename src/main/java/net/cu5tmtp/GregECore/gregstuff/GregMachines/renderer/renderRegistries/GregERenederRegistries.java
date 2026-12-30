@@ -77,9 +77,13 @@ public class GregERenederRegistries {
     public static final ResourceLocation DREAMERS_CRUCIBLE_ID =
             ResourceLocation.parse("gregecore:dreamers_crucible_pour");
 
+    public static final ResourceLocation NIDAVELLIR_ID =
+            ResourceLocation.parse("gregecore:nidavellir_forge");
+
     public static final ResourceLocation SOLAR_DRILL_ID =
             ResourceLocation.parse("gregecore:solar_drill_rig");
 
+    public static DynamicRender<?, ?> createNidavellirRender() { return new NidavellirRender(); }
     public static DynamicRender<?, ?> createDreamersCrucibleRender() { return new DreamersCrucibleRender(); }
     public static DynamicRender<?, ?> createSolarDrillRender() { return new SolarDrillRender(); }
     public static DynamicRender<?, ?> createSolarExtractorRender() { return new SolarExtractorRender(); }
@@ -144,6 +148,7 @@ public class GregERenederRegistries {
         DynamicRenderManager.register(SOLAR_EXTRACTOR_ID, SolarExtractorRender.TYPE);
         DynamicRenderManager.register(SOLAR_DRILL_ID, SolarDrillRender.TYPE);
         DynamicRenderManager.register(DREAMERS_CRUCIBLE_ID, DreamersCrucibleRender.TYPE);
+        DynamicRenderManager.register(NIDAVELLIR_ID, NidavellirRender.TYPE);
 
         EnhancedFusionRingRender.init();
         StarMaykrRender.init();
@@ -169,5 +174,6 @@ public class GregERenederRegistries {
         SolarExtractorRender.init();
         SolarDrillRender.init();
         DreamersCrucibleRender.init();
+        NidavellirRender.init();
     }
 }

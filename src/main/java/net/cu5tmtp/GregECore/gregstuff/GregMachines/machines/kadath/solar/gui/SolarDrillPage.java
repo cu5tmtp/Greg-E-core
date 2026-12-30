@@ -135,4 +135,9 @@ public class SolarDrillPage implements IFancyUIProvider {
     public Component getTitle() {
         return Component.translatable("gregecore.gui.solar_drill.title");
     }
+
+    @Override
+    public List<Component> getTabTooltips() {
+        return List.of(getTitle());
+    }
 }

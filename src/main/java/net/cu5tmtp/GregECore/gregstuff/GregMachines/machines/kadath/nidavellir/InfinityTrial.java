@@ -36,6 +36,7 @@ public class InfinityTrial {
             ResourceKey.create(Registries.DAMAGE_TYPE, GregECore.id("neutron_star"));
     private static final int ARMED_TICKS = 300;
     private static final int HOLD_TIMEOUT = 40;
+    private static final float VOLUME = 6.0F;
     private static final double MAX_DISTANCE = 8.0;
     private static final float DRAIN_PER_TICK = HEARTS * 2.0F / DRAIN_TICKS;
     private static final float EMPTY_HEALTH = 0.01F;
@@ -214,13 +215,14 @@ public class InfinityTrial {
         }
         machine.markDirty();
         tell(player, "finished", ChatFormatting.GOLD);
+        machine.markForged(player.level().getGameTime());
         play(SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, 1.0F);
         stop();
     }
 
     private void play(SoundEvent sound, float pitch) {
         if (machine.getLevel() != null) {
-            machine.getLevel().playSound(null, machine.getPos(), sound, SoundSource.BLOCKS, 2.0F, pitch);
+            machine.getLevel().playSound(null, machine.getPos(), sound, SoundSource.BLOCKS, VOLUME, pitch);
         }
     }
 

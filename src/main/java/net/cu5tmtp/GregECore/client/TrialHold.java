@@ -7,6 +7,7 @@ import net.cu5tmtp.GregECore.gregstuff.GregUtils.GregECore;
 import net.cu5tmtp.GregECore.network.ModNetwork;
 import net.cu5tmtp.GregECore.network.TrialHoldPacket;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.Input;
 import net.minecraft.core.BlockPos;
 import net.minecraftforge.api.distmarker.Dist;
@@ -35,7 +36,14 @@ public class TrialHold {
 
     @SubscribeEvent
     public static void onClientTick(TickEvent.ClientTickEvent event) {
-        if (event.phase != TickEvent.Phase.END || held == null) {
+        if (event.phase == TickEvent.Phase.END) {
+            updateHold();
+            TrialCamera.tick(findRunning(), held != null);
+        }
+    }
+
+    private static void updateHold() {
+        if (held == null) {
             return;
         }
         Minecraft minecraft = Minecraft.getInstance();
@@ -53,9 +61,16 @@ public class TrialHold {
         }
     }
 
+    @Nullable
+    private static Nidavellir findRunning() {
+        ClientLevel level = Minecraft.getInstance().level;
+        return held != null && level != null && MetaMachine.getMachine(level, held) instanceof Nidavellir machine &&
+                machine.getTrialStage() == InfinityTrial.Stage.RUNNING ? machine : null;
+    }
+
     @SubscribeEvent
     public static void onInteract(InputEvent.InteractionKeyMappingTriggered event) {
-        if (held != null) {
+        if (held != null || TrialCamera.isActive()) {
             event.setSwingHand(false);
             event.setCanceled(true);
         }
@@ -63,8 +78,7 @@ public class TrialHold {
 
     @SubscribeEvent
     public static void onMovementInput(MovementInputUpdateEvent event) {
-        if (held != null && MetaMachine.getMachine(event.getEntity().level(), held) instanceof Nidavellir machine &&
-                machine.getTrialStage() == InfinityTrial.Stage.RUNNING) {
+        if (TrialCamera.isActive() || findRunning() != null) {
             Input input = event.getInput();
             input.leftImpulse = 0.0F;
             input.forwardImpulse = 0.0F;
