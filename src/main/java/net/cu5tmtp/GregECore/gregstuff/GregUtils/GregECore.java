@@ -11,6 +11,7 @@ import com.gregtechceu.gtceu.api.recipe.GTRecipeType;
 import com.gregtechceu.gtceu.api.registry.registrate.GTRegistrate;
 import com.mojang.logging.LogUtils;
 import net.cu5tmtp.GregECore.block.ModBlocks;
+import net.cu5tmtp.GregECore.network.ModNetwork;
 import net.cu5tmtp.GregECore.particle.ModParticles;
 import net.cu5tmtp.GregECore.gregstuff.GregUtils.notCoreStuff.recipe.GregERecipeTypes;
 import net.minecraftforge.common.crafting.CraftingHelper;
@@ -92,6 +93,7 @@ public class GregECore {
     }
 
     private void commonSetup(final FMLCommonSetupEvent event) {
+        event.enqueueWork(ModNetwork::register);
         event.enqueueWork(() -> CraftingHelper.register(BraveryBookIngredient.ID, BraveryBookIngredient.SERIALIZER));
     }
 
