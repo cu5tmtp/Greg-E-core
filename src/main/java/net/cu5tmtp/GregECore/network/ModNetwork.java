@@ -12,7 +12,7 @@ import java.util.Optional;
 
 public final class ModNetwork {
 
-    private static final String VERSION = "2";
+    private static final String VERSION = "3";
     private static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(GregECore.id("network"),
             () -> VERSION, VERSION::equals, VERSION::equals);
 
@@ -24,6 +24,8 @@ public final class ModNetwork {
                 TrialHoldPacket::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
         CHANNEL.registerMessage(1, ProjectilePacket.class, ProjectilePacket::write, ProjectilePacket::read,
                 ProjectilePacket::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(2, SwitchesPacket.class, SwitchesPacket::write, SwitchesPacket::read,
+                SwitchesPacket::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
     }
 
     public static void sendToServer(Object packet) {

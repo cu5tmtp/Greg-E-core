@@ -6,6 +6,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Deque;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -49,6 +50,7 @@ public final class ColliderTrack {
     @Nullable
     private Exit entry;
     private final Set<Step> steps = new HashSet<>();
+    private final Map<BlockPos, Step> switches = new LinkedHashMap<>();
     private final Map<Step, Integer> limits = new HashMap<>();
     private final Map<Step, Map<Step, Integer>> exitLimits = new HashMap<>();
 
@@ -88,6 +90,10 @@ public final class ColliderTrack {
     @Nullable
     public Exit getEntry() {
         return entry;
+    }
+
+    public Collection<Step> getSwitches() {
+        return switches.values();
     }
 
     public boolean isValid() {
@@ -227,6 +233,7 @@ public final class ColliderTrack {
             }
         }
         steps.addAll(previous.keySet());
+        findSwitches();
         checkReached();
         Map<Step, Step> before = new HashMap<>();
         Set<Step> done = new HashSet<>();
@@ -239,6 +246,14 @@ public final class ColliderTrack {
         for (Step step : previous.keySet()) {
             if (canLeave(step)) {
                 exits.add(findPath(step, true, previous, before));
+            }
+        }
+    }
+
+    private void findSwitches() {
+        for (Step step : steps) {
+            if (pipes.get(step.pos()).type() == ColliderPipeType.SWITCH && (canLeave(step) || !switches.containsKey(step.pos()))) {
+                switches.put(step.pos(), step);
             }
         }
     }

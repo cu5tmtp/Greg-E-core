@@ -13,6 +13,8 @@ import net.cu5tmtp.GregECore.gregstuff.GregUtils.notCoreStuff.collider.ColliderT
 import net.cu5tmtp.GregECore.gregstuff.GregUtils.notCoreStuff.collider.ColliderTrack.Step;
 import net.cu5tmtp.GregECore.network.ModNetwork;
 import net.cu5tmtp.GregECore.network.ProjectilePacket;
+import net.cu5tmtp.GregECore.network.ProjectilePacket.Hop;
+import net.cu5tmtp.GregECore.network.SwitchesPacket;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -22,6 +24,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
@@ -29,6 +32,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -64,6 +68,8 @@ public class ColliderFlight {
     private static final double DIAGONAL = Math.sqrt(2);
     private static final int SCAN_RETRY = 20;
     private static final int SHOW_INTERVAL = 20;
+    private static final int STRAIN_MARGIN = 5;
+    public static final int MAX_STRAIN = STRAIN_MARGIN + 1;
 
     private final ColliderLauncher machine;
     private final Map<BlockPos, Integer> targetSpeeds = new LinkedHashMap<>();
@@ -87,9 +93,10 @@ public class ColliderFlight {
     private boolean unloadedTrack;
     @Nullable
     private BlockPos unloadedPipe;
-    private final List<Integer> route = new ArrayList<>();
+    private final List<Hop> route = new ArrayList<>();
     private int ahead;
     private float rest;
+    private Map<BlockPos, Integer> shownSwitches = Map.of();
 
     public ColliderFlight(ColliderLauncher machine) {
         this.machine = machine;
@@ -132,6 +139,7 @@ public class ColliderFlight {
         trackChanges = ColliderPipeBlock.getChanges();
         unloadedPipe = null;
         rest = 0;
+        shownSwitches = Map.of();
         targetSpeeds.keySet().removeIf(pos -> !track.getPipes().containsKey(pos));
         follow(step);
         playSound(level, SoundEvents.FIREWORK_ROCKET_LAUNCH, 0.6F);
@@ -142,7 +150,7 @@ public class ColliderFlight {
             if (machine.getLevel() instanceof ServerLevel level) {
                 route.clear();
                 rest = 0;
-                show(level, step.pos(), true);
+                show(level, step.pos(), Ending.CANCELLED);
             }
             end(Ending.CANCELLED);
         }
@@ -191,7 +199,8 @@ public class ColliderFlight {
         route.clear();
         rest = 0;
         Progress progress = move(level, recipe);
-        show(level, from, progress != Progress.FLYING);
+        show(level, from, progress == Progress.FLYING ? null : ending);
+        showSwitches(level);
         return progress;
     }
 
@@ -219,7 +228,7 @@ public class ColliderFlight {
             if (travelled < length) {
                 ahead = next.heading();
                 rest = (float) (length - travelled);
-                route.add(ahead);
+                route.add(new Hop(ahead, 0));
                 return Progress.FLYING;
             }
             travelled -= length;
@@ -232,8 +241,8 @@ public class ColliderFlight {
                 exitLeft--;
             }
             step = next;
-            route.add(next.heading());
             Progress progress = enter(level, recipe);
+            route.add(new Hop(next.heading(), getStrain(next)));
             if (progress != Progress.FLYING) {
                 return progress;
             }
@@ -254,13 +263,18 @@ public class ColliderFlight {
                 return hit(level, target, recipe);
             }
         }
-        return speed > getLimit() ? burst() : Progress.FLYING;
+        return speed > getLimit(step) ? burst() : Progress.FLYING;
     }
 
-    private int getLimit() {
-        int limit = track.getLimit(step);
+    private int getLimit(Step at) {
+        int limit = track.getLimit(at);
         return exitLeft > 0 && exit != null ?
-                Math.min(limit, track.getExitLimits(exit).getOrDefault(step, ColliderCurve.MAX_SPEED)) : limit;
+                Math.min(limit, track.getExitLimits(exit).getOrDefault(at, ColliderCurve.MAX_SPEED)) : limit;
+    }
+
+    private int getStrain(Step at) {
+        int limit = getLimit(at);
+        return limit >= ColliderCurve.MAX_SPEED ? 0 : Mth.clamp(MAX_STRAIN - limit + speed, 0, MAX_STRAIN);
     }
 
     private Progress hit(ServerLevel level, ItemStack target, CompoundTag recipe) {
@@ -313,21 +327,36 @@ public class ColliderFlight {
         }
     }
 
-    private void show(ServerLevel level, BlockPos from, boolean ended) {
-        byte[] headings = new byte[route.size()];
-        for (int i = 0; i < headings.length; i++) {
-            headings[i] = route.get(i).byteValue();
+    private void show(ServerLevel level, BlockPos from, @Nullable Ending how) {
+        ModNetwork.sendToTracking(level, machine.getPos(),
+                new ProjectilePacket(machine.getPos(), from, List.copyOf(route), rest, speed, how));
+    }
+
+    private void showSwitches(ServerLevel level) {
+        if (track == null) {
+            return;
         }
-        ModNetwork.sendToTracking(level, machine.getPos(), new ProjectilePacket(machine.getPos(), from, headings, rest, speed, ended));
+        Map<BlockPos, Integer> switches = new HashMap<>();
+        for (Step at : track.getSwitches()) {
+            boolean leave = track.canLeave(at) && level.isLoaded(at.pos()) &&
+                    level.getBlockEntity(at.pos()) instanceof SwitchPipeBlockEntity pipe && speed >= pipe.getSpeed();
+            switches.put(at.pos(), track.next(at, leave).heading());
+        }
+        boolean changed = !switches.equals(shownSwitches);
+        if (changed || !switches.isEmpty() && level.getGameTime() % SHOW_INTERVAL == 0) {
+            shownSwitches = switches;
+            ModNetwork.sendToTracking(level, machine.getPos(), new SwitchesPacket(machine.getPos(), switches));
+        }
     }
 
     public void showWaiting(ServerLevel level) {
         if (level.getGameTime() % SHOW_INTERVAL == 0) {
             route.clear();
             if (rest > 0) {
-                route.add(ahead);
+                route.add(new Hop(ahead, 0));
             }
-            show(level, step.pos(), false);
+            show(level, step.pos(), null);
+            showSwitches(level);
         }
     }
 

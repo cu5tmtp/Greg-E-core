@@ -68,34 +68,7 @@ public class ModCreativeModTabs {
             () -> CreativeModeTab.builder().icon(() -> new ItemStack(ModBlocks.LINEARACCELERATOR.get()))
                     .title(Component.literal("Greg-E-core"))
                     .displayItems((pParameters, pOutput) -> {
-                        ModBlocks.TAB_BLOCKS.forEach(block -> pOutput.accept(block.get()));
-                        pOutput.accept(ModItems.ENERGY_BACTERIA.get());
-                        pOutput.accept(ModItems.SPEED_BACTERIA.get());
-                        pOutput.accept(ModItems.PARALLEL_BACTERIA.get());
-                        pOutput.accept(ModItems.ULTIMATE_BACTERIA.get());
-                        pOutput.accept(ModItems.SOLAR_ACTIVATOR.get());
-                        pOutput.accept(ModItems.SOLAR_SAIL.get());
-                        pOutput.accept(ModItems.QUANTUM_ACCELERATOR.get());
-                        pOutput.accept(ModItems.ROCKET_CONE.get());
-                        pOutput.accept(ModItems.SERVER_RACK.get());
-                        pOutput.accept(ModItems.BRASS_PELLET.get());
-                        pOutput.accept(ModItems.AMERICIUM_PELLET.get());
-                        pOutput.accept(ModItems.NEUTRONIUM_PELLET.get());
-                        pOutput.accept(ModItems.TOME1.get());
-                        pOutput.accept(ModItems.TOME2.get());
-                        pOutput.accept(ModItems.TOME3.get());
-                        pOutput.accept(ModItems.TOME4.get());
-                        pOutput.accept(ModItems.TOME5.get());
-                        pOutput.accept(ModItems.REDEYE.get());
-                        pOutput.accept(ModItems.GREENEYE.get());
-                        pOutput.accept(ModItems.PURPLEEYE.get());
-                        pOutput.accept(ModItems.UNSTABLE.get());
-                        pOutput.accept(ModItems.SPACESHIP1.get());
-                        pOutput.accept(ModItems.SPACESHIP2.get());
-                        pOutput.accept(ModItems.SPACESHIP3.get());
-                        pOutput.accept(ModItems.TINYBLOOD.get());
-                        pOutput.accept(ModItems.MEDIUMBLOOD.get());
-                        pOutput.accept(ModItems.LARGEBLOOD.get());
+                        //Multiblocks
                         pOutput.accept(AcceleratedEBF.ACCELERATEDEBF.getItem());
                         pOutput.accept(GiantAcceleratedEBF.GIANTACCELERATEDEBF.getItem());
                         pOutput.accept(EnhancedFusionReactor.ENHANCED_FUSION_REACTOR.getItem());
@@ -131,39 +104,27 @@ public class ModCreativeModTabs {
                         pOutput.accept(AssemblyHall.ASSEMBLYHALL.getItem());
                         pOutput.accept(PrecisionFabricationArray.PFARRAY.getItem());
                         pOutput.accept(IncompleteWorldEaterTamer.INCOMPLETE_WORLD_EATER_TAMER.getItem());
+                        pOutput.accept(ConvergenceMatrix.CONVERGENCEMATRIX.getItem());
+                        for (MachineDefinition box : UHVMultiRegistry.ALL_MACHINES) {
+                            pOutput.accept(box.getItem());
+                        }
+                        pOutput.accept(ResearchBase.KADATH_RESEARCH_BASE.getItem());
+                        pOutput.accept(UmbralConstructor.UMBRAL_CONSTRUCTOR.getItem());
+                        pOutput.accept(ArsFulguris.ARS_FULGURIS.getItem());
+                        pOutput.accept(ResearchSupercomputer.RESEARCH_SUPERCOMPUTER.getItem());
+                        pOutput.accept(ContainmentLaboratory.CONTAINMENT_LABORATORY.getItem());
+                        pOutput.accept(SolarGasCollector.SOLAR_GAS_COLLECTOR.getItem());
+                        pOutput.accept(SolarDrill.SOLAR_DRILL.getItem());
+                        pOutput.accept(SolarExtractor.SOLAR_EXTRACTOR.getItem());
+                        pOutput.accept(DreamersCrucible.DREAMERS_CRUCIBLE.getItem());
+                        pOutput.accept(Nidavellir.NIDAVELLIR.getItem());
+                        pOutput.accept(ColliderLauncher.COLLIDER_LAUNCHER.getItem());
+
+                        //Parts
                         pOutput.accept(IntentionHatchPartMachine.SAFETY.getItem());
                         pOutput.accept(IntentionHatchPartMachine.BRAVERY.getItem());
                         if (com.gregtechceu.gtceu.GTCEu.Mods.isAE2Loaded()) pOutput.accept(MEDemandHatchPartMachine.HATCH.getItem());
                         if (com.gregtechceu.gtceu.GTCEu.Mods.isAE2Loaded()) pOutput.accept(CreativeDemandPatternProviderMachine.PROVIDER.getItem());
-                        pOutput.accept(GreggyBlocks.WORLD_EATER_TAMER_CASING);
-                        pOutput.accept(GreggyBlocks.WORLD_EATER_TAMER_CASING_PURPLE);
-                        pOutput.accept(GreggyBlocks.PTFE_ENGINE_INTAKE);
-                        pOutput.accept(GreggyBlocks.VIBRATION_ENGINE_INTAKE);
-                        pOutput.accept(GreggyBlocks.SHOCKPROOF_ENGINE);
-                        pOutput.accept(GreggyBlocks.ATOMIC_ENGINE_INTAKE);
-                        pOutput.accept(GreggyBlocks.SOLID_ENGINE_INTAKE);
-                        pOutput.accept(GreggyBlocks.ASSEMBLY_ENGINE_INTAKE);
-                        pOutput.accept(GreggyBlocks.COMPUTER_ENGINE_INTAKE);
-                        pOutput.accept(GreggyBlocks.PTFE_FIREBOX);
-                        for (var casing : GreggyBlocks.CTM_CASINGS) {
-                            pOutput.accept(casing.get().asItem());
-                        }
-                        for (var layer : GreggyBlocks.SUN_LAYERS) {
-                            pOutput.accept(layer.get().asItem());
-                        }
-                        pOutput.accept(ModItems.CHRONO_STASIS_ANCHOR.get());
-                        pOutput.accept(ConvergenceMatrix.CONVERGENCEMATRIX.getItem());
-
-                        for (MachineDefinition box : UHVMultiRegistry.ALL_MACHINES) {
-                            pOutput.accept(box.getItem());
-                        }
-                        /*
-                        pOutput.accept(CartridgeCase.CARTRIDGECASE.getItem());
-                        for (MachineDefinition box : BoxMachines.ALL_BOXES) {
-                            pOutput.accept(box.getItem());
-                        }
-                        */
-
                         pOutput.accept(StarFeederPartMachine.STAR_FEEDER_MACHINE.getItem());
                         pOutput.accept(DroneAccessHatchPartMachine.DRONE_ACCESS_MACHINE.getItem());
                         pOutput.accept(ParallelBoosterPartMachine.PARALLEL_BOOSTER_MACHINE.getItem());
@@ -199,23 +160,40 @@ public class ModCreativeModTabs {
                         for (MachineDefinition hatch : WirelessSubstationInputHatchPartMachine.getAllSubstationDefinitions()) {
                             pOutput.accept(hatch.getItem());
                         }
-                        pOutput.accept(ResearchBase.KADATH_RESEARCH_BASE.getItem());
-                        pOutput.accept(UmbralConstructor.UMBRAL_CONSTRUCTOR.getItem());
-                        pOutput.accept(ArsFulguris.ARS_FULGURIS.getItem());
                         pOutput.accept(CalibrationBusPartMachine.CALIBRATION_BUS_MACHINE.getItem());
-                        pOutput.accept(ResearchSupercomputer.RESEARCH_SUPERCOMPUTER.getItem());
-                        pOutput.accept(ContainmentLaboratory.CONTAINMENT_LABORATORY.getItem());
                         pOutput.accept(ResearchLinkPortPartMachine.RESEARCH_LINK_PORT.getItem());
-                        pOutput.accept(SolarGasCollector.SOLAR_GAS_COLLECTOR.getItem());
-                        pOutput.accept(SolarDrill.SOLAR_DRILL.getItem());
-                        pOutput.accept(SolarExtractor.SOLAR_EXTRACTOR.getItem());
-                        pOutput.accept(DreamersCrucible.DREAMERS_CRUCIBLE.getItem());
-                        pOutput.accept(Nidavellir.NIDAVELLIR.getItem());
-                        pOutput.accept(ColliderLauncher.COLLIDER_LAUNCHER.getItem());
-                        ColliderBlocks.PIPES.forEach(pOutput::accept);
                         pOutput.accept(BorePortPartMachine.BORE_PORT.getItem());
-                        pOutput.accept(ModBlocks.SOLAR_BORE_PIPE.get());
                         pOutput.accept(CoronalExhaustHatchPartMachine.CORONAL_EXHAUST_HATCH.getItem());
+
+                        //Items
+                        pOutput.accept(ModItems.ENERGY_BACTERIA.get());
+                        pOutput.accept(ModItems.SPEED_BACTERIA.get());
+                        pOutput.accept(ModItems.PARALLEL_BACTERIA.get());
+                        pOutput.accept(ModItems.ULTIMATE_BACTERIA.get());
+                        pOutput.accept(ModItems.SOLAR_ACTIVATOR.get());
+                        pOutput.accept(ModItems.SOLAR_SAIL.get());
+                        pOutput.accept(ModItems.QUANTUM_ACCELERATOR.get());
+                        pOutput.accept(ModItems.ROCKET_CONE.get());
+                        pOutput.accept(ModItems.SERVER_RACK.get());
+                        pOutput.accept(ModItems.BRASS_PELLET.get());
+                        pOutput.accept(ModItems.AMERICIUM_PELLET.get());
+                        pOutput.accept(ModItems.NEUTRONIUM_PELLET.get());
+                        pOutput.accept(ModItems.TOME1.get());
+                        pOutput.accept(ModItems.TOME2.get());
+                        pOutput.accept(ModItems.TOME3.get());
+                        pOutput.accept(ModItems.TOME4.get());
+                        pOutput.accept(ModItems.TOME5.get());
+                        pOutput.accept(ModItems.REDEYE.get());
+                        pOutput.accept(ModItems.GREENEYE.get());
+                        pOutput.accept(ModItems.PURPLEEYE.get());
+                        pOutput.accept(ModItems.UNSTABLE.get());
+                        pOutput.accept(ModItems.SPACESHIP1.get());
+                        pOutput.accept(ModItems.SPACESHIP2.get());
+                        pOutput.accept(ModItems.SPACESHIP3.get());
+                        pOutput.accept(ModItems.TINYBLOOD.get());
+                        pOutput.accept(ModItems.MEDIUMBLOOD.get());
+                        pOutput.accept(ModItems.LARGEBLOOD.get());
+                        pOutput.accept(ModItems.CHRONO_STASIS_ANCHOR.get());
                         pOutput.accept(ModItems.CALIBRATION_CARD.get());
                         pOutput.accept(ModItems.SOLAR_SLAG.get());
                         pOutput.accept(ModItems.CONVECTIVE_DRILL_HEAD.get());
@@ -232,6 +210,26 @@ public class ModCreativeModTabs {
                         pOutput.accept(ModItems.CRUCIBLE_LINING_3.get());
                         pOutput.accept(ModItems.DREAM_DROSS.get());
 
+                        //Blocks
+                        ModBlocks.TAB_BLOCKS.forEach(block -> pOutput.accept(block.get()));
+                        pOutput.accept(GreggyBlocks.WORLD_EATER_TAMER_CASING);
+                        pOutput.accept(GreggyBlocks.WORLD_EATER_TAMER_CASING_PURPLE);
+                        pOutput.accept(GreggyBlocks.PTFE_ENGINE_INTAKE);
+                        pOutput.accept(GreggyBlocks.VIBRATION_ENGINE_INTAKE);
+                        pOutput.accept(GreggyBlocks.SHOCKPROOF_ENGINE);
+                        pOutput.accept(GreggyBlocks.ATOMIC_ENGINE_INTAKE);
+                        pOutput.accept(GreggyBlocks.SOLID_ENGINE_INTAKE);
+                        pOutput.accept(GreggyBlocks.ASSEMBLY_ENGINE_INTAKE);
+                        pOutput.accept(GreggyBlocks.COMPUTER_ENGINE_INTAKE);
+                        pOutput.accept(GreggyBlocks.PTFE_FIREBOX);
+                        for (var casing : GreggyBlocks.CTM_CASINGS) {
+                            pOutput.accept(casing.get().asItem());
+                        }
+                        for (var layer : GreggyBlocks.SUN_LAYERS) {
+                            pOutput.accept(layer.get().asItem());
+                        }
+                        ColliderBlocks.PIPES.forEach(pOutput::accept);
+                        pOutput.accept(ModBlocks.SOLAR_BORE_PIPE.get());
                     })
                     .build());
 

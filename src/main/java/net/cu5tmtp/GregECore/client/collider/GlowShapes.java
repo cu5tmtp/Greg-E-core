@@ -7,7 +7,7 @@ import org.joml.Vector3f;
 
 final class GlowShapes {
 
-    private static final int DISC_PARTS = 24;
+    private static final int ROUND_PARTS = 32;
 
     private GlowShapes() {
     }
@@ -29,19 +29,46 @@ final class GlowShapes {
         }
     }
 
-    static void disc(VertexConsumer buffer, Matrix4f pose, Vector3f center, Vector3f right, Vector3f up, float radius,
-                     float red, float green, float blue, float alpha) {
-        for (int i = 0; i < DISC_PARTS; i++) {
-            Vector3f from = onDisc(center, right, up, radius, i * Mth.TWO_PI / DISC_PARTS);
-            Vector3f to = onDisc(center, right, up, radius, (i + 1) * Mth.TWO_PI / DISC_PARTS);
-            buffer.vertex(pose, center.x, center.y, center.z).color(red, green, blue, alpha).endVertex();
-            buffer.vertex(pose, from.x, from.y, from.z).color(red, green, blue, 0.0F).endVertex();
-            buffer.vertex(pose, to.x, to.y, to.z).color(red, green, blue, 0.0F).endVertex();
-            buffer.vertex(pose, center.x, center.y, center.z).color(red, green, blue, alpha).endVertex();
+    static void ring(VertexConsumer buffer, Matrix4f pose, Vector3f center, Vector3f right, Vector3f up, float inner,
+                     float outer, float[] color, float innerAlpha, float outerAlpha) {
+        for (int i = 0; i < ROUND_PARTS; i++) {
+            float from = i * Mth.TWO_PI / ROUND_PARTS;
+            float to = (i + 1) * Mth.TWO_PI / ROUND_PARTS;
+            vertex(buffer, pose, around(center, right, up, inner, from), color, innerAlpha);
+            vertex(buffer, pose, around(center, right, up, outer, from), color, outerAlpha);
+            vertex(buffer, pose, around(center, right, up, outer, to), color, outerAlpha);
+            vertex(buffer, pose, around(center, right, up, inner, to), color, innerAlpha);
         }
     }
 
-    private static Vector3f onDisc(Vector3f center, Vector3f right, Vector3f up, float radius, float angle) {
+    static Vector3f side(Vector3f pos, Vector3f direction, float width) {
+        Vector3f side = new Vector3f(direction).cross(pos);
+        return side.lengthSquared() < 1.0E-8F ? side.zero() : side.normalize(width / 2);
+    }
+
+    static void ribbon(VertexConsumer buffer, Matrix4f pose, Vector3f from, Vector3f to, Vector3f fromSide, Vector3f toSide,
+                       float[] color, float fromAlpha, float toAlpha, boolean soft) {
+        if (soft) {
+            strip(buffer, pose, from, to, fromSide, toSide, 1, 0, color, 0, fromAlpha, 0, toAlpha);
+            strip(buffer, pose, from, to, fromSide, toSide, 0, -1, color, fromAlpha, 0, toAlpha, 0);
+        } else {
+            strip(buffer, pose, from, to, fromSide, toSide, 1, -1, color, fromAlpha, fromAlpha, toAlpha, toAlpha);
+        }
+    }
+
+    private static void strip(VertexConsumer buffer, Matrix4f pose, Vector3f from, Vector3f to, Vector3f fromSide, Vector3f toSide,
+                              float left, float right, float[] color, float fromLeft, float fromRight, float toLeft, float toRight) {
+        vertex(buffer, pose, new Vector3f(fromSide).mul(left).add(from), color, fromLeft);
+        vertex(buffer, pose, new Vector3f(fromSide).mul(right).add(from), color, fromRight);
+        vertex(buffer, pose, new Vector3f(toSide).mul(right).add(to), color, toRight);
+        vertex(buffer, pose, new Vector3f(toSide).mul(left).add(to), color, toLeft);
+    }
+
+    static void vertex(VertexConsumer buffer, Matrix4f pose, Vector3f pos, float[] color, float alpha) {
+        buffer.vertex(pose, pos.x, pos.y, pos.z).color(color[0], color[1], color[2], alpha).endVertex();
+    }
+
+    private static Vector3f around(Vector3f center, Vector3f right, Vector3f up, float radius, float angle) {
         float x = Mth.cos(angle) * radius;
         float y = Mth.sin(angle) * radius;
         return new Vector3f(center).add(right.x * x + up.x * y, right.y * x + up.y * y, right.z * x + up.z * y);
