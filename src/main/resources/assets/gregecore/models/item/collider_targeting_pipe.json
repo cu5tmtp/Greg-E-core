@@ -1,0 +1,31 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "forge:composite",
+  "textures": {
+    "particle": "gregecore:block/collider/frame"
+  },
+  "children": {
+    "frame": {
+      "loader": "forge:obj",
+      "model": "gregecore:models/block/collider/item_targeting.obj",
+      "automatic_culling": false,
+      "render_type": "minecraft:solid",
+      "textures": {
+        "particle": "gregecore:block/collider/frame"
+      }
+    },
+    "glass": {
+      "loader": "forge:obj",
+      "model": "gregecore:models/block/collider/item_targeting_glass.obj",
+      "automatic_culling": false,
+      "render_type": "minecraft:translucent",
+      "textures": {
+        "particle": "gregecore:block/collider/frame"
+      }
+    }
+  },
+  "item_render_order": [
+    "frame",
+    "glass"
+  ]
+}

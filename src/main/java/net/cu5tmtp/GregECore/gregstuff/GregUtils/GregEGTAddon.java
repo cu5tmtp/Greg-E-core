@@ -5,6 +5,7 @@ import com.gregtechceu.gtceu.api.addon.IGTAddon;
 import com.gregtechceu.gtceu.api.addon.events.KJSRecipeKeyEvent;
 import com.gregtechceu.gtceu.api.registry.registrate.GTRegistrate;
 import net.cu5tmtp.GregECore.block.GreggyBlocks;
+import net.cu5tmtp.GregECore.block.collider.ColliderBlocks;
 import net.cu5tmtp.GregECore.item.GreggyItems;
 import net.minecraft.world.item.Items;
 import net.minecraft.data.recipes.FinishedRecipe;
@@ -35,6 +36,7 @@ public class GregEGTAddon implements IGTAddon {
     @Override
     public void initializeAddon() {
         GreggyBlocks.init();
+        ColliderBlocks.init();
     }
 
     @Override

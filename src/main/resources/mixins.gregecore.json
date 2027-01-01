@@ -14,6 +14,9 @@
     "adastra.PlanetsMenuProviderMixin",
     "adastra.ModUtilsMixin"
   ],
+  "client": [
+    "gregtech.GTRecipeWidgetMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   }

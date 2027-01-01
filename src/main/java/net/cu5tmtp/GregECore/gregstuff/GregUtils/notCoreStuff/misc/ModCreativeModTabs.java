@@ -2,8 +2,10 @@ package net.cu5tmtp.GregECore.gregstuff.GregUtils.notCoreStuff.misc;
 
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.crucible.DreamersCrucible;
+import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.collider.ColliderLauncher;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.nidavellir.Nidavellir;
 import net.cu5tmtp.GregECore.block.ModBlocks;
+import net.cu5tmtp.GregECore.block.collider.ColliderBlocks;
 import net.cu5tmtp.GregECore.block.GreggyBlocks;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.chillers.BigFreezer;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.chillers.EnhancedBlastChiller;
@@ -209,6 +211,8 @@ public class ModCreativeModTabs {
                         pOutput.accept(SolarExtractor.SOLAR_EXTRACTOR.getItem());
                         pOutput.accept(DreamersCrucible.DREAMERS_CRUCIBLE.getItem());
                         pOutput.accept(Nidavellir.NIDAVELLIR.getItem());
+                        pOutput.accept(ColliderLauncher.COLLIDER_LAUNCHER.getItem());
+                        ColliderBlocks.PIPES.forEach(pOutput::accept);
                         pOutput.accept(BorePortPartMachine.BORE_PORT.getItem());
                         pOutput.accept(ModBlocks.SOLAR_BORE_PIPE.get());
                         pOutput.accept(CoronalExhaustHatchPartMachine.CORONAL_EXHAUST_HATCH.getItem());

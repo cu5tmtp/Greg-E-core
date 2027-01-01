@@ -1,0 +1,10 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "forge:obj",
+  "model": "gregecore:models/block/collider/targeting_glass.obj",
+  "automatic_culling": false,
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "particle": "gregecore:block/collider/frame"
+  }
+}

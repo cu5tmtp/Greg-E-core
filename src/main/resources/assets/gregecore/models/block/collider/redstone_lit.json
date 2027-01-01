@@ -1,0 +1,10 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "forge:obj",
+  "model": "gregecore:models/block/collider/redstone_lit.obj",
+  "automatic_culling": false,
+  "render_type": "minecraft:solid",
+  "textures": {
+    "particle": "gregecore:block/collider/frame"
+  }
+}

@@ -1,0 +1,44 @@
+newmtl frame
+Kd 1 1 1
+Ka 0 0 0
+map_Kd gregecore:block/collider/frame
+
+newmtl light
+Kd 1 1 1
+Ka 0 0 0
+map_Kd gregecore:block/collider/light
+
+newmtl glass
+Kd 1 1 1
+Ka 0 0 0
+map_Kd gregecore:block/collider/glass
+
+newmtl red_off
+Kd 1 1 1
+Ka 0 0 0
+map_Kd gregecore:block/collider/red_off
+
+newmtl glow_blue
+Kd 1 1 1
+Ka 1 1 1
+map_Kd gregecore:block/collider/glow_blue
+
+newmtl glow_cyan
+Kd 1 1 1
+Ka 1 1 1
+map_Kd gregecore:block/collider/glow_cyan
+
+newmtl glow_orange
+Kd 1 1 1
+Ka 1 1 1
+map_Kd gregecore:block/collider/glow_orange
+
+newmtl glow_amber
+Kd 1 1 1
+Ka 1 1 1
+map_Kd gregecore:block/collider/glow_amber
+
+newmtl glow_red
+Kd 1 1 1
+Ka 1 1 1
+map_Kd gregecore:block/collider/glow_red

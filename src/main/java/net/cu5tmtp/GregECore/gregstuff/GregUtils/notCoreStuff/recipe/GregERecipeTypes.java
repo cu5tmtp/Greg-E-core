@@ -13,6 +13,7 @@ import com.lowdragmc.lowdraglib.gui.widget.PhantomSlotWidget;
 import com.lowdragmc.lowdraglib.misc.ItemStackTransfer;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.arsfulguris.MasteryState;
 import net.cu5tmtp.GregECore.gregstuff.GregRecipeLogic.WorldEaterDemands;
+import net.cu5tmtp.GregECore.gregstuff.GregUtils.notCoreStuff.collider.ColliderRecipe;
 import net.cu5tmtp.GregECore.gregstuff.GregUtils.notCoreStuff.misc.GregEGUITextures;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -461,6 +462,25 @@ public class GregERecipeTypes {
                     return ChatFormatting.GOLD + "Mastery Tier: " + ChatFormatting.WHITE + shown;
                 }
                 return null;
+            });
+
+    public static GTRecipeType PARTICLE_COLLISION = GTRecipeTypes.register("particle_collision", GTRecipeTypes.MULTIBLOCK)
+            .setMaxIOSize(1, 6, 0, 0)
+            .setEUIO(IO.IN)
+            .setProgressBar(GuiTextures.PROGRESS_BAR_FUSION, ProgressTexture.FillDirection.LEFT_TO_RIGHT)
+            .setSound(GTSoundEntries.ARC)
+            .setMaxTooltips(2)
+            .setUiBuilder((recipe, widgetGroup) -> {
+                Item target = ColliderRecipe.getTarget(recipe.data);
+                if (target == Items.AIR) {
+                    return;
+                }
+                ItemStackTransfer inventory = new ItemStackTransfer(1);
+                inventory.setStackInSlot(0, target.getDefaultInstance());
+                PhantomSlotWidget slot = new PhantomSlotWidget(inventory, 0, 44, 13);
+                slot.setBackgroundTexture(GuiTextures.SLOT);
+                slot.setHoverTooltips(Component.translatable("gregecore.collider.recipe_target").withStyle(ChatFormatting.GOLD));
+                widgetGroup.addWidget(slot);
             });
 
     public static void init(){

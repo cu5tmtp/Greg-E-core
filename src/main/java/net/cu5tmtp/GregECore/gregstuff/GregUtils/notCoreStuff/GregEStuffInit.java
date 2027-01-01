@@ -1,6 +1,7 @@
 package net.cu5tmtp.GregECore.gregstuff.GregUtils.notCoreStuff;
 
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.crucible.DreamersCrucible;
+import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.collider.ColliderLauncher;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.nidavellir.Nidavellir;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.hpca.GregEHPCAInit;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.chillers.BigFreezer;
@@ -96,6 +97,7 @@ public class GregEStuffInit {
         SolarExtractor.init();
         DreamersCrucible.init();
         Nidavellir.init();
+        ColliderLauncher.init();
         ArsFulguris.init();
     }
 
