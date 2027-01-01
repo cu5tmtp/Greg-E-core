@@ -2,6 +2,7 @@ package net.cu5tmtp.GregECore.gregstuff.GregUtils.notCoreStuff.recipe;
 
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.solar.SolarExtractor;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
+import com.gregtechceu.gtceu.api.machine.feature.IOverclockMachine;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.api.recipe.RecipeHelper;
 import com.gregtechceu.gtceu.api.recipe.content.ContentModifier;
@@ -288,6 +289,13 @@ public class GregEModifiers {
                 .modifyAllContents(ContentModifier.multiplier(parallelsAvailableEBC))
                 .durationMultiplier(speedBoost)
                 .build();
+    }
+
+    public static ModifierFunction withoutOverclock(MetaMachine machine, GTRecipe recipe) {
+        if (machine instanceof IOverclockMachine electric && RecipeHelper.getRecipeEUtTier(recipe) > electric.getMaxOverclockTier()) {
+            return ModifierFunction.cancel(Component.translatable("gtceu.recipe_modifier.insufficient_voltage"));
+        }
+        return ModifierFunction.IDENTITY;
     }
 
     public static ModifierFunction solarExtraction(MetaMachine machine, GTRecipe recipe) {

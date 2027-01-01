@@ -1,6 +1,8 @@
 package net.cu5tmtp.GregECore.block;
 
 import com.tterrag.registrate.util.entry.BlockEntry;
+import net.cu5tmtp.GregECore.block.research.ResearchConduitBlock;
+import net.cu5tmtp.GregECore.block.solar.BorePipeBlock;
 import net.cu5tmtp.GregECore.gregstuff.GregUtils.GregECore;
 import net.cu5tmtp.GregECore.item.ModItems;
 import net.minecraft.world.item.BlockItem;

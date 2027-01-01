@@ -1,8 +1,8 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "particle": "gregecore:block/solar_bore_pipe",
-    "all": "gregecore:block/solar_bore_pipe"
+    "particle": "gregecore:block/solar/solar_bore_pipe",
+    "all": "gregecore:block/solar/solar_bore_pipe_node"
   },
   "elements": [
     {
@@ -17,7 +17,25 @@
         12
       ],
       "faces": {
+        "north": {
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ],
+          "texture": "#all"
+        },
         "east": {
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ],
+          "texture": "#all"
+        },
+        "south": {
           "uv": [
             4,
             4,
@@ -42,8 +60,7 @@
             12,
             12
           ],
-          "texture": "#all",
-          "rotation": 90
+          "texture": "#all"
         },
         "down": {
           "uv": [
@@ -52,8 +69,7 @@
             12,
             12
           ],
-          "texture": "#all",
-          "rotation": 270
+          "texture": "#all"
         }
       }
     }

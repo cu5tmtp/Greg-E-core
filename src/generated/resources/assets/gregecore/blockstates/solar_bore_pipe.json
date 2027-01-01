@@ -21,15 +21,15 @@
       {"south": "false", "east": "false", "down": "false"},
       {"south": "false", "west": "false", "up": "false"},
       {"south": "false", "west": "false", "down": "false"}
-    ]}, "apply": {"model": "gregecore:block/solar_bore_pipe_core"}},
-    {"when": {"north": "true", "south": "true", "east": "false", "west": "false", "up": "false", "down": "false"}, "apply": {"model": "gregecore:block/solar_bore_pipe_straight"}},
-    {"when": {"north": "false", "south": "false", "east": "true", "west": "true", "up": "false", "down": "false"}, "apply": {"model": "gregecore:block/solar_bore_pipe_straight", "y": 90}},
-    {"when": {"north": "false", "south": "false", "east": "false", "west": "false", "up": "true", "down": "true"}, "apply": {"model": "gregecore:block/solar_bore_pipe_straight", "x": 90}},
-    {"when": {"north": "true"}, "apply": {"model": "gregecore:block/solar_bore_pipe_side"}},
-    {"when": {"east": "true"}, "apply": {"model": "gregecore:block/solar_bore_pipe_side", "y": 90}},
-    {"when": {"south": "true"}, "apply": {"model": "gregecore:block/solar_bore_pipe_side", "y": 180}},
-    {"when": {"west": "true"}, "apply": {"model": "gregecore:block/solar_bore_pipe_side", "y": 270}},
-    {"when": {"up": "true"}, "apply": {"model": "gregecore:block/solar_bore_pipe_side", "x": 270}},
-    {"when": {"down": "true"}, "apply": {"model": "gregecore:block/solar_bore_pipe_side", "x": 90}}
+    ]}, "apply": {"model": "gregecore:block/solar/solar_bore_pipe_core"}},
+    {"when": {"north": "true", "south": "true", "east": "false", "west": "false", "up": "false", "down": "false"}, "apply": {"model": "gregecore:block/solar/solar_bore_pipe_straight"}},
+    {"when": {"north": "false", "south": "false", "east": "true", "west": "true", "up": "false", "down": "false"}, "apply": {"model": "gregecore:block/solar/solar_bore_pipe_straight", "y": 90}},
+    {"when": {"north": "false", "south": "false", "east": "false", "west": "false", "up": "true", "down": "true"}, "apply": {"model": "gregecore:block/solar/solar_bore_pipe_straight", "x": 90}},
+    {"when": {"north": "true"}, "apply": {"model": "gregecore:block/solar/solar_bore_pipe_side"}},
+    {"when": {"east": "true"}, "apply": {"model": "gregecore:block/solar/solar_bore_pipe_side", "y": 90}},
+    {"when": {"south": "true"}, "apply": {"model": "gregecore:block/solar/solar_bore_pipe_side", "y": 180}},
+    {"when": {"west": "true"}, "apply": {"model": "gregecore:block/solar/solar_bore_pipe_side", "y": 270}},
+    {"when": {"up": "true"}, "apply": {"model": "gregecore:block/solar/solar_bore_pipe_side", "x": 270}},
+    {"when": {"down": "true"}, "apply": {"model": "gregecore:block/solar/solar_bore_pipe_side", "x": 90}}
   ]
 }

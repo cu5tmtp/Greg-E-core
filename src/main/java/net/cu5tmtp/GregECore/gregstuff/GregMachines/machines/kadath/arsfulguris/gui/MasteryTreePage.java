@@ -12,6 +12,7 @@ import com.lowdragmc.lowdraglib.gui.widget.WidgetGroup;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.arsfulguris.ArsFulguris;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.arsfulguris.MasteryNode;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.arsfulguris.MasteryState;
+import net.cu5tmtp.GregECore.gregstuff.GregUtils.notCoreStuff.misc.MarkedPage;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Items;
@@ -90,7 +91,7 @@ public class MasteryTreePage implements IFancyUIProvider {
 
     @Override
     public Widget createMainPage(FancyMachineUIWidget widget) {
-        WidgetGroup group = new WidgetGroup(0, 0, WIDTH, HEIGHT);
+        WidgetGroup group = new MarkedPage("mastery_tree", WIDTH, HEIGHT);
         group.setBackground(GuiTextures.BACKGROUND_INVERSE);
         group.addWidget(new MasterySyncWidget(machine));
 

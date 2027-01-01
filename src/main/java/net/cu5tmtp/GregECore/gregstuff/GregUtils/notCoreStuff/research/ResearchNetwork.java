@@ -3,7 +3,7 @@ package net.cu5tmtp.GregECore.gregstuff.GregUtils.notCoreStuff.research;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
 import com.gregtechceu.gtceu.api.machine.feature.multiblock.IMultiController;
 import com.gregtechceu.gtceu.api.machine.feature.multiblock.IMultiPart;
-import net.cu5tmtp.GregECore.block.ResearchConduitBlock;
+import net.cu5tmtp.GregECore.block.research.ResearchConduitBlock;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.research.ResearchBase;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.research.ResearchSupercomputer;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.research.ResearchSupportMachine;

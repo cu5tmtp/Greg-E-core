@@ -1,8 +1,8 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "particle": "gregecore:block/research_conduit",
-    "all": "gregecore:block/research_conduit_node"
+    "particle": "gregecore:block/research/research_conduit",
+    "all": "gregecore:block/research/research_conduit_node"
   },
   "elements": [
     {

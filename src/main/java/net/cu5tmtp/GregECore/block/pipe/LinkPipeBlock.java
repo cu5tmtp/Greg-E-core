@@ -1,4 +1,4 @@
-package net.cu5tmtp.GregECore.block;
+package net.cu5tmtp.GregECore.block.pipe;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;

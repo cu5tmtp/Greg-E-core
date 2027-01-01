@@ -3,7 +3,7 @@ package net.cu5tmtp.GregECore.gregstuff.GregUtils.notCoreStuff.solar;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
 import com.gregtechceu.gtceu.api.machine.feature.multiblock.IMultiController;
 import com.gregtechceu.gtceu.api.machine.feature.multiblock.IMultiPart;
-import net.cu5tmtp.GregECore.block.BorePipeBlock;
+import net.cu5tmtp.GregECore.block.solar.BorePipeBlock;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.solar.SolarDrill;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.machines.kadath.solar.SolarExtractor;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.parts.solar.BorePortPartMachine;

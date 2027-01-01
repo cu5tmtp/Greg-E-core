@@ -21,6 +21,7 @@ import net.cu5tmtp.GregECore.block.GreggyBlocks;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.renderer.renderRegistries.GregERenederRegistries;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.parts.solar.CoronalExhaustHatchPartMachine;
 import net.cu5tmtp.GregECore.gregstuff.GregUtils.GregECore;
+import net.cu5tmtp.GregECore.gregstuff.GregUtils.notCoreStuff.recipe.GregEModifiers;
 import net.cu5tmtp.GregECore.gregstuff.GregUtils.notCoreStuff.recipe.GregERecipeTypes;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -210,6 +211,7 @@ public class SolarGasCollector extends WorkableElectricMultiblockMachine {
             .multiblock("solar_gas_collector", SolarGasCollector::new)
             .rotationState(RotationState.NON_Y_AXIS)
             .recipeType(GregERecipeTypes.SOLAR_GAS_COLLECTION)
+            .recipeModifier(GregEModifiers::withoutOverclock)
             .appearanceBlock(GreggyBlocks.ECLIPSE_CASING)
             .pattern(definition -> FactoryBlockPattern.start()
                     .aisle("aaaaaaaaaaaaaaaaaaaaaaa", "aaaaaaaaaaaaaaaaaaaaaaa", "aaaaaaaaaaaaaaaaaaaaaaa", "aaaaaaaaaaaaaaaaaaaaaaa", "aaaaaaaaaaaaaaaaaaaaaaa", "aaaaaaaaaaaaaaaaaaaaaaa", "aaaaaaaaaabcbaaaaaaaaaa", "aaaaaaaaaabdbaaaaaaaaaa", "aaaaaaaaaabdbaaaaaaaaaa", "aaaaaaaaaabdbaaaaaaaaaa", "aaaaaaaaaabcbaaaaaaaaaa", "aaaaaaaaaaaaaaaaaaaaaaa", "aaaaaaaaaaaaaaaaaaaaaaa", "aaaaaaaaaaaaaaaaaaaaaaa", "aaaaaaaaaaaaaaaaaaaaaaa", "aaaaaaaaaaaaaaaaaaaaaaa", "aaaaaaaaaaaaaaaaaaaaaaa", "aaaaaaaaaaaaaaaaaaaaaaa", "aaaaaaaaaaaaaaaaaaaaaaa")

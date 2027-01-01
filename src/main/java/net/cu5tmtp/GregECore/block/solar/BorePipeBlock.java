@@ -1,5 +1,6 @@
-package net.cu5tmtp.GregECore.block;
+package net.cu5tmtp.GregECore.block.solar;
 
+import net.cu5tmtp.GregECore.block.pipe.LinkPipeBlock;
 import net.cu5tmtp.GregECore.gregstuff.GregMachines.parts.solar.BorePortPartMachine;
 import net.minecraft.world.level.block.state.BlockState;
 
