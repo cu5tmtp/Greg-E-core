@@ -23,6 +23,7 @@ build
 eclipse
 run
 *.md
+.vscode/
 
 # Files from Forge MDK
 forge*changelog.txt
