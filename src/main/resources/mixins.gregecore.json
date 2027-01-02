@@ -1,7 +1,7 @@
 {
   "required": true,
   "minVersion": "0.8",
-  "package": "net.cu5tmtp.GregECore.mixin",
+  "package": "net.cu5tmtp.gregecore.mixin",
   "compatibilityLevel": "JAVA_17",
   "refmap": "gregecore.refmap.json",
   "mixins": [

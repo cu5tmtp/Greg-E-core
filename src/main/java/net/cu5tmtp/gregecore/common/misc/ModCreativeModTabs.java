@@ -1,0 +1,239 @@
+package net.cu5tmtp.gregecore.common.misc;
+
+import com.gregtechceu.gtceu.api.machine.MachineDefinition;
+import net.cu5tmtp.gregecore.machine.multiblock.kadath.crucible.DreamersCrucible;
+import net.cu5tmtp.gregecore.machine.multiblock.kadath.collider.ColliderLauncher;
+import net.cu5tmtp.gregecore.machine.multiblock.kadath.nidavellir.Nidavellir;
+import net.cu5tmtp.gregecore.block.ModBlocks;
+import net.cu5tmtp.gregecore.block.collider.ColliderBlocks;
+import net.cu5tmtp.gregecore.block.GreggyBlocks;
+import net.cu5tmtp.gregecore.machine.multiblock.chiller.BigFreezer;
+import net.cu5tmtp.gregecore.machine.multiblock.chiller.EnhancedBlastChiller;
+import net.cu5tmtp.gregecore.machine.multiblock.dyson.DysonSwarmEnergyCollector;
+import net.cu5tmtp.gregecore.machine.multiblock.dyson.DysonSwarmLauncher;
+import net.cu5tmtp.gregecore.machine.multiblock.euclid.*;
+import net.cu5tmtp.gregecore.machine.multiblock.furnace.AcceleratedEBF;
+import net.cu5tmtp.gregecore.machine.multiblock.furnace.GiantAcceleratedEBF;
+import net.cu5tmtp.gregecore.machine.multiblock.furnace.GiantAlloyBlastSmelter;
+import net.cu5tmtp.gregecore.machine.multiblock.furnace.LearningAcceleratedEBF;
+import net.cu5tmtp.gregecore.machine.multiblock.endgame.*;
+import net.cu5tmtp.gregecore.machine.multiblock.misc.*;
+import net.cu5tmtp.gregecore.machine.multiblock.reactor.BigChemicalReactor;
+import net.cu5tmtp.gregecore.machine.multiblock.reactor.EnhancedFusionReactor;
+import net.cu5tmtp.gregecore.machine.multiblock.reactor.FissionReactor;
+import net.cu5tmtp.gregecore.machine.multiblock.reactor.GiantChemicalReactor;
+import net.cu5tmtp.gregecore.machine.single.EpicParallelControlHatch;
+import net.cu5tmtp.gregecore.machine.multiblock.uhv.UHVMultiRegistry;
+import net.cu5tmtp.gregecore.machine.part.coolant.AdvancedCoolantInputPartMachine;
+import net.cu5tmtp.gregecore.machine.part.coolant.CoolantInputPartMachine;
+import net.cu5tmtp.gregecore.machine.part.coolant.CoolantOutputPartMachine;
+import net.cu5tmtp.gregecore.machine.part.endgame.*;
+import net.cu5tmtp.gregecore.machine.part.essentia.*;
+import net.cu5tmtp.gregecore.machine.part.misc.*;
+import net.cu5tmtp.gregecore.machine.part.parallel.AdvancedParallelBoosterPartMachine;
+import net.cu5tmtp.gregecore.machine.part.parallel.ParallelBoosterPartMachine;
+import net.cu5tmtp.gregecore.machine.part.thread.ThreadT1OverclockPartMachine;
+import net.cu5tmtp.gregecore.machine.part.thread.ThreadT1PartMachine;
+import net.cu5tmtp.gregecore.machine.part.thread.ThreadT2PartMachine;
+import net.cu5tmtp.gregecore.machine.part.thread.ThreadT3PartMachine;
+import net.cu5tmtp.gregecore.machine.part.wireless.WirelessEnergyHatchPartMachine;
+import net.cu5tmtp.gregecore.machine.part.wireless.WirelessSubstationInputHatchPartMachine;
+import net.cu5tmtp.gregecore.machine.multiblock.kadath.arsfulguris.ArsFulguris;
+import net.cu5tmtp.gregecore.machine.multiblock.kadath.research.ResearchBase;
+import net.cu5tmtp.gregecore.machine.multiblock.kadath.research.ContainmentLaboratory;
+import net.cu5tmtp.gregecore.machine.multiblock.kadath.research.ResearchSupercomputer;
+import net.cu5tmtp.gregecore.machine.multiblock.kadath.research.UmbralConstructor;
+import net.cu5tmtp.gregecore.machine.multiblock.kadath.solar.SolarGasCollector;
+import net.cu5tmtp.gregecore.machine.multiblock.kadath.solar.SolarDrill;
+import net.cu5tmtp.gregecore.machine.multiblock.kadath.solar.SolarExtractor;
+import net.cu5tmtp.gregecore.machine.part.solar.CoronalExhaustHatchPartMachine;
+import net.cu5tmtp.gregecore.machine.part.solar.BorePortPartMachine;
+import net.cu5tmtp.gregecore.machine.part.research.CalibrationBusPartMachine;
+import net.cu5tmtp.gregecore.machine.part.research.ResearchLinkPortPartMachine;
+import net.cu5tmtp.gregecore.core.GregECore;
+import net.cu5tmtp.gregecore.item.ModItems;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.ItemStack;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.RegistryObject;
+
+public class ModCreativeModTabs {
+    public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS =
+            DeferredRegister.create(Registries.CREATIVE_MODE_TAB, GregECore.MOD_ID);
+
+    public static final RegistryObject<CreativeModeTab> GREGE_TAB = CREATIVE_MODE_TABS.register("gregecoretab",
+            () -> CreativeModeTab.builder().icon(() -> new ItemStack(ModBlocks.LINEARACCELERATOR.get()))
+                    .title(Component.literal("Greg-E-core"))
+                    .displayItems((pParameters, pOutput) -> {
+                        //Multiblocks
+                        pOutput.accept(AcceleratedEBF.ACCELERATEDEBF.getItem());
+                        pOutput.accept(GiantAcceleratedEBF.GIANTACCELERATEDEBF.getItem());
+                        pOutput.accept(EnhancedFusionReactor.ENHANCED_FUSION_REACTOR.getItem());
+                        pOutput.accept(EnhancedBlastChiller.ENHANCEDBLASTCHILLER.getItem());
+                        pOutput.accept(BigFreezer.BIGFREEZER.getItem());
+                        pOutput.accept(StarMaykr.STAR_MAYKR.getItem());
+                        pOutput.accept(RealityFractureEngine.REALITYFRACTUREENGINE.getItem());
+                        pOutput.accept(AscencionAltar.ASCENCION_ALTAR.getItem());
+                        pOutput.accept(GiantChemicalReactor.GIANTCHR.getItem());
+                        pOutput.accept(BigChemicalReactor.BIGCHR.getItem());
+                        pOutput.accept(DysonSwarmLauncher.DYSON_SWARM_LAUNCHER.getItem());
+                        pOutput.accept(DysonSwarmEnergyCollector.DYSON_SWARM_LAUNCHER.getItem());
+                        pOutput.accept(LearningAcceleratedEBF.LEARNING_ACC_EBF.getItem());
+                        pOutput.accept(DeepSpaceExplorer.DEEPSPACEEXPLORER.getItem());
+                        pOutput.accept(FornaxUniversi.FORNAX_UNIVERSI.getItem());
+                        pOutput.accept(FissionReactor.FISSIONREACTOR.getItem());
+                        pOutput.accept(SpecializedAssemblyLine.SPECIALIZED_ASSEMBLY_LINE.getItem());
+                        pOutput.accept(AntiMassSpectrometer.ANTIMASSSPECTROMETER.getItem());
+                        pOutput.accept(GiantAlloyBlastSmelter.GIANT_ABS.getItem());
+                        pOutput.accept(SpaceElevator.SPACE_ELEVATOR.getItem());
+                        pOutput.accept(InfusionAltar.INFUSION_ALTAR.getItem());
+                        pOutput.accept(AutomaticAssemblyLine.AUTASSEMBLYLINE.getItem());
+                        pOutput.accept(PressureChamber.PRESSURECHAMBER.getItem());
+                        pOutput.accept(SubatomicAntimatterSyntheticator.SASYNTH.getItem());
+                        pOutput.accept(NetherDrillRig.NETHERDRILLRIG.getItem());
+                        pOutput.accept(BloodCathedral.BLODDCATHEDRAL.getItem());
+                        pOutput.accept(GenesisCrucible.GENESISCRUCIBLE.getItem());
+                        pOutput.accept(QuantumSynergizer.QUANTUMSYNERGIZER.getItem());
+                        pOutput.accept(GenesisCrucibleCases.GENESISCRUCIBLECASE1.getItem());
+                        pOutput.accept(GenesisCrucibleCases.GENESISCRUCIBLECASE2.getItem());
+                        pOutput.accept(GenesisCrucibleCases.GENESISCRUCIBLECASE3.getItem());
+                        pOutput.accept(GenesisCrucibleCases.GENESISCRUCIBLECASE4.getItem());
+                        pOutput.accept(AssemblyHall.ASSEMBLYHALL.getItem());
+                        pOutput.accept(PrecisionFabricationArray.PFARRAY.getItem());
+                        pOutput.accept(IncompleteWorldEaterTamer.INCOMPLETE_WORLD_EATER_TAMER.getItem());
+                        pOutput.accept(ConvergenceMatrix.CONVERGENCEMATRIX.getItem());
+                        for (MachineDefinition box : UHVMultiRegistry.ALL_MACHINES) {
+                            pOutput.accept(box.getItem());
+                        }
+                        pOutput.accept(ResearchBase.KADATH_RESEARCH_BASE.getItem());
+                        pOutput.accept(UmbralConstructor.UMBRAL_CONSTRUCTOR.getItem());
+                        pOutput.accept(ArsFulguris.ARS_FULGURIS.getItem());
+                        pOutput.accept(ResearchSupercomputer.RESEARCH_SUPERCOMPUTER.getItem());
+                        pOutput.accept(ContainmentLaboratory.CONTAINMENT_LABORATORY.getItem());
+                        pOutput.accept(SolarGasCollector.SOLAR_GAS_COLLECTOR.getItem());
+                        pOutput.accept(SolarDrill.SOLAR_DRILL.getItem());
+                        pOutput.accept(SolarExtractor.SOLAR_EXTRACTOR.getItem());
+                        pOutput.accept(DreamersCrucible.DREAMERS_CRUCIBLE.getItem());
+                        pOutput.accept(Nidavellir.NIDAVELLIR.getItem());
+                        pOutput.accept(ColliderLauncher.COLLIDER_LAUNCHER.getItem());
+
+                        //Parts
+                        pOutput.accept(IntentionHatchPartMachine.SAFETY.getItem());
+                        pOutput.accept(IntentionHatchPartMachine.BRAVERY.getItem());
+                        if (com.gregtechceu.gtceu.GTCEu.Mods.isAE2Loaded()) pOutput.accept(MEDemandHatchPartMachine.HATCH.getItem());
+                        if (com.gregtechceu.gtceu.GTCEu.Mods.isAE2Loaded()) pOutput.accept(CreativeDemandPatternProviderMachine.PROVIDER.getItem());
+                        pOutput.accept(StarFeederPartMachine.STAR_FEEDER_MACHINE.getItem());
+                        pOutput.accept(DroneAccessHatchPartMachine.DRONE_ACCESS_MACHINE.getItem());
+                        pOutput.accept(ParallelBoosterPartMachine.PARALLEL_BOOSTER_MACHINE.getItem());
+                        pOutput.accept(RepairPartsInputPartMachine.REPAIR_PART_INPUT_MACHINE.getItem());
+                        pOutput.accept(AdvancedParallelBoosterPartMachine.ADVANCED_PARALLEL_BOOSTER_MACHINE.getItem());
+                        pOutput.accept(CoolantInputPartMachine.COOLANT_INPUT_MACHINE.getItem());
+                        pOutput.accept(CoolantOutputPartMachine.COOLANT_OUTPUT_MACHINE.getItem());
+                        pOutput.accept(ThreadT1PartMachine.THREADING_1_MACHINE.getItem());
+                        pOutput.accept(ThreadT1OverclockPartMachine.THREADING_1_O_MACHINE.getItem());
+                        pOutput.accept(ThreadT2PartMachine.THREADING_2_MACHINE.getItem());
+                        pOutput.accept(ThreadT3PartMachine.THREADING_3_MACHINE.getItem());
+                        pOutput.accept(TerraInputPartMachine.TERRA_INPUT_MACHINE.getItem());
+                        pOutput.accept(AerInputPartMachine.AER_INPUT_MACHINE.getItem());
+                        pOutput.accept(AquaInputPartMachine.AQUA_INPUT_MACHINE.getItem());
+                        pOutput.accept(IgnisInputPartMachine.IGNIS_INPUT_MACHINE.getItem());
+                        pOutput.accept(PerditioInputPartMachine.PERDITIO_INPUT_MACHINE.getItem());
+                        pOutput.accept(OrdoInputPartMachine.ORDO_INPUT_MACHINE.getItem());
+                        pOutput.accept(BacteriaInputPartMachine.BACTERIAL_INPUT_MACHINE.getItem());
+                        pOutput.accept(AdvancedCoolantInputPartMachine.ADVANCED_COOLANT_INPUT_MACHINE.getItem());
+                        pOutput.accept(AdvancedHeaterInputPartMachine.ADVANCED_HEATER_INPUT_MACHINE.getItem());
+                        pOutput.accept(AscencionPartMachine.ASCENCION_PART_MACHINE.getItem());
+                        pOutput.accept(RealityFractureEnginePartMachine.REALITY_FRACTURE_PART_MACHINE.getItem());
+                        pOutput.accept(PedestalPartMachine.PEDESTAL_INF_MACHINE.getItem());
+                        pOutput.accept(PressurePartMachine.PRESSURE_INPUT_MACHINE.getItem());
+                        pOutput.accept(DimensionalRelicsPartMachine.DIMENSIONAL_RELICS_MACHINE.getItem());
+                        pOutput.accept(DysonSwarmEnergyOutputPartMachine.DYSON_SWARM_EN_OUTPUT_MACHINE.getItem());
+                        pOutput.accept(DysonSwarmEuclidEnergyOutputPartMachine.DYSON_SWARM_EN_OUTPUT_EUCLID_MACHINE.getItem());
+                        pOutput.accept(EpicParallelControlHatch.EPIC_PARALLEL_HATCH.getItem());
+                        pOutput.accept(BloodStoragePartMachine.BLOOD_STORAGE_MACHINE.getItem());
+                        for (MachineDefinition hatch : WirelessEnergyHatchPartMachine.getAllDefinitions()) {
+                            pOutput.accept(hatch.getItem());
+                        }
+                        for (MachineDefinition hatch : WirelessSubstationInputHatchPartMachine.getAllSubstationDefinitions()) {
+                            pOutput.accept(hatch.getItem());
+                        }
+                        pOutput.accept(CalibrationBusPartMachine.CALIBRATION_BUS_MACHINE.getItem());
+                        pOutput.accept(ResearchLinkPortPartMachine.RESEARCH_LINK_PORT.getItem());
+                        pOutput.accept(BorePortPartMachine.BORE_PORT.getItem());
+                        pOutput.accept(CoronalExhaustHatchPartMachine.CORONAL_EXHAUST_HATCH.getItem());
+
+                        //Items
+                        pOutput.accept(ModItems.ENERGY_BACTERIA.get());
+                        pOutput.accept(ModItems.SPEED_BACTERIA.get());
+                        pOutput.accept(ModItems.PARALLEL_BACTERIA.get());
+                        pOutput.accept(ModItems.ULTIMATE_BACTERIA.get());
+                        pOutput.accept(ModItems.SOLAR_ACTIVATOR.get());
+                        pOutput.accept(ModItems.SOLAR_SAIL.get());
+                        pOutput.accept(ModItems.QUANTUM_ACCELERATOR.get());
+                        pOutput.accept(ModItems.ROCKET_CONE.get());
+                        pOutput.accept(ModItems.SERVER_RACK.get());
+                        pOutput.accept(ModItems.BRASS_PELLET.get());
+                        pOutput.accept(ModItems.AMERICIUM_PELLET.get());
+                        pOutput.accept(ModItems.NEUTRONIUM_PELLET.get());
+                        pOutput.accept(ModItems.TOME1.get());
+                        pOutput.accept(ModItems.TOME2.get());
+                        pOutput.accept(ModItems.TOME3.get());
+                        pOutput.accept(ModItems.TOME4.get());
+                        pOutput.accept(ModItems.TOME5.get());
+                        pOutput.accept(ModItems.REDEYE.get());
+                        pOutput.accept(ModItems.GREENEYE.get());
+                        pOutput.accept(ModItems.PURPLEEYE.get());
+                        pOutput.accept(ModItems.UNSTABLE.get());
+                        pOutput.accept(ModItems.SPACESHIP1.get());
+                        pOutput.accept(ModItems.SPACESHIP2.get());
+                        pOutput.accept(ModItems.SPACESHIP3.get());
+                        pOutput.accept(ModItems.TINYBLOOD.get());
+                        pOutput.accept(ModItems.MEDIUMBLOOD.get());
+                        pOutput.accept(ModItems.LARGEBLOOD.get());
+                        pOutput.accept(ModItems.CHRONO_STASIS_ANCHOR.get());
+                        pOutput.accept(ModItems.CALIBRATION_CARD.get());
+                        pOutput.accept(ModItems.SOLAR_SLAG.get());
+                        pOutput.accept(ModItems.CONVECTIVE_DRILL_HEAD.get());
+                        pOutput.accept(ModItems.RADIATIVE_DRILL_HEAD.get());
+                        pOutput.accept(ModItems.CORE_MATTER_DRILL_HEAD.get());
+                        pOutput.accept(ModItems.SOLAR_DRILL_CORE_1.get());
+                        pOutput.accept(ModItems.SOLAR_DRILL_CORE_2.get());
+                        pOutput.accept(ModItems.SOLAR_DRILL_CORE_3.get());
+                        pOutput.accept(ModItems.COOLING_PIPES_1.get());
+                        pOutput.accept(ModItems.COOLING_PIPES_2.get());
+                        pOutput.accept(ModItems.COOLING_PIPES_3.get());
+                        pOutput.accept(ModItems.CRUCIBLE_LINING_1.get());
+                        pOutput.accept(ModItems.CRUCIBLE_LINING_2.get());
+                        pOutput.accept(ModItems.CRUCIBLE_LINING_3.get());
+                        pOutput.accept(ModItems.DREAM_DROSS.get());
+
+                        //Blocks
+                        ModBlocks.TAB_BLOCKS.forEach(block -> pOutput.accept(block.get()));
+                        pOutput.accept(GreggyBlocks.WORLD_EATER_TAMER_CASING);
+                        pOutput.accept(GreggyBlocks.WORLD_EATER_TAMER_CASING_PURPLE);
+                        pOutput.accept(GreggyBlocks.PTFE_ENGINE_INTAKE);
+                        pOutput.accept(GreggyBlocks.VIBRATION_ENGINE_INTAKE);
+                        pOutput.accept(GreggyBlocks.SHOCKPROOF_ENGINE);
+                        pOutput.accept(GreggyBlocks.ATOMIC_ENGINE_INTAKE);
+                        pOutput.accept(GreggyBlocks.SOLID_ENGINE_INTAKE);
+                        pOutput.accept(GreggyBlocks.ASSEMBLY_ENGINE_INTAKE);
+                        pOutput.accept(GreggyBlocks.COMPUTER_ENGINE_INTAKE);
+                        pOutput.accept(GreggyBlocks.PTFE_FIREBOX);
+                        for (var casing : GreggyBlocks.CTM_CASINGS) {
+                            pOutput.accept(casing.get().asItem());
+                        }
+                        for (var layer : GreggyBlocks.SUN_LAYERS) {
+                            pOutput.accept(layer.get().asItem());
+                        }
+                        ColliderBlocks.PIPES.forEach(pOutput::accept);
+                        pOutput.accept(ModBlocks.SOLAR_BORE_PIPE.get());
+                    })
+                    .build());
+
+    public static void register(IEventBus eventBus) {
+        CREATIVE_MODE_TABS.register(eventBus);
+    }
+}
