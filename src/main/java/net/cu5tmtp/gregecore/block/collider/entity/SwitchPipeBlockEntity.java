@@ -5,7 +5,7 @@ import com.gregtechceu.gtceu.api.gui.widget.IntInputWidget;
 import com.lowdragmc.lowdraglib.gui.modular.IUIHolder;
 import com.lowdragmc.lowdraglib.gui.modular.ModularUI;
 import com.lowdragmc.lowdraglib.gui.widget.LabelWidget;
-import net.cu5tmtp.gregecore.common.collider.ColliderCurve;
+import net.cu5tmtp.gregecore.machine.multiblock.kadath.collider.track.ColliderCurve;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.Mth;

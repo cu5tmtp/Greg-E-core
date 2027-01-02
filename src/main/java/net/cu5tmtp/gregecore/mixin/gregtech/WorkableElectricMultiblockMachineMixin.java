@@ -1,7 +1,7 @@
 package net.cu5tmtp.gregecore.mixin.gregtech;
 
 import com.gregtechceu.gtceu.api.machine.multiblock.WorkableElectricMultiblockMachine;
-import net.cu5tmtp.gregecore.common.structure.StructureErrorText;
+import net.cu5tmtp.gregecore.machine.structure.StructureErrorText;
 import net.minecraft.network.chat.Component;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;

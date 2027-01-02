@@ -10,8 +10,8 @@ import com.gregtechceu.gtceu.api.machine.multiblock.PartAbility;
 import com.gregtechceu.gtceu.api.machine.property.GTMachineModelProperties;
 import com.gregtechceu.gtceu.common.data.machines.GTAEMachines;
 import com.gregtechceu.gtceu.integration.ae2.machine.MEStockingBusPartMachine;
-import net.cu5tmtp.gregecore.core.GregECore;
-import net.cu5tmtp.gregecore.item.GreggyItems;
+import net.cu5tmtp.gregecore.GregECore;
+import net.cu5tmtp.gregecore.registry.GreggyItems;
 import net.minecraft.data.recipes.FinishedRecipe;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.ShapelessRecipeBuilder;
@@ -62,7 +62,7 @@ import net.minecraft.world.item.ItemStack;
 
 import net.minecraft.world.phys.BlockHitResult;
 
-import static net.cu5tmtp.gregecore.core.GregECore.REGISTRATE;
+import static net.cu5tmtp.gregecore.GregECore.REGISTRATE;
 
 /** Loaded only behind the AE2 availability guard. */
 public class MEDemandHatchPartMachine extends MEStockingBusPartMachine {

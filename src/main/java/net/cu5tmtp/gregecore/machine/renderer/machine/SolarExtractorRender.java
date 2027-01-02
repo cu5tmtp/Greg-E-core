@@ -8,7 +8,7 @@ import com.mojang.serialization.Codec;
 import net.cu5tmtp.gregecore.machine.multiblock.kadath.solar.SolarExtractor;
 import net.cu5tmtp.gregecore.machine.renderer.common.Axes;
 import net.cu5tmtp.gregecore.machine.renderer.common.LocalRender;
-import net.cu5tmtp.gregecore.core.GregECore;
+import net.cu5tmtp.gregecore.GregECore;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;

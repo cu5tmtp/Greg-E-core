@@ -23,7 +23,7 @@ import com.lowdragmc.lowdraglib.gui.widget.ComponentPanelWidget;
 import com.lowdragmc.lowdraglib.gui.widget.Widget;
 import com.lowdragmc.lowdraglib.gui.widget.WidgetGroup;
 import net.cu5tmtp.gregecore.recipe.logic.WorldEaterDemands;
-import net.cu5tmtp.gregecore.core.GregECore;
+import net.cu5tmtp.gregecore.GregECore;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -38,7 +38,7 @@ import java.util.EnumSet;
 import java.util.List;
 import java.util.function.Consumer;
 
-import static net.cu5tmtp.gregecore.core.GregECore.REGISTRATE;
+import static net.cu5tmtp.gregecore.GregECore.REGISTRATE;
 
 /** Creative-only test provider; loaded only behind the AE2 availability guard. */
 public class CreativeDemandPatternProviderMachine extends MEBusPartMachine implements ICraftingProvider {

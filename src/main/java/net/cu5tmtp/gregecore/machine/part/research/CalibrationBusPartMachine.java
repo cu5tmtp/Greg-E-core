@@ -15,7 +15,7 @@ import com.lowdragmc.lowdraglib.gui.widget.Widget;
 import com.lowdragmc.lowdraglib.gui.widget.WidgetGroup;
 import com.lowdragmc.lowdraglib.syncdata.annotation.Persisted;
 import com.lowdragmc.lowdraglib.syncdata.field.ManagedFieldHolder;
-import net.cu5tmtp.gregecore.core.GregECore;
+import net.cu5tmtp.gregecore.GregECore;
 import net.cu5tmtp.gregecore.item.CalibrationCardItem;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -28,7 +28,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import java.util.ArrayList;
 import java.util.List;
 
-import static net.cu5tmtp.gregecore.core.GregECore.REGISTRATE;
+import static net.cu5tmtp.gregecore.GregECore.REGISTRATE;
 
 public class CalibrationBusPartMachine extends TieredPartMachine implements IMachineLife {
 

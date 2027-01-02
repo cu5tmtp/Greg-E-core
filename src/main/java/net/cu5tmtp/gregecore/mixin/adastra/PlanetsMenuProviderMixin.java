@@ -2,7 +2,7 @@ package net.cu5tmtp.gregecore.mixin.adastra;
 
 import earth.terrarium.adastra.common.config.AdAstraConfig;
 import earth.terrarium.adastra.common.menus.base.PlanetsMenuProvider;
-import net.cu5tmtp.gregecore.common.sun.SunAccess;
+import net.cu5tmtp.gregecore.world.SunAccess;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
 import org.objectweb.asm.Opcodes;

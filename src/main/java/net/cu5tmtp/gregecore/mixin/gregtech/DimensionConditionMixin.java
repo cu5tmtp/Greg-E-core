@@ -3,7 +3,7 @@ package net.cu5tmtp.gregecore.mixin.gregtech;
 import com.gregtechceu.gtceu.api.machine.trait.RecipeLogic;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.common.recipe.condition.DimensionCondition;
-import net.cu5tmtp.gregecore.common.dimension.CheckForDim;
+import net.cu5tmtp.gregecore.world.CheckForDim;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.Level;
 import org.spongepowered.asm.mixin.Mixin;

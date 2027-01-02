@@ -12,7 +12,7 @@ import com.lowdragmc.lowdraglib.gui.widget.WidgetGroup;
 import net.cu5tmtp.gregecore.machine.multiblock.kadath.arsfulguris.ArsFulguris;
 import net.cu5tmtp.gregecore.machine.multiblock.kadath.arsfulguris.MasteryNode;
 import net.cu5tmtp.gregecore.machine.multiblock.kadath.arsfulguris.MasteryState;
-import net.cu5tmtp.gregecore.common.misc.MarkedPage;
+import net.cu5tmtp.gregecore.gui.MarkedPage;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Items;

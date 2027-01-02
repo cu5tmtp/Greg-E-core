@@ -8,7 +8,7 @@ import com.mojang.serialization.Codec;
 import net.cu5tmtp.gregecore.machine.multiblock.kadath.solar.SolarDrill;
 import net.cu5tmtp.gregecore.machine.renderer.common.LocalRender;
 import net.cu5tmtp.gregecore.machine.renderer.common.Shapes;
-import net.cu5tmtp.gregecore.item.ModItems;
+import net.cu5tmtp.gregecore.registry.ModItems;
 import net.cu5tmtp.gregecore.item.SolarDrillPartItem;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.LightTexture;

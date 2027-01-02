@@ -13,12 +13,12 @@ import com.gregtechceu.gtceu.api.transfer.item.CustomItemStackHandler;
 import com.lowdragmc.lowdraglib.syncdata.annotation.DescSynced;
 import com.lowdragmc.lowdraglib.syncdata.annotation.Persisted;
 import com.lowdragmc.lowdraglib.syncdata.field.ManagedFieldHolder;
-import net.cu5tmtp.gregecore.block.GreggyBlocks;
+import net.cu5tmtp.gregecore.registry.GreggyBlocks;
 import net.cu5tmtp.gregecore.client.TrialHold;
 import net.cu5tmtp.gregecore.machine.multiblock.kadath.nidavellir.gui.TrialPage;
 import net.cu5tmtp.gregecore.machine.renderer.registry.GregERenederRegistries;
-import net.cu5tmtp.gregecore.core.GregECore;
-import net.cu5tmtp.gregecore.common.recipe.GregERecipeTypes;
+import net.cu5tmtp.gregecore.GregECore;
+import net.cu5tmtp.gregecore.recipe.GregERecipeTypes;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -36,7 +36,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 import org.jetbrains.annotations.NotNull;
 
 import static com.gregtechceu.gtceu.common.data.models.GTMachineModels.createWorkableCasingMachineModel;
-import static net.cu5tmtp.gregecore.core.GregECore.REGISTRATE;
+import static net.cu5tmtp.gregecore.GregECore.REGISTRATE;
 
 public class Nidavellir extends WorkableElectricMultiblockMachine implements IInteractedMachine, IMachineLife {
 

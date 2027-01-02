@@ -8,13 +8,13 @@ import com.gregtechceu.gtceu.api.machine.multiblock.PartAbility;
 import com.gregtechceu.gtceu.api.pattern.FactoryBlockPattern;
 import com.gregtechceu.gtceu.api.pattern.Predicates;
 import com.gregtechceu.gtceu.common.data.GTBlocks;
-import net.cu5tmtp.gregecore.block.GreggyBlocks;
+import net.cu5tmtp.gregecore.registry.GreggyBlocks;
 import net.cu5tmtp.gregecore.machine.part.research.ResearchLinkPortPartMachine;
-import net.cu5tmtp.gregecore.common.recipe.GregERecipeTypes;
+import net.cu5tmtp.gregecore.recipe.GregERecipeTypes;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 
-import static net.cu5tmtp.gregecore.core.GregECore.REGISTRATE;
+import static net.cu5tmtp.gregecore.GregECore.REGISTRATE;
 
 public class ResearchSupercomputer extends ResearchSupportMachine {
 

@@ -13,7 +13,7 @@ import com.gregtechceu.gtceu.api.pattern.Predicates;
 import com.gregtechceu.gtceu.common.data.GCYMBlocks;
 import com.gregtechceu.gtceu.common.data.GTRecipeModifiers;
 import com.gregtechceu.gtceu.common.data.GTRecipeTypes;
-import net.cu5tmtp.gregecore.block.GreggyBlocks;
+import net.cu5tmtp.gregecore.registry.GreggyBlocks;
 import net.cu5tmtp.gregecore.machine.part.thread.ThreadT2PartMachine;
 import net.cu5tmtp.gregecore.recipe.logic.MultiThreadedRecipeLogic;
 import net.minecraft.ChatFormatting;
@@ -24,7 +24,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 import java.util.List;
 
 import static com.gregtechceu.gtceu.api.pattern.Predicates.blocks;
-import static net.cu5tmtp.gregecore.core.GregECore.REGISTRATE;
+import static net.cu5tmtp.gregecore.GregECore.REGISTRATE;
 
 public class AutomaticAssemblyLine extends WorkableElectricMultiblockMachine {
 

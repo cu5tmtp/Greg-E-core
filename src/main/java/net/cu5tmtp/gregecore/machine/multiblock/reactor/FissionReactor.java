@@ -16,11 +16,11 @@ import com.gregtechceu.gtceu.api.transfer.fluid.FluidHandlerList;
 import com.gregtechceu.gtceu.common.data.GTRecipeModifiers;
 import com.lowdragmc.lowdraglib.syncdata.annotation.Persisted;
 import com.lowdragmc.lowdraglib.syncdata.field.ManagedFieldHolder;
-import net.cu5tmtp.gregecore.block.ModBlocks;
+import net.cu5tmtp.gregecore.registry.ModBlocks;
 import net.cu5tmtp.gregecore.machine.part.coolant.CoolantInputPartMachine;
 import net.cu5tmtp.gregecore.machine.part.coolant.CoolantOutputPartMachine;
 import net.cu5tmtp.gregecore.machine.renderer.registry.GregERenederRegistries;
-import net.cu5tmtp.gregecore.common.recipe.GregERecipeTypes;
+import net.cu5tmtp.gregecore.recipe.GregERecipeTypes;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -39,7 +39,7 @@ import java.util.List;
 import static com.gregtechceu.gtceu.api.pattern.Predicates.blocks;
 import static com.gregtechceu.gtceu.common.data.GTBlocks.*;
 import static com.gregtechceu.gtceu.common.data.models.GTMachineModels.createWorkableCasingMachineModel;
-import static net.cu5tmtp.gregecore.core.GregECore.REGISTRATE;
+import static net.cu5tmtp.gregecore.GregECore.REGISTRATE;
 
 @SuppressWarnings("removal")
 public class FissionReactor extends WorkableElectricMultiblockMachine {

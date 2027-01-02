@@ -2,7 +2,7 @@ package net.cu5tmtp.gregecore.integration.jade.provider;
 
 import com.gregtechceu.gtceu.api.blockentity.MetaMachineBlockEntity;
 import com.gregtechceu.gtceu.api.machine.feature.multiblock.IMultiController;
-import net.cu5tmtp.gregecore.common.structure.StructureErrorText;
+import net.cu5tmtp.gregecore.machine.structure.StructureErrorText;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.StringTag;

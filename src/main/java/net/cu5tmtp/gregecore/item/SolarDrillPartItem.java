@@ -1,7 +1,7 @@
 package net.cu5tmtp.gregecore.item;
 
 import com.gregtechceu.gtceu.utils.FormattingUtil;
-import net.cu5tmtp.gregecore.core.GregECore;
+import net.cu5tmtp.gregecore.GregECore;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.inventory.AnvilMenu;

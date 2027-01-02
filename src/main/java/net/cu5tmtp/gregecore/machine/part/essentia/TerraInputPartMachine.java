@@ -9,13 +9,13 @@ import com.gregtechceu.gtceu.api.machine.MachineDefinition;
 import com.gregtechceu.gtceu.api.machine.multiblock.PartAbility;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.FluidHatchPartMachine;
 
-import net.cu5tmtp.gregecore.core.GregECore;
-import net.cu5tmtp.gregecore.item.GreggyItems;
+import net.cu5tmtp.gregecore.GregECore;
+import net.cu5tmtp.gregecore.registry.GreggyItems;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.material.Fluid;
 
-import static net.cu5tmtp.gregecore.core.GregECore.REGISTRATE;
+import static net.cu5tmtp.gregecore.GregECore.REGISTRATE;
 
 public class TerraInputPartMachine extends EssentiaInputPartMachine {
 

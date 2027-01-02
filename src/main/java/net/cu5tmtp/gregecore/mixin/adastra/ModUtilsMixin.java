@@ -2,7 +2,7 @@ package net.cu5tmtp.gregecore.mixin.adastra;
 
 import earth.terrarium.adastra.api.planets.Planet;
 import earth.terrarium.adastra.common.utils.ModUtils;
-import net.cu5tmtp.gregecore.common.sun.SunAccess;
+import net.cu5tmtp.gregecore.world.SunAccess;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import org.spongepowered.asm.mixin.Mixin;

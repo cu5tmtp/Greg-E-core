@@ -1,6 +1,6 @@
 package net.cu5tmtp.gregecore.block.collider;
 
-import net.cu5tmtp.gregecore.common.collider.ColliderLinks;
+import net.cu5tmtp.gregecore.machine.multiblock.kadath.collider.track.ColliderLinks;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;

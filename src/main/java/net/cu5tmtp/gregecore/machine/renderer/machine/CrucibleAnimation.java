@@ -5,7 +5,7 @@ import net.cu5tmtp.gregecore.machine.multiblock.kadath.crucible.DreamersCrucible
 import net.cu5tmtp.gregecore.machine.renderer.common.Axes;
 import net.cu5tmtp.gregecore.machine.renderer.common.BlockMesh;
 import net.cu5tmtp.gregecore.machine.renderer.common.GregERender;
-import net.cu5tmtp.gregecore.core.GregECore;
+import net.cu5tmtp.gregecore.GregECore;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;

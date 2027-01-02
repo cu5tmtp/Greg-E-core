@@ -14,8 +14,8 @@ import com.gregtechceu.gtceu.common.data.GTRecipeModifiers;
 import com.gregtechceu.gtceu.common.data.GTRecipeTypes;
 import net.cu5tmtp.gregecore.machine.part.thread.ThreadT1PartMachine;
 import net.cu5tmtp.gregecore.recipe.logic.MultiThreadedRecipeLogic;
-import net.cu5tmtp.gregecore.common.recipe.GregEModifiers;
-import net.cu5tmtp.gregecore.common.misc.GregEPredicates;
+import net.cu5tmtp.gregecore.recipe.GregEModifiers;
+import net.cu5tmtp.gregecore.machine.structure.GregEPredicates;
 import net.minecraft.network.chat.Component;
 import net.minecraft.ChatFormatting;
 import org.jetbrains.annotations.NotNull;
@@ -24,7 +24,7 @@ import java.util.List;
 
 import static com.gregtechceu.gtceu.api.pattern.Predicates.blocks;
 import static com.gregtechceu.gtceu.common.data.GTBlocks.CASING_INVAR_HEATPROOF;
-import static net.cu5tmtp.gregecore.core.GregECore.REGISTRATE;
+import static net.cu5tmtp.gregecore.GregECore.REGISTRATE;
 
 public class AcceleratedEBF extends WorkableElectricMultiblockMachine {
 

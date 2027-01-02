@@ -19,7 +19,7 @@ import com.lowdragmc.lowdraglib.syncdata.field.ManagedFieldHolder;
 import net.cu5tmtp.gregecore.machine.part.misc.PedestalPartMachine;
 import net.cu5tmtp.gregecore.machine.part.essentia.*;
 import net.cu5tmtp.gregecore.machine.renderer.registry.GregERenederRegistries;
-import net.cu5tmtp.gregecore.common.recipe.GregERecipeTypes;
+import net.cu5tmtp.gregecore.recipe.GregERecipeTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
@@ -34,7 +34,7 @@ import java.util.List;
 import static com.gregtechceu.gtceu.api.pattern.Predicates.blocks;
 import static com.gregtechceu.gtceu.common.data.models.GTMachineModels.createWorkableCasingMachineModel;
 import static java.util.Arrays.fill;
-import static net.cu5tmtp.gregecore.core.GregECore.REGISTRATE;
+import static net.cu5tmtp.gregecore.GregECore.REGISTRATE;
 
 public class InfusionAltar extends WorkableElectricMultiblockMachine {
 

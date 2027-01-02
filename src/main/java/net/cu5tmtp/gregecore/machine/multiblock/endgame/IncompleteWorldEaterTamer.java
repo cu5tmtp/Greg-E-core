@@ -30,21 +30,21 @@ import com.gregtechceu.gtceu.common.data.models.GTMachineModels;
 import com.gregtechceu.gtceu.client.model.machine.overlays.WorkableOverlays;
 import com.gregtechceu.gtceu.api.machine.property.GTMachineModelProperties;
 import com.gregtechceu.gtceu.api.recipe.modifier.ModifierFunction;
-import net.cu5tmtp.gregecore.block.GreggyBlocks;
+import net.cu5tmtp.gregecore.registry.GreggyBlocks;
 import net.cu5tmtp.gregecore.machine.part.endgame.IntentionHatchPartMachine;
 import net.cu5tmtp.gregecore.machine.part.endgame.MEDemandHatchPartMachine;
 import net.cu5tmtp.gregecore.machine.part.endgame.IntentionHatchPartMachine.Intention;
 import net.cu5tmtp.gregecore.machine.renderer.machine.WorldEaterPartRender;
-import net.cu5tmtp.gregecore.core.GregECore;
+import net.cu5tmtp.gregecore.GregECore;
 import net.cu5tmtp.gregecore.recipe.logic.WorldEaterTamerRecipeLogic;
-import net.cu5tmtp.gregecore.common.recipe.GregERecipeTypes;
+import net.cu5tmtp.gregecore.recipe.GregERecipeTypes;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.registries.ForgeRegistries;
 
-import static net.cu5tmtp.gregecore.core.GregECore.REGISTRATE;
+import static net.cu5tmtp.gregecore.GregECore.REGISTRATE;
 
 public class IncompleteWorldEaterTamer extends WorkableMultiblockMachine implements IFancyUIMachine, IDisplayUIMachine {
     private static final String CASING_TIER = "gregecore:world_eater_casing_tier";

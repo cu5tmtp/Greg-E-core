@@ -19,7 +19,7 @@ import com.gregtechceu.gtceu.api.recipe.ingredient.SizedIngredient;
 import com.lowdragmc.lowdraglib.syncdata.annotation.DescSynced;
 import com.lowdragmc.lowdraglib.syncdata.field.ManagedFieldHolder;
 import net.cu5tmtp.gregecore.machine.multiblock.endgame.IncompleteWorldEaterTamer;
-import net.cu5tmtp.gregecore.particle.ModParticles;
+import net.cu5tmtp.gregecore.registry.ModParticles;
 import net.cu5tmtp.gregecore.machine.part.endgame.IntentionHatchPartMachine;
 import net.cu5tmtp.gregecore.machine.part.endgame.IntentionHatchPartMachine.Intention;
 import net.minecraft.core.particles.ParticleTypes;
@@ -572,7 +572,7 @@ public class WorldEaterTamerRecipeLogic extends RecipeLogic {
     private void deliverReport() {
         if (!reportPending || isSuspend() || !machine.isRecipeLogicAvailable()) return;
         GTRecipe output = lastRecipe != null ? lastRecipe.copy() : controller.getRecipeType().recipeBuilder(
-                net.cu5tmtp.gregecore.core.GregECore.id("pending_survey"))
+                net.cu5tmtp.gregecore.GregECore.id("pending_survey"))
                 .duration(1).buildRawRecipe();
         output.outputs.clear();
         output.outputs.put(ItemRecipeCapability.CAP,

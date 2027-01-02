@@ -18,7 +18,7 @@ import com.gregtechceu.gtceu.common.data.GTRecipeTypes;
 import net.cu5tmtp.gregecore.machine.part.misc.BacteriaInputPartMachine;
 import net.cu5tmtp.gregecore.machine.part.thread.ThreadT2PartMachine;
 import net.cu5tmtp.gregecore.recipe.logic.MultiThreadedRecipeLogic;
-import net.cu5tmtp.gregecore.common.recipe.GregEModifiers;
+import net.cu5tmtp.gregecore.recipe.GregEModifiers;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -33,8 +33,8 @@ import java.util.List;
 
 import static com.gregtechceu.gtceu.api.pattern.Predicates.blocks;
 import static com.gregtechceu.gtceu.common.data.GTBlocks.*;
-import static net.cu5tmtp.gregecore.core.GregECore.REGISTRATE;
-import static net.cu5tmtp.gregecore.item.ModItems.*;
+import static net.cu5tmtp.gregecore.GregECore.REGISTRATE;
+import static net.cu5tmtp.gregecore.registry.ModItems.*;
 
 public class GiantChemicalReactor extends WorkableElectricMultiblockMachine {
     public GiantChemicalReactor(IMachineBlockEntity holder, Object... args) {

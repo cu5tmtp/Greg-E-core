@@ -1,7 +1,7 @@
 package net.cu5tmtp.gregecore.client.collider;
 
 import net.cu5tmtp.gregecore.client.collider.impact.Impact;
-import net.cu5tmtp.gregecore.core.GregECore;
+import net.cu5tmtp.gregecore.GregECore;
 import net.cu5tmtp.gregecore.network.ProjectilePacket;
 import net.cu5tmtp.gregecore.network.SwitchesPacket;
 import net.minecraft.Util;

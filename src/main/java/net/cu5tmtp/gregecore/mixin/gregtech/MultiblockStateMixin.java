@@ -1,8 +1,8 @@
 package net.cu5tmtp.gregecore.mixin.gregtech;
 
 import com.gregtechceu.gtceu.api.pattern.MultiblockState;
-import net.cu5tmtp.gregecore.common.structure.IStructureDiagnostics;
-import net.cu5tmtp.gregecore.common.structure.StructureMismatch;
+import net.cu5tmtp.gregecore.machine.structure.IStructureDiagnostics;
+import net.cu5tmtp.gregecore.machine.structure.StructureMismatch;
 import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;

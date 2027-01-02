@@ -15,18 +15,17 @@ import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.lowdragmc.lowdraglib.syncdata.annotation.DescSynced;
 import com.lowdragmc.lowdraglib.syncdata.annotation.Persisted;
 import com.lowdragmc.lowdraglib.syncdata.field.ManagedFieldHolder;
-import net.cu5tmtp.gregecore.block.GreggyBlocks;
+import net.cu5tmtp.gregecore.registry.GreggyBlocks;
 import net.cu5tmtp.gregecore.block.collider.ColliderBlocks;
 import net.cu5tmtp.gregecore.machine.multiblock.kadath.collider.gui.TrackBuilderPage;
-import net.cu5tmtp.gregecore.core.GregECore;
-import net.cu5tmtp.gregecore.common.collider.ColliderLinks;
-import net.cu5tmtp.gregecore.common.collider.ColliderPipes;
-import net.cu5tmtp.gregecore.common.collider.ColliderRecipe;
-import net.cu5tmtp.gregecore.common.collider.ColliderTrack;
-import net.cu5tmtp.gregecore.common.collider.builder.RingSettings;
-import net.cu5tmtp.gregecore.common.collider.builder.TrackPlan;
-import net.cu5tmtp.gregecore.common.collider.builder.TrackSettings;
-import net.cu5tmtp.gregecore.common.recipe.GregERecipeTypes;
+import net.cu5tmtp.gregecore.GregECore;
+import net.cu5tmtp.gregecore.machine.multiblock.kadath.collider.track.ColliderLinks;
+import net.cu5tmtp.gregecore.machine.multiblock.kadath.collider.track.ColliderPipes;
+import net.cu5tmtp.gregecore.machine.multiblock.kadath.collider.track.ColliderTrack;
+import net.cu5tmtp.gregecore.machine.multiblock.kadath.collider.builder.RingSettings;
+import net.cu5tmtp.gregecore.machine.multiblock.kadath.collider.builder.TrackPlan;
+import net.cu5tmtp.gregecore.machine.multiblock.kadath.collider.builder.TrackSettings;
+import net.cu5tmtp.gregecore.recipe.GregERecipeTypes;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -40,7 +39,7 @@ import java.util.Locale;
 import java.util.function.UnaryOperator;
 
 import static com.gregtechceu.gtceu.common.data.models.GTMachineModels.createWorkableCasingMachineModel;
-import static net.cu5tmtp.gregecore.core.GregECore.REGISTRATE;
+import static net.cu5tmtp.gregecore.GregECore.REGISTRATE;
 
 public class ColliderLauncher extends WorkableElectricMultiblockMachine {
 

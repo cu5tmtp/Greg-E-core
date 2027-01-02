@@ -21,9 +21,9 @@ import net.cu5tmtp.gregecore.recipe.logic.MultiThreadedRecipeLogic;
 import net.cu5tmtp.gregecore.machine.part.parallel.AdvancedParallelBoosterPartMachine;
 import net.cu5tmtp.gregecore.machine.part.coolant.CoolantInputPartMachine;
 import net.cu5tmtp.gregecore.machine.part.parallel.ParallelBoosterPartMachine;
-import net.cu5tmtp.gregecore.common.recipe.GregEModifiers;
-import net.cu5tmtp.gregecore.common.misc.GregEPredicates;
-import net.cu5tmtp.gregecore.item.GreggyItems;
+import net.cu5tmtp.gregecore.recipe.GregEModifiers;
+import net.cu5tmtp.gregecore.machine.structure.GregEPredicates;
+import net.cu5tmtp.gregecore.registry.GreggyItems;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -39,7 +39,7 @@ import java.util.List;
 
 import static com.gregtechceu.gtceu.api.pattern.Predicates.blocks;
 import static com.gregtechceu.gtceu.common.data.GTBlocks.*;
-import static net.cu5tmtp.gregecore.core.GregECore.REGISTRATE;
+import static net.cu5tmtp.gregecore.GregECore.REGISTRATE;
 
 public class GiantAcceleratedEBF extends WorkableElectricMultiblockMachine {
 

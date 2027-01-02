@@ -3,7 +3,7 @@ package net.cu5tmtp.gregecore.mixin.gregtech;
 import com.gregtechceu.gtceu.api.pattern.BlockPattern;
 import com.gregtechceu.gtceu.api.pattern.MultiblockState;
 import com.gregtechceu.gtceu.api.pattern.TraceabilityPredicate;
-import net.cu5tmtp.gregecore.common.structure.IStructureDiagnostics;
+import net.cu5tmtp.gregecore.machine.structure.IStructureDiagnostics;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import org.spongepowered.asm.mixin.Mixin;

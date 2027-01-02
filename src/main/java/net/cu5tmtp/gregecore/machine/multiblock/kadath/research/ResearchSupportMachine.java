@@ -6,9 +6,8 @@ import com.gregtechceu.gtceu.api.machine.multiblock.WorkableElectricMultiblockMa
 import com.lowdragmc.lowdraglib.syncdata.annotation.DescSynced;
 import com.lowdragmc.lowdraglib.syncdata.annotation.Persisted;
 import com.lowdragmc.lowdraglib.syncdata.field.ManagedFieldHolder;
-import net.cu5tmtp.gregecore.common.research.ResearchNetwork;
-import net.cu5tmtp.gregecore.common.misc.FluidInputs;
-import net.cu5tmtp.gregecore.item.GreggyItems;
+import net.cu5tmtp.gregecore.util.FluidInputs;
+import net.cu5tmtp.gregecore.registry.GreggyItems;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraftforge.fluids.capability.IFluidHandler;

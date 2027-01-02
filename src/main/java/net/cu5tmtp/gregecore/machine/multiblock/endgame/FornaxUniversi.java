@@ -18,8 +18,8 @@ import com.gregtechceu.gtceu.common.data.GCYMBlocks;
 import com.gregtechceu.gtceu.common.data.GTBlocks;
 import net.cu5tmtp.gregecore.machine.part.endgame.RepairPartsInputPartMachine;
 import net.cu5tmtp.gregecore.machine.renderer.registry.GregERenederRegistries;
-import net.cu5tmtp.gregecore.common.recipe.GregERecipeTypes;
-import net.cu5tmtp.gregecore.item.ModItems;
+import net.cu5tmtp.gregecore.recipe.GregERecipeTypes;
+import net.cu5tmtp.gregecore.registry.ModItems;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -38,7 +38,7 @@ import java.util.Random;
 
 import static com.gregtechceu.gtceu.api.pattern.Predicates.blocks;
 import static com.gregtechceu.gtceu.common.data.models.GTMachineModels.createWorkableCasingMachineModel;
-import static net.cu5tmtp.gregecore.core.GregECore.REGISTRATE;
+import static net.cu5tmtp.gregecore.GregECore.REGISTRATE;
 
 public class FornaxUniversi extends WorkableElectricMultiblockMachine implements IRedstoneSignalMachine {
 

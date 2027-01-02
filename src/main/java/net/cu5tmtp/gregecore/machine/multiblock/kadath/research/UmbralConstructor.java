@@ -17,13 +17,12 @@ import com.gregtechceu.gtceu.data.recipe.builder.GTRecipeBuilder;
 import com.lowdragmc.lowdraglib.syncdata.annotation.DescSynced;
 import com.lowdragmc.lowdraglib.syncdata.annotation.Persisted;
 import com.lowdragmc.lowdraglib.syncdata.field.ManagedFieldHolder;
-import net.cu5tmtp.gregecore.block.GreggyBlocks;
+import net.cu5tmtp.gregecore.registry.GreggyBlocks;
 import net.cu5tmtp.gregecore.machine.renderer.registry.GregERenederRegistries;
 import net.cu5tmtp.gregecore.machine.part.research.CalibrationBusPartMachine;
-import net.cu5tmtp.gregecore.common.recipe.GregERecipeTypes;
-import net.cu5tmtp.gregecore.common.research.ResearchMaterials;
+import net.cu5tmtp.gregecore.recipe.GregERecipeTypes;
 import net.cu5tmtp.gregecore.item.CalibrationCardItem;
-import net.cu5tmtp.gregecore.common.misc.RawRecipes;
+import net.cu5tmtp.gregecore.util.RawRecipes;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -39,7 +38,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import static com.gregtechceu.gtceu.common.data.models.GTMachineModels.createWorkableCasingMachineModel;
-import static net.cu5tmtp.gregecore.core.GregECore.REGISTRATE;
+import static net.cu5tmtp.gregecore.GregECore.REGISTRATE;
 
 public class UmbralConstructor extends WorkableElectricMultiblockMachine {
 

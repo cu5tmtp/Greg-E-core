@@ -3,7 +3,7 @@ package net.cu5tmtp.gregecore.machine.multiblock.kadath.nidavellir;
 import com.gregtechceu.gtceu.api.pattern.FactoryBlockPattern;
 import com.gregtechceu.gtceu.common.data.GCYMBlocks;
 import com.gregtechceu.gtceu.common.data.GTBlocks;
-import net.cu5tmtp.gregecore.block.GreggyBlocks;
+import net.cu5tmtp.gregecore.registry.GreggyBlocks;
 import net.minecraft.world.level.block.Block;
 
 import java.util.ArrayList;

@@ -1,7 +1,7 @@
 package net.cu5tmtp.gregecore.machine.multiblock.kadath.nidavellir;
 
 import com.gregtechceu.gtceu.api.machine.TickableSubscription;
-import net.cu5tmtp.gregecore.core.GregECore;
+import net.cu5tmtp.gregecore.GregECore;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;

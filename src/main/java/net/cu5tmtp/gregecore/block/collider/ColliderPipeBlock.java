@@ -1,7 +1,7 @@
 package net.cu5tmtp.gregecore.block.collider;
 
-import net.cu5tmtp.gregecore.common.collider.ColliderLinks;
-import net.cu5tmtp.gregecore.common.collider.ColliderPipes;
+import net.cu5tmtp.gregecore.machine.multiblock.kadath.collider.track.ColliderLinks;
+import net.cu5tmtp.gregecore.machine.multiblock.kadath.collider.track.ColliderPipes;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;

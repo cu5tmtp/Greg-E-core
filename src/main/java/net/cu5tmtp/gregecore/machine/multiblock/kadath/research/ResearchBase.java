@@ -28,14 +28,12 @@ import com.lowdragmc.lowdraglib.gui.widget.WidgetGroup;
 import com.lowdragmc.lowdraglib.syncdata.annotation.Persisted;
 import com.lowdragmc.lowdraglib.syncdata.field.ManagedFieldHolder;
 import com.lowdragmc.lowdraglib.utils.BlockInfo;
-import net.cu5tmtp.gregecore.block.GreggyBlocks;
+import net.cu5tmtp.gregecore.registry.GreggyBlocks;
 import net.cu5tmtp.gregecore.machine.hpca.GregEHPCAInit;
 import net.cu5tmtp.gregecore.machine.multiblock.kadath.research.gui.ResearchNetworkPage;
-import net.cu5tmtp.gregecore.common.recipe.GregERecipeTypes;
+import net.cu5tmtp.gregecore.recipe.GregERecipeTypes;
 import net.cu5tmtp.gregecore.machine.part.research.ResearchLinkPortPartMachine;
-import net.cu5tmtp.gregecore.common.research.ResearchMaterials;
-import net.cu5tmtp.gregecore.common.research.ResearchNetwork;
-import net.cu5tmtp.gregecore.common.structure.StructureErrorText;
+import net.cu5tmtp.gregecore.machine.structure.StructureErrorText;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -52,7 +50,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-import static net.cu5tmtp.gregecore.core.GregECore.REGISTRATE;
+import static net.cu5tmtp.gregecore.GregECore.REGISTRATE;
 
 public class ResearchBase extends WorkableElectricMultiblockMachine implements IMachineLife {
 

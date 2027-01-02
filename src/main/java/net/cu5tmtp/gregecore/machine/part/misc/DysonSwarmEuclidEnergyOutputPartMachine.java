@@ -11,7 +11,7 @@ import com.gregtechceu.gtceu.common.machine.multiblock.part.EnergyHatchPartMachi
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 
-import static net.cu5tmtp.gregecore.core.GregECore.REGISTRATE;
+import static net.cu5tmtp.gregecore.GregECore.REGISTRATE;
 
 public class DysonSwarmEuclidEnergyOutputPartMachine extends EnergyHatchPartMachine {
 

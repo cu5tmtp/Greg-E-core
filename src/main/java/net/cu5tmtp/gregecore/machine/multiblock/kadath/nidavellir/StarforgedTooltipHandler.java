@@ -1,6 +1,6 @@
 package net.cu5tmtp.gregecore.machine.multiblock.kadath.nidavellir;
 
-import net.cu5tmtp.gregecore.core.GregECore;
+import net.cu5tmtp.gregecore.GregECore;
 import net.minecraft.network.chat.Component;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;

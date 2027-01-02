@@ -20,7 +20,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 
 import static com.gregtechceu.gtceu.api.pattern.Predicates.blocks;
 import static com.gregtechceu.gtceu.common.data.GTBlocks.*;
-import static net.cu5tmtp.gregecore.core.GregECore.REGISTRATE;
+import static net.cu5tmtp.gregecore.GregECore.REGISTRATE;
 
 public class BigChemicalReactor extends WorkableElectricMultiblockMachine {
     public BigChemicalReactor(IMachineBlockEntity holder, Object... args) {

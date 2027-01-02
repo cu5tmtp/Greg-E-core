@@ -1,6 +1,6 @@
 package net.cu5tmtp.gregecore.network;
 
-import net.cu5tmtp.gregecore.core.GregECore;
+import net.cu5tmtp.gregecore.GregECore;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraftforge.network.NetworkDirection;

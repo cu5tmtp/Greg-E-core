@@ -19,7 +19,7 @@ import com.lowdragmc.lowdraglib.gui.widget.WidgetGroup;
 import net.cu5tmtp.gregecore.machine.multiblock.kadath.nidavellir.InfinityArmor;
 import net.cu5tmtp.gregecore.machine.multiblock.kadath.nidavellir.InfinityTrial;
 import net.cu5tmtp.gregecore.machine.multiblock.kadath.nidavellir.Nidavellir;
-import net.cu5tmtp.gregecore.common.misc.MarkedPage;
+import net.cu5tmtp.gregecore.gui.MarkedPage;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;

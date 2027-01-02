@@ -1,6 +1,6 @@
 package net.cu5tmtp.gregecore.item;
 
-import net.cu5tmtp.gregecore.common.sun.SunAccess;
+import net.cu5tmtp.gregecore.world.SunAccess;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
