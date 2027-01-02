@@ -2,8 +2,8 @@ package net.cu5tmtp.gregecore.client;
 
 import com.mojang.logging.LogUtils;
 import net.cu5tmtp.gregecore.machine.multiblock.kadath.nidavellir.Nidavellir;
-import net.cu5tmtp.gregecore.machine.renderer.common.Axes;
-import net.cu5tmtp.gregecore.machine.renderer.common.RenderMath;
+import net.cu5tmtp.gregecore.client.renderer.common.Axes;
+import net.cu5tmtp.gregecore.client.renderer.common.RenderMath;
 import net.cu5tmtp.gregecore.GregECore;
 import net.minecraft.client.Camera;
 import net.minecraft.client.CameraType;

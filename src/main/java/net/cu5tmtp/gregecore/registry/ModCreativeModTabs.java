@@ -1,6 +1,7 @@
 package net.cu5tmtp.gregecore.registry;
 
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
+import net.cu5tmtp.gregecore.machine.multiblock.endgame.worldeater.IncompleteWorldEaterTamer;
 import net.cu5tmtp.gregecore.machine.multiblock.kadath.crucible.DreamersCrucible;
 import net.cu5tmtp.gregecore.machine.multiblock.kadath.collider.ColliderLauncher;
 import net.cu5tmtp.gregecore.machine.multiblock.kadath.nidavellir.Nidavellir;

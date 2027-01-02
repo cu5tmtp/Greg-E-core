@@ -25,7 +25,7 @@ import net.cu5tmtp.gregecore.registry.ModBlocks;
 import net.cu5tmtp.gregecore.machine.multiblock.kadath.solar.SolarDrillLogic.Stop;
 import net.cu5tmtp.gregecore.machine.multiblock.kadath.solar.gui.SolarDrillPage;
 import net.cu5tmtp.gregecore.machine.part.solar.BorePortPartMachine;
-import net.cu5tmtp.gregecore.machine.renderer.registry.GregERenederRegistries;
+import net.cu5tmtp.gregecore.client.renderer.registry.GregERenederRegistries;
 import net.cu5tmtp.gregecore.util.FluidInputs;
 import net.cu5tmtp.gregecore.util.RawRecipes;
 import net.cu5tmtp.gregecore.recipe.GregERecipeTypes;

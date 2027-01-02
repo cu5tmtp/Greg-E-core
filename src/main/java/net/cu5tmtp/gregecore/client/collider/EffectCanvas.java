@@ -3,7 +3,7 @@ package net.cu5tmtp.gregecore.client.collider;
 import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.cu5tmtp.gregecore.machine.renderer.common.Shapes;
+import net.cu5tmtp.gregecore.client.renderer.common.Shapes;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;

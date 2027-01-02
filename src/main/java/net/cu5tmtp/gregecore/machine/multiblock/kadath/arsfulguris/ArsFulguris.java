@@ -15,7 +15,7 @@ import com.gregtechceu.gtceu.api.recipe.content.Content;
 import com.gregtechceu.gtceu.common.data.GTRecipeTypes;
 import com.lowdragmc.lowdraglib.syncdata.annotation.DescSynced;
 import com.lowdragmc.lowdraglib.syncdata.field.ManagedFieldHolder;
-import net.cu5tmtp.gregecore.machine.renderer.registry.GregERenederRegistries;
+import net.cu5tmtp.gregecore.client.renderer.registry.GregERenederRegistries;
 import net.cu5tmtp.gregecore.registry.GreggyBlocks;
 import net.cu5tmtp.gregecore.machine.multiblock.kadath.arsfulguris.gui.MasteryQuestPage;
 import net.cu5tmtp.gregecore.machine.multiblock.kadath.arsfulguris.gui.MasteryTreePage;

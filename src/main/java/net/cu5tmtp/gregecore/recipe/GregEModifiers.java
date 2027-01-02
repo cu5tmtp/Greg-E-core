@@ -23,7 +23,7 @@ import net.cu5tmtp.gregecore.machine.multiblock.furnace.LearningAcceleratedEBF;
 import net.cu5tmtp.gregecore.machine.multiblock.endgame.DeepSpaceExplorer;
 import net.cu5tmtp.gregecore.machine.multiblock.misc.PressureChamber;
 import net.cu5tmtp.gregecore.machine.multiblock.reactor.GiantChemicalReactor;
-import net.cu5tmtp.gregecore.machine.manager.DysonSwarmManager;
+import net.cu5tmtp.gregecore.machine.multiblock.dyson.DysonSwarmManager;
 import net.cu5tmtp.gregecore.recipe.logic.MultiThreadedRecipeLogic;
 import net.minecraft.server.level.ServerLevel;
 

@@ -2,7 +2,7 @@ package net.cu5tmtp.gregecore.client.collider;
 
 import net.cu5tmtp.gregecore.machine.multiblock.kadath.collider.ColliderFlight;
 import net.cu5tmtp.gregecore.machine.multiblock.kadath.collider.ColliderFlight.Ending;
-import net.cu5tmtp.gregecore.machine.renderer.common.RenderMath;
+import net.cu5tmtp.gregecore.client.renderer.common.RenderMath;
 import net.cu5tmtp.gregecore.machine.multiblock.kadath.collider.track.ColliderCurve;
 import net.cu5tmtp.gregecore.machine.multiblock.kadath.collider.track.ColliderLinks;
 import net.cu5tmtp.gregecore.network.ProjectilePacket;

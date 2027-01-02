@@ -18,7 +18,7 @@ import com.gregtechceu.gtceu.common.data.GTRecipeModifiers;
 import com.lowdragmc.lowdraglib.syncdata.annotation.Persisted;
 import com.lowdragmc.lowdraglib.syncdata.field.ManagedFieldHolder;
 import net.cu5tmtp.gregecore.machine.part.endgame.StarFeederPartMachine;
-import net.cu5tmtp.gregecore.machine.renderer.registry.GregERenederRegistries;
+import net.cu5tmtp.gregecore.client.renderer.registry.GregERenederRegistries;
 import net.cu5tmtp.gregecore.recipe.GregERecipeTypes;
 import net.cu5tmtp.gregecore.registry.ModItems;
 import net.minecraft.ChatFormatting;

@@ -11,7 +11,7 @@ import com.gregtechceu.gtceu.api.pattern.FactoryBlockPattern;
 import com.gregtechceu.gtceu.api.pattern.Predicates;
 import com.gregtechceu.gtceu.common.data.GCYMBlocks;
 import com.lowdragmc.lowdraglib.syncdata.field.ManagedFieldHolder;
-import net.cu5tmtp.gregecore.machine.renderer.registry.GregERenederRegistries;
+import net.cu5tmtp.gregecore.client.renderer.registry.GregERenederRegistries;
 import net.cu5tmtp.gregecore.recipe.logic.MultiThreadedRecipeLogic;
 import net.cu5tmtp.gregecore.recipe.GregEModifiers;
 import net.cu5tmtp.gregecore.recipe.GregERecipeTypes;

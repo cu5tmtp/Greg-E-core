@@ -1,7 +1,7 @@
 package net.cu5tmtp.gregecore.client.collider.impact;
 
 import net.cu5tmtp.gregecore.client.collider.EffectCanvas;
-import net.cu5tmtp.gregecore.machine.renderer.common.RenderMath;
+import net.cu5tmtp.gregecore.client.renderer.common.RenderMath;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;

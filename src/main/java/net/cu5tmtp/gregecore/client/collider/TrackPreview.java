@@ -6,7 +6,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.cu5tmtp.gregecore.block.collider.ColliderPipeBlock;
 import net.cu5tmtp.gregecore.machine.multiblock.kadath.collider.ColliderLauncher;
 import net.cu5tmtp.gregecore.machine.multiblock.kadath.collider.TrackBuilder;
-import net.cu5tmtp.gregecore.machine.renderer.common.ModelBuffer;
+import net.cu5tmtp.gregecore.client.renderer.common.ModelBuffer;
 import net.cu5tmtp.gregecore.GregECore;
 import net.cu5tmtp.gregecore.machine.multiblock.kadath.collider.track.ColliderLinks;
 import net.cu5tmtp.gregecore.machine.multiblock.kadath.collider.builder.TrackPlan;

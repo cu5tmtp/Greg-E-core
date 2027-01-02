@@ -22,7 +22,7 @@ import com.gregtechceu.gtceu.integration.ae2.machine.MEBusPartMachine;
 import com.lowdragmc.lowdraglib.gui.widget.ComponentPanelWidget;
 import com.lowdragmc.lowdraglib.gui.widget.Widget;
 import com.lowdragmc.lowdraglib.gui.widget.WidgetGroup;
-import net.cu5tmtp.gregecore.recipe.logic.WorldEaterDemands;
+import net.cu5tmtp.gregecore.machine.multiblock.endgame.worldeater.WorldEaterDemands;
 import net.cu5tmtp.gregecore.GregECore;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;

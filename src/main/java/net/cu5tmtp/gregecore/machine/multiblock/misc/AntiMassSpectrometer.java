@@ -11,7 +11,7 @@ import com.gregtechceu.gtceu.api.pattern.Predicates;
 import com.gregtechceu.gtceu.common.data.GCYMBlocks;
 import com.gregtechceu.gtceu.common.data.GTRecipeModifiers;
 import com.gregtechceu.gtceu.common.data.GTRecipeTypes;
-import net.cu5tmtp.gregecore.machine.renderer.registry.GregERenederRegistries;
+import net.cu5tmtp.gregecore.client.renderer.registry.GregERenederRegistries;
 import net.cu5tmtp.gregecore.recipe.GregERecipeTypes;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;

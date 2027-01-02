@@ -2,7 +2,7 @@ package net.cu5tmtp.gregecore.client.collider;
 
 import net.cu5tmtp.gregecore.block.collider.ColliderPipeBlock;
 import net.cu5tmtp.gregecore.machine.multiblock.kadath.collider.ColliderFlight;
-import net.cu5tmtp.gregecore.machine.renderer.common.RenderMath;
+import net.cu5tmtp.gregecore.client.renderer.common.RenderMath;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;

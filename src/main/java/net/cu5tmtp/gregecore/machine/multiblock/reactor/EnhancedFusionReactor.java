@@ -23,7 +23,7 @@ import com.lowdragmc.lowdraglib.syncdata.annotation.Persisted;
 import com.lowdragmc.lowdraglib.syncdata.field.ManagedFieldHolder;
 import net.cu5tmtp.gregecore.machine.part.coolant.AdvancedCoolantInputPartMachine;
 import net.cu5tmtp.gregecore.machine.part.endgame.AdvancedHeaterInputPartMachine;
-import net.cu5tmtp.gregecore.machine.renderer.registry.GregERenederRegistries;
+import net.cu5tmtp.gregecore.client.renderer.registry.GregERenederRegistries;
 import net.cu5tmtp.gregecore.GregECore;
 import net.cu5tmtp.gregecore.recipe.GregERecipeTypes;
 import net.cu5tmtp.gregecore.registry.GreggyItems;

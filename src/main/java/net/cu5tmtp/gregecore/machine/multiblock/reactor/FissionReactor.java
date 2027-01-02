@@ -19,7 +19,7 @@ import com.lowdragmc.lowdraglib.syncdata.field.ManagedFieldHolder;
 import net.cu5tmtp.gregecore.registry.ModBlocks;
 import net.cu5tmtp.gregecore.machine.part.coolant.CoolantInputPartMachine;
 import net.cu5tmtp.gregecore.machine.part.coolant.CoolantOutputPartMachine;
-import net.cu5tmtp.gregecore.machine.renderer.registry.GregERenederRegistries;
+import net.cu5tmtp.gregecore.client.renderer.registry.GregERenederRegistries;
 import net.cu5tmtp.gregecore.recipe.GregERecipeTypes;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;

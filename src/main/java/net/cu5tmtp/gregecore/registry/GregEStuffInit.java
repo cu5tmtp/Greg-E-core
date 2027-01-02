@@ -1,5 +1,6 @@
 package net.cu5tmtp.gregecore.registry;
 
+import net.cu5tmtp.gregecore.machine.multiblock.endgame.worldeater.IncompleteWorldEaterTamer;
 import net.cu5tmtp.gregecore.machine.multiblock.kadath.crucible.DreamersCrucible;
 import net.cu5tmtp.gregecore.machine.multiblock.kadath.collider.ColliderLauncher;
 import net.cu5tmtp.gregecore.machine.multiblock.kadath.nidavellir.Nidavellir;
@@ -48,7 +49,7 @@ import net.cu5tmtp.gregecore.machine.part.thread.ThreadT2PartMachine;
 import net.cu5tmtp.gregecore.machine.part.thread.ThreadT3PartMachine;
 import net.cu5tmtp.gregecore.machine.part.wireless.WirelessEnergyHatchPartMachine;
 import net.cu5tmtp.gregecore.machine.part.wireless.WirelessSubstationInputHatchPartMachine;
-import net.cu5tmtp.gregecore.machine.renderer.registry.GregERenederRegistries;
+import net.cu5tmtp.gregecore.client.renderer.registry.GregERenederRegistries;
 
 public class GregEStuffInit {
     public static void initGregEMulti(){

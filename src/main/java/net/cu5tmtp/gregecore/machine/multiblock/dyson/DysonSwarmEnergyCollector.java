@@ -10,10 +10,9 @@ import com.gregtechceu.gtceu.api.machine.multiblock.WorkableElectricMultiblockMa
 import com.gregtechceu.gtceu.api.pattern.FactoryBlockPattern;
 import com.gregtechceu.gtceu.api.pattern.Predicates;
 import com.gregtechceu.gtceu.common.data.GCYMBlocks;
-import net.cu5tmtp.gregecore.machine.manager.DysonSwarmManager;
 import net.cu5tmtp.gregecore.machine.part.misc.DysonSwarmEnergyOutputPartMachine;
 import net.cu5tmtp.gregecore.machine.part.misc.DysonSwarmEuclidEnergyOutputPartMachine;
-import net.cu5tmtp.gregecore.machine.renderer.registry.GregERenederRegistries;
+import net.cu5tmtp.gregecore.client.renderer.registry.GregERenederRegistries;
 import net.cu5tmtp.gregecore.recipe.GregEModifiers;
 import net.cu5tmtp.gregecore.recipe.GregERecipeTypes;
 import net.minecraft.ChatFormatting;

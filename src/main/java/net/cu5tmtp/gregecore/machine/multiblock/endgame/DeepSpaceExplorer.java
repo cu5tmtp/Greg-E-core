@@ -20,7 +20,7 @@ import com.lowdragmc.lowdraglib.syncdata.annotation.DescSynced;
 import com.lowdragmc.lowdraglib.syncdata.field.ManagedFieldHolder;
 import net.cu5tmtp.gregecore.machine.part.endgame.DroneAccessHatchPartMachine;
 import net.cu5tmtp.gregecore.machine.part.thread.ThreadT3PartMachine;
-import net.cu5tmtp.gregecore.machine.renderer.registry.GregERenederRegistries;
+import net.cu5tmtp.gregecore.client.renderer.registry.GregERenederRegistries;
 import net.cu5tmtp.gregecore.recipe.logic.MultiThreadedRecipeLogic;
 import net.cu5tmtp.gregecore.recipe.GregEModifiers;
 import net.cu5tmtp.gregecore.recipe.GregERecipeTypes;

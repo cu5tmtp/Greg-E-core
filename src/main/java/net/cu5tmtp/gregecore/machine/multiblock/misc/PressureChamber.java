@@ -19,7 +19,7 @@ import com.gregtechceu.gtceu.common.data.GTMaterials;
 import com.lowdragmc.lowdraglib.syncdata.annotation.Persisted;
 import com.lowdragmc.lowdraglib.syncdata.field.ManagedFieldHolder;
 import net.cu5tmtp.gregecore.machine.part.misc.PressurePartMachine;
-import net.cu5tmtp.gregecore.machine.renderer.registry.GregERenederRegistries;
+import net.cu5tmtp.gregecore.client.renderer.registry.GregERenederRegistries;
 import net.cu5tmtp.gregecore.recipe.GregEModifiers;
 import net.cu5tmtp.gregecore.machine.structure.GregEPredicates;
 import net.cu5tmtp.gregecore.recipe.GregERecipeTypes;
