@@ -2,8 +2,8 @@ package net.cu5tmtp.gregecore.machine.multiblock.kadath.crucible.gui;
 
 import com.lowdragmc.lowdraglib.gui.widget.Widget;
 import net.cu5tmtp.gregecore.machine.multiblock.kadath.crucible.DreamersCrucible;
-import net.cu5tmtp.gregecore.machine.multiblock.kadath.crucible.DreamLayout;
-import net.cu5tmtp.gregecore.machine.multiblock.kadath.crucible.DreamMap;
+import net.cu5tmtp.gregecore.machine.multiblock.kadath.crucible.dream.DreamLayout;
+import net.cu5tmtp.gregecore.machine.multiblock.kadath.crucible.dream.DreamMap;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerLevel;

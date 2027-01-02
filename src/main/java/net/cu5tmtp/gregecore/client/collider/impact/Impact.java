@@ -1,7 +1,7 @@
 package net.cu5tmtp.gregecore.client.collider.impact;
 
 import net.cu5tmtp.gregecore.client.collider.EffectCanvas;
-import net.cu5tmtp.gregecore.machine.multiblock.kadath.collider.ColliderFlight.Ending;
+import net.cu5tmtp.gregecore.machine.multiblock.kadath.collider.logic.ColliderFlight.Ending;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;

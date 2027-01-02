@@ -29,6 +29,8 @@ import com.lowdragmc.lowdraglib.gui.widget.WidgetGroup;
 import com.lowdragmc.lowdraglib.syncdata.annotation.DescSynced;
 import com.lowdragmc.lowdraglib.syncdata.annotation.Persisted;
 import com.lowdragmc.lowdraglib.syncdata.field.ManagedFieldHolder;
+import net.cu5tmtp.gregecore.machine.multiblock.kadath.solar.logic.BoreLink;
+import net.cu5tmtp.gregecore.machine.multiblock.kadath.solar.logic.SolarExtractorLogic;
 import net.cu5tmtp.gregecore.registry.GreggyBlocks;
 import net.cu5tmtp.gregecore.block.HideableCoilBlock;
 import net.cu5tmtp.gregecore.machine.part.solar.BorePortPartMachine;

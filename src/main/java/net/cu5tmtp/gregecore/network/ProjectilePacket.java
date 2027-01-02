@@ -1,7 +1,7 @@
 package net.cu5tmtp.gregecore.network;
 
 import net.cu5tmtp.gregecore.client.collider.ColliderEffects;
-import net.cu5tmtp.gregecore.machine.multiblock.kadath.collider.ColliderFlight.Ending;
+import net.cu5tmtp.gregecore.machine.multiblock.kadath.collider.logic.ColliderFlight.Ending;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraftforge.api.distmarker.Dist;

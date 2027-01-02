@@ -20,9 +20,10 @@ import com.lowdragmc.lowdraglib.syncdata.annotation.DescSynced;
 import com.lowdragmc.lowdraglib.syncdata.annotation.Persisted;
 import com.lowdragmc.lowdraglib.syncdata.field.ManagedFieldHolder;
 import net.cu5tmtp.gregecore.block.solar.BorePipeBlock;
+import net.cu5tmtp.gregecore.machine.multiblock.kadath.solar.logic.SolarDrillLogic;
 import net.cu5tmtp.gregecore.registry.GreggyBlocks;
 import net.cu5tmtp.gregecore.registry.ModBlocks;
-import net.cu5tmtp.gregecore.machine.multiblock.kadath.solar.SolarDrillLogic.Stop;
+import net.cu5tmtp.gregecore.machine.multiblock.kadath.solar.logic.SolarDrillLogic.Stop;
 import net.cu5tmtp.gregecore.machine.multiblock.kadath.solar.gui.SolarDrillPage;
 import net.cu5tmtp.gregecore.machine.part.solar.BorePortPartMachine;
 import net.cu5tmtp.gregecore.client.renderer.registry.GregERenederRegistries;
@@ -208,7 +209,7 @@ public class SolarDrill extends WorkableElectricMultiblockMachine implements IMa
         headTier = getPartTier(Part.HEAD);
     }
 
-    void updateShownRow() {
+    public void updateShownRow() {
         drillLayer = row == null ? 0 : row.layer();
         drillDepth = row == null ? 0 : getShaftTop().getY() - row.y();
     }
@@ -276,7 +277,7 @@ public class SolarDrill extends WorkableElectricMultiblockMachine implements IMa
     }
 
     @Nullable
-    Stop drillTick() {
+    public Stop drillTick() {
         if (!(getLevel() instanceof ServerLevel level)) return null;
         int head = getPartTier(Part.HEAD);
         int core = getPartTier(Part.CORE);

@@ -1,8 +1,8 @@
 package net.cu5tmtp.gregecore.machine.multiblock.kadath.crucible.gui;
 
-import net.cu5tmtp.gregecore.machine.multiblock.kadath.crucible.DreamCell;
-import net.cu5tmtp.gregecore.machine.multiblock.kadath.crucible.DreamMelt;
-import net.cu5tmtp.gregecore.machine.multiblock.kadath.crucible.DreamZones;
+import net.cu5tmtp.gregecore.machine.multiblock.kadath.crucible.dream.DreamCell;
+import net.cu5tmtp.gregecore.machine.multiblock.kadath.crucible.dream.DreamMelt;
+import net.cu5tmtp.gregecore.machine.multiblock.kadath.crucible.dream.DreamZones;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;

@@ -194,7 +194,7 @@ public class BloodCathedral extends WorkableElectricMultiblockMachine {
         super.addDisplayText(textList);
 
         if (isFormed()) {
-            textList.add(Component.literal("Blood avaible: " + blood + "mb").withStyle(ChatFormatting.DARK_RED));
+            textList.add(Component.literal("Blood available: " + blood + "mb").withStyle(ChatFormatting.DARK_RED));
         }
     }
 

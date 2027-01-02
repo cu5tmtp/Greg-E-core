@@ -10,7 +10,7 @@ import com.gregtechceu.gtceu.api.recipe.modifier.ModifierFunction;
 import com.gregtechceu.gtceu.api.recipe.modifier.ParallelLogic;
 import com.gregtechceu.gtceu.common.data.GTRecipeModifiers;
 import net.cu5tmtp.gregecore.machine.multiblock.kadath.arsfulguris.ArsFulguris;
-import net.cu5tmtp.gregecore.machine.multiblock.kadath.arsfulguris.MasteryState;
+import net.cu5tmtp.gregecore.machine.multiblock.kadath.arsfulguris.mastery.MasteryState;
 import net.minecraft.network.chat.Component;
 import net.cu5tmtp.gregecore.machine.multiblock.chiller.BigFreezer;
 import net.cu5tmtp.gregecore.machine.multiblock.chiller.EnhancedBlastChiller;

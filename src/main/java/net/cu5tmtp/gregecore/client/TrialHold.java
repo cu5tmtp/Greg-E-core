@@ -1,7 +1,7 @@
 package net.cu5tmtp.gregecore.client;
 
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
-import net.cu5tmtp.gregecore.machine.multiblock.kadath.nidavellir.InfinityTrial;
+import net.cu5tmtp.gregecore.machine.multiblock.kadath.nidavellir.trial.InfinityTrial;
 import net.cu5tmtp.gregecore.machine.multiblock.kadath.nidavellir.Nidavellir;
 import net.cu5tmtp.gregecore.GregECore;
 import net.cu5tmtp.gregecore.network.ModNetwork;

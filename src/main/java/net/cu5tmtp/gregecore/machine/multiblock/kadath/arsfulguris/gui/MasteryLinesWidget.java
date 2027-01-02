@@ -3,7 +3,7 @@ package net.cu5tmtp.gregecore.machine.multiblock.kadath.arsfulguris.gui;
 import com.lowdragmc.lowdraglib.gui.widget.Widget;
 import com.lowdragmc.lowdraglib.utils.Position;
 import net.cu5tmtp.gregecore.machine.multiblock.kadath.arsfulguris.ArsFulguris;
-import net.cu5tmtp.gregecore.machine.multiblock.kadath.arsfulguris.MasteryNode;
+import net.cu5tmtp.gregecore.machine.multiblock.kadath.arsfulguris.mastery.MasteryNode;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;

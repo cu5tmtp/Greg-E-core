@@ -1,6 +1,6 @@
 package net.cu5tmtp.gregecore.recipe;
 
-import net.cu5tmtp.gregecore.machine.multiblock.kadath.crucible.DreamMap;
+import net.cu5tmtp.gregecore.machine.multiblock.kadath.crucible.dream.DreamMap;
 import net.cu5tmtp.gregecore.machine.multiblock.kadath.solar.SolarExtractor;
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
 import com.gregtechceu.gtceu.api.gui.GuiTextures;
@@ -11,9 +11,9 @@ import com.lowdragmc.lowdraglib.utils.LocalizationUtils;
 import com.lowdragmc.lowdraglib.gui.texture.ProgressTexture;
 import com.lowdragmc.lowdraglib.gui.widget.PhantomSlotWidget;
 import com.lowdragmc.lowdraglib.misc.ItemStackTransfer;
-import net.cu5tmtp.gregecore.machine.multiblock.kadath.arsfulguris.MasteryState;
+import net.cu5tmtp.gregecore.machine.multiblock.kadath.arsfulguris.mastery.MasteryState;
 import net.cu5tmtp.gregecore.machine.multiblock.endgame.worldeater.WorldEaterDemands;
-import net.cu5tmtp.gregecore.machine.multiblock.kadath.collider.ColliderRecipe;
+import net.cu5tmtp.gregecore.machine.multiblock.kadath.collider.logic.ColliderRecipe;
 import net.cu5tmtp.gregecore.gui.GregEGUITextures;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.registries.BuiltInRegistries;

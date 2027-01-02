@@ -5,7 +5,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.serialization.Codec;
 import net.cu5tmtp.gregecore.machine.multiblock.kadath.nidavellir.Nidavellir;
-import net.cu5tmtp.gregecore.machine.multiblock.kadath.nidavellir.NidavellirLayout;
+import net.cu5tmtp.gregecore.machine.multiblock.kadath.nidavellir.structure.NidavellirLayout;
 import net.cu5tmtp.gregecore.client.renderer.common.Axes;
 import net.cu5tmtp.gregecore.client.renderer.common.LocalRender;
 import net.cu5tmtp.gregecore.client.renderer.common.Shapes;

@@ -13,6 +13,9 @@ import com.gregtechceu.gtceu.api.transfer.item.CustomItemStackHandler;
 import com.lowdragmc.lowdraglib.syncdata.annotation.DescSynced;
 import com.lowdragmc.lowdraglib.syncdata.annotation.Persisted;
 import com.lowdragmc.lowdraglib.syncdata.field.ManagedFieldHolder;
+import net.cu5tmtp.gregecore.machine.multiblock.kadath.nidavellir.structure.NidavellirLayout;
+import net.cu5tmtp.gregecore.machine.multiblock.kadath.nidavellir.trial.InfinityArmor;
+import net.cu5tmtp.gregecore.machine.multiblock.kadath.nidavellir.trial.InfinityTrial;
 import net.cu5tmtp.gregecore.registry.GreggyBlocks;
 import net.cu5tmtp.gregecore.client.TrialHold;
 import net.cu5tmtp.gregecore.machine.multiblock.kadath.nidavellir.gui.TrialPage;
@@ -103,11 +106,11 @@ public class Nidavellir extends WorkableElectricMultiblockMachine implements IIn
         return forgedAt;
     }
 
-    void markForged(long time) {
+    public void markForged(long time) {
         forgedAt = time;
     }
 
-    void setTrial(InfinityTrial.Stage stage, int player) {
+    public void setTrial(InfinityTrial.Stage stage, int player) {
         trialStage = stage;
         trialPlayer = player;
     }

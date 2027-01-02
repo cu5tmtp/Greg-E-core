@@ -28,6 +28,8 @@ import com.lowdragmc.lowdraglib.gui.widget.WidgetGroup;
 import com.lowdragmc.lowdraglib.syncdata.annotation.Persisted;
 import com.lowdragmc.lowdraglib.syncdata.field.ManagedFieldHolder;
 import com.lowdragmc.lowdraglib.utils.BlockInfo;
+import net.cu5tmtp.gregecore.machine.multiblock.kadath.research.logic.ResearchMaterials;
+import net.cu5tmtp.gregecore.machine.multiblock.kadath.research.logic.ResearchNetwork;
 import net.cu5tmtp.gregecore.registry.GreggyBlocks;
 import net.cu5tmtp.gregecore.machine.hpca.GregEHPCAInit;
 import net.cu5tmtp.gregecore.machine.multiblock.kadath.research.gui.ResearchNetworkPage;

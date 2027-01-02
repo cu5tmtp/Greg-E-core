@@ -3,7 +3,7 @@ package net.cu5tmtp.gregecore.mixin.gregtech;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.api.recipe.ingredient.EnergyStack;
 import com.gregtechceu.gtceu.integration.xei.widgets.GTRecipeWidget;
-import net.cu5tmtp.gregecore.machine.multiblock.kadath.collider.ColliderRecipe;
+import net.cu5tmtp.gregecore.machine.multiblock.kadath.collider.logic.ColliderRecipe;
 import net.cu5tmtp.gregecore.recipe.GregERecipeTypes;
 import net.minecraft.network.chat.Component;
 import org.spongepowered.asm.mixin.Final;

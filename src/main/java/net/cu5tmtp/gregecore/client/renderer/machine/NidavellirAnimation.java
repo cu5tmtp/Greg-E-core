@@ -1,9 +1,9 @@
 package net.cu5tmtp.gregecore.client.renderer.machine;
 
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
-import net.cu5tmtp.gregecore.machine.multiblock.kadath.nidavellir.InfinityTrial;
+import net.cu5tmtp.gregecore.machine.multiblock.kadath.nidavellir.trial.InfinityTrial;
 import net.cu5tmtp.gregecore.machine.multiblock.kadath.nidavellir.Nidavellir;
-import net.cu5tmtp.gregecore.machine.multiblock.kadath.nidavellir.NidavellirLayout;
+import net.cu5tmtp.gregecore.machine.multiblock.kadath.nidavellir.structure.NidavellirLayout;
 import net.cu5tmtp.gregecore.client.renderer.common.Axes;
 import net.cu5tmtp.gregecore.client.renderer.common.GregERender;
 import net.cu5tmtp.gregecore.client.renderer.common.ModelBuffer;

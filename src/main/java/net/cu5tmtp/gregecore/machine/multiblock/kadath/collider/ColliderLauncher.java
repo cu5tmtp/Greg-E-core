@@ -15,6 +15,10 @@ import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.lowdragmc.lowdraglib.syncdata.annotation.DescSynced;
 import com.lowdragmc.lowdraglib.syncdata.annotation.Persisted;
 import com.lowdragmc.lowdraglib.syncdata.field.ManagedFieldHolder;
+import net.cu5tmtp.gregecore.machine.multiblock.kadath.collider.builder.TrackBuilder;
+import net.cu5tmtp.gregecore.machine.multiblock.kadath.collider.logic.ColliderFlight;
+import net.cu5tmtp.gregecore.machine.multiblock.kadath.collider.logic.ColliderLogic;
+import net.cu5tmtp.gregecore.machine.multiblock.kadath.collider.logic.ColliderRecipe;
 import net.cu5tmtp.gregecore.registry.GreggyBlocks;
 import net.cu5tmtp.gregecore.block.collider.ColliderBlocks;
 import net.cu5tmtp.gregecore.machine.multiblock.kadath.collider.gui.TrackBuilderPage;
@@ -194,7 +198,7 @@ public class ColliderLauncher extends WorkableElectricMultiblockMachine {
         return builderJob;
     }
 
-    void setBuilderJob(TrackBuilder.Job job) {
+    public void setBuilderJob(TrackBuilder.Job job) {
         builderJob = job;
         track = null;
     }

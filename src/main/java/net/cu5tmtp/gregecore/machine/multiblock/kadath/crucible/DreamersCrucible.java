@@ -21,6 +21,13 @@ import com.lowdragmc.lowdraglib.gui.widget.Widget;
 import com.lowdragmc.lowdraglib.syncdata.annotation.DescSynced;
 import com.lowdragmc.lowdraglib.syncdata.annotation.Persisted;
 import com.lowdragmc.lowdraglib.syncdata.field.ManagedFieldHolder;
+import net.cu5tmtp.gregecore.machine.multiblock.kadath.crucible.dream.DreamAlloy;
+import net.cu5tmtp.gregecore.machine.multiblock.kadath.crucible.dream.DreamCell;
+import net.cu5tmtp.gregecore.machine.multiblock.kadath.crucible.dream.DreamLayout;
+import net.cu5tmtp.gregecore.machine.multiblock.kadath.crucible.dream.DreamMap;
+import net.cu5tmtp.gregecore.machine.multiblock.kadath.crucible.dream.DreamMelt;
+import net.cu5tmtp.gregecore.machine.multiblock.kadath.crucible.dream.DreamMetal;
+import net.cu5tmtp.gregecore.machine.multiblock.kadath.crucible.logic.DreamersCrucibleLogic;
 import net.cu5tmtp.gregecore.registry.GreggyBlocks;
 import net.cu5tmtp.gregecore.machine.multiblock.kadath.crucible.gui.CruciblePage;
 import net.cu5tmtp.gregecore.machine.multiblock.kadath.crucible.gui.JournalPage;
@@ -179,7 +186,7 @@ public class DreamersCrucible extends WorkableElectricMultiblockMachine implemen
         return flowedAt;
     }
 
-    void restLadle() {
+    public void restLadle() {
         ladleResting = isPouring();
     }
 
@@ -207,7 +214,7 @@ public class DreamersCrucible extends WorkableElectricMultiblockMachine implemen
         return lostAt;
     }
 
-    void updateShown() {
+    public void updateShown() {
         if (!(getLevel() instanceof ServerLevel level) || level.getGameTime() % SHOWN_INTERVAL != 0) {
             return;
         }
@@ -248,11 +255,11 @@ public class DreamersCrucible extends WorkableElectricMultiblockMachine implemen
         return pouringLadle != NO_LADLE;
     }
 
-    int getPourTotal() {
+    public int getPourTotal() {
         return pourTotal;
     }
 
-    int getPourLeft() {
+    public int getPourLeft() {
         return pourLeft;
     }
 
@@ -337,7 +344,7 @@ public class DreamersCrucible extends WorkableElectricMultiblockMachine implemen
         return drained;
     }
 
-    boolean pourTick() {
+    public boolean pourTick() {
         if (!(getLevel() instanceof ServerLevel level) || !isFormed()) {
             stopPouring();
             return true;

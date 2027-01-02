@@ -20,7 +20,7 @@ import com.lowdragmc.lowdraglib.gui.widget.WidgetGroup;
 import net.cu5tmtp.gregecore.block.collider.ColliderPipeType;
 import net.cu5tmtp.gregecore.client.collider.TrackPreview;
 import net.cu5tmtp.gregecore.machine.multiblock.kadath.collider.ColliderLauncher;
-import net.cu5tmtp.gregecore.machine.multiblock.kadath.collider.TrackBuilder;
+import net.cu5tmtp.gregecore.machine.multiblock.kadath.collider.builder.TrackBuilder;
 import net.cu5tmtp.gregecore.machine.multiblock.kadath.collider.track.ColliderCurve;
 import net.cu5tmtp.gregecore.machine.multiblock.kadath.collider.track.ColliderTrack;
 import net.cu5tmtp.gregecore.machine.multiblock.kadath.collider.builder.RingSettings;

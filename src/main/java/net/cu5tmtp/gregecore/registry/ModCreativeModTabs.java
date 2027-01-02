@@ -39,8 +39,8 @@ import net.cu5tmtp.gregecore.machine.part.wireless.WirelessEnergyHatchPartMachin
 import net.cu5tmtp.gregecore.machine.part.wireless.WirelessSubstationInputHatchPartMachine;
 import net.cu5tmtp.gregecore.machine.multiblock.kadath.arsfulguris.ArsFulguris;
 import net.cu5tmtp.gregecore.machine.multiblock.kadath.research.ResearchBase;
-import net.cu5tmtp.gregecore.machine.multiblock.kadath.research.ContainmentLaboratory;
-import net.cu5tmtp.gregecore.machine.multiblock.kadath.research.ResearchSupercomputer;
+import net.cu5tmtp.gregecore.machine.multiblock.kadath.research.support.ContainmentLaboratory;
+import net.cu5tmtp.gregecore.machine.multiblock.kadath.research.support.ResearchSupercomputer;
 import net.cu5tmtp.gregecore.machine.multiblock.kadath.research.UmbralConstructor;
 import net.cu5tmtp.gregecore.machine.multiblock.kadath.solar.SolarGasCollector;
 import net.cu5tmtp.gregecore.machine.multiblock.kadath.solar.SolarDrill;
